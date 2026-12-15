@@ -779,13 +779,13 @@ func _set_buttons(labels: Array) -> void:
 	var cols := 2 if labels.size() <= 4 else 1
 	option_box.columns = cols
 	var rows := int(ceil(float(labels.size()) / float(cols)))
-	var height := 30 + rows * 28
+	var height := 36 + rows * 44
 	bottom.size = Vector2(464, height)
 	bottom.position = Vector2(8, 270 - height - 4)
 	var width := 218 if cols == 2 else 440
 	for i in labels.size():
 		var button := Widgets.button(str(labels[i]))
-		button.custom_minimum_size = Vector2(width, 24)
+		button.custom_minimum_size = Vector2(width, 40)
 		var index := i
 		button.pressed.connect(func() -> void:
 			if _reading or phase == "busy" or phase == "done":

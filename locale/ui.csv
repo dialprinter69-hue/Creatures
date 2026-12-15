@@ -109,6 +109,7 @@ opt.run,Auto-run,Auto-correr
 opt.exp,EXP share,Reparto EXP
 opt.pad,Pad,Cruz
 opt.size,Pad size,Tamaño
+opt.opacity,Opacity,Opacidad
 opt.on,On,Sí
 opt.off,Off,No
 opt.fixed,Fixed,Fija

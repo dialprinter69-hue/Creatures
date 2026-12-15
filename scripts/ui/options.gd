@@ -37,6 +37,7 @@ func _ready() -> void:
 	_add(box, _toggle_label("opt.exp", "exp_share"), func() -> void: _toggle("exp_share"))
 	_add(box, _pad_label(), _cycle_pad)
 	_add(box, _size_label(), _cycle_size)
+	_add(box, _opacity_label(), _cycle_opacity)
 	_add(box, tr("menu.back"), _close)
 	for entry in _buttons:
 		var button: Button = entry.button
@@ -138,6 +139,22 @@ func _cycle_pad() -> void:
 	_refresh_labels()
 
 
+func _opacity_label() -> String:
+	return "%s: %d%%" % [tr("opt.opacity"), int(round(float(Data.options.get("pad_opacity", 0.72)) * 100.0))]
+
+
+func _cycle_opacity() -> void:
+	var value := float(Data.options.get("pad_opacity", 0.72))
+	if value < 0.5:
+		value = 0.72
+	elif value < 0.85:
+		value = 1.0
+	else:
+		value = 0.4
+	Data.set_option("pad_opacity", value)
+	_refresh_labels()
+
+
 func _cycle_size() -> void:
 	var size := float(Data.options.get("pad_scale", 1.0))
 	if size < 0.9:
@@ -159,6 +176,7 @@ func _refresh_labels() -> void:
 	_buttons[5].button.text = _toggle_label("opt.exp", "exp_share")
 	_buttons[6].button.text = _pad_label()
 	_buttons[7].button.text = _size_label()
+	_buttons[8].button.text = _opacity_label()
 	Sfx.play("confirm")
 
 

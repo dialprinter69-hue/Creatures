@@ -1,6 +1,8 @@
 extends Node2D
 
 const Rules = preload("res://scripts/world/rules.gd")
+const Walkways = preload("res://scripts/world/walkways.gd")
+const Sheets = preload("res://scripts/world/sheets.gd")
 const Widgets = preload("res://scripts/ui/widgets.gd")
 const Paths = preload("res://scripts/paths.gd")
 const Pal = preload("res://scripts/palette.gd")
@@ -14,6 +16,18 @@ var tile := Vector2i.ZERO
 var facing := "down"
 var busy := false
 var player: Sprite2D
+var player_ud: Texture2D
+var player_lr: Texture2D
+var camera: Camera2D
+var cam_pos := Vector2.ZERO
+var step_active := false
+var step_from := Vector2.ZERO
+var step_to := Vector2.ZERO
+var step_elapsed := 0.0
+var step_dir := ""
+var step_hop := false
+var step_land := Vector2i.ZERO
+var hop_shadow: Polygon2D
 var actors: Node2D
 var air: Node2D
 var step_frame := 0
@@ -63,18 +77,17 @@ func _process(delta: float) -> void:
 	_apply_clock(false)
 	if busy or Game.mode() != "overworld":
 		return
+	var tap := Touch.consume_world_tap()
+	if tap.x >= 0.0:
+		_tap_world(tap)
+		return
 	if Touch.consume_accept():
 		busy = true
 		_finish_interact()
 		return
-	if Touch.consume_cancel():
+	if Touch.consume_menu() or Touch.consume_cancel():
 		busy = true
 		_finish_menu()
-		return
-	var dir := Touch.held_dir()
-	if dir != "":
-		busy = true
-		_finish_move(dir)
 
 
 func _finish_interact() -> void:
@@ -85,12 +98,6 @@ func _finish_interact() -> void:
 
 func _finish_menu() -> void:
 	await _open_menu()
-	if is_inside_tree():
-		busy = false
-
-
-func _finish_move(dir: String) -> void:
-	await _try_move(dir)
 	if is_inside_tree():
 		busy = false
 
@@ -132,6 +139,7 @@ func _load_map() -> void:
 		tile = Vector2i(int(floor(float(start[0]))), int(floor(float(start[1]))))
 	if Game.just_battled:
 		Game.just_battled = false
+	_open_walkways()
 
 
 func _read_json(path: String) -> Dictionary:
@@ -226,20 +234,24 @@ func _build() -> void:
 	add_child(tint)
 
 	player = Sprite2D.new()
-	player.texture = Paths.player_walk()
-	player.hframes = 8 if player.texture != null and player.texture.get_width() >= 128 else 1
+	player_ud = Paths.player_walk()
+	player_lr = load("res://assets/sprites/player/walk3.png") as Texture2D
 	player.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	player.centered = false
 	actors.add_child(player)
-	var camera := Camera2D.new()
-	camera.position = Vector2(8, 8)
+	hop_shadow = Polygon2D.new()
+	hop_shadow.polygon = PackedVector2Array([Vector2(-6, 0), Vector2(6, 0), Vector2(4, 3), Vector2(-4, 3)])
+	hop_shadow.color = Color(0, 0, 0, 0.35)
+	hop_shadow.visible = false
+	actors.add_child(hop_shadow)
+	camera = Camera2D.new()
 	var size: Array = map.get("size", [20, 15])
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = int(size[0]) * 16
 	camera.limit_bottom = int(size[1]) * 16
 	camera.enabled = true
-	player.add_child(camera)
+	add_child(camera)
 	camera.make_current()
 
 	var hud := CanvasLayer.new()
@@ -296,7 +308,51 @@ func _ground_texture() -> Texture2D:
 
 func _place_player() -> void:
 	_move_actor(player, tile, 24)
-	_set_frame(player, facing, false)
+	_pose(player, player_ud, player_lr, facing, 0.0, false)
+	cam_pos = player.position + Vector2(8, 12)
+	if camera != null:
+		camera.global_position = cam_pos.round()
+
+
+func _open_walkways() -> void:
+	var atlas_path := ""
+	var props_path := ""
+	if kind == "town":
+		atlas_path = "res://town/tileset_v3/props_v3.png"
+		props_path = "res://town/tileset_v3/props_v3.json"
+	elif kind == "route":
+		atlas_path = "res://route1/tileset_r1/props_r1.png"
+		props_path = "res://route1/tileset_r1/props_r1.json"
+	else:
+		return
+	var tex := load(atlas_path) as Texture2D
+	if tex == null:
+		return
+	var spec := _read_json(props_path)
+	Walkways.apply(map, tex.get_image(), spec.get("sprites", {}))
+
+
+func _physics_process(delta: float) -> void:
+	_slide_actors(delta)
+	if camera != null and player != null:
+		var target := player.position + Vector2(8, 12)
+		var follow := 1.0 - exp(-12.0 * delta)
+		cam_pos = cam_pos.lerp(target, follow)
+		camera.global_position = cam_pos.round()
+	if busy or Game.mode() != "overworld" or player == null:
+		return
+	if step_active:
+		_advance_player(delta)
+		return
+	var turn := Touch.consume_turn()
+	if turn != "":
+		facing = turn
+		Game.facing = turn
+		_pose(player, player_ud, player_lr, facing, 0.65, true)
+		return
+	var dir := Touch.held_dir()
+	if dir != "":
+		_start_step(dir)
 
 
 func _spawn_contents() -> void:
@@ -408,8 +464,9 @@ func _spawn_npcs(rows: Array) -> void:
 		var spec := _behavior_spec(entry)
 		var behavior := _behavior_name(entry)
 		var face := str(spec.get("dir", entry.get("facing", "down")))
+		var sheets := _bind_sheets(node, entry)
 		_move_actor(node, spot, 24)
-		_set_frame(node, face, false)
+		_pose(node, sheets.ud, sheets.lr, face, 0.0, false)
 		actors.add_child(node)
 		var spoken: Array = entry.get("dialogue", [])
 		if spoken.is_empty():
@@ -433,6 +490,9 @@ func _spawn_npcs(rows: Array) -> void:
 			"interval": float(spec.get("interval", 2.5)),
 			"blocks": str(spec.get("blocks_until", "")),
 			"gift": entry.get("gift", {}),
+			"ud": sheets.ud,
+			"lr": sheets.lr,
+			"sliding": false,
 		}
 		npcs.append(record)
 
@@ -442,15 +502,13 @@ func _spawn_creatures(rows: Array) -> void:
 		var at: Array = entry.get("tile", [0, 0])
 		var spot := Vector2i(int(floor(float(at[0]))), int(floor(float(at[1]))))
 		var species := str(entry.get("species", "eyegrub"))
-		var tex := _load_tex(str(entry.get("walk_sprite", "")))
-		if tex == null or tex.get_width() != 128:
-			tex = _load_tex(str(entry.get("sprite", "")))
-		if tex == null:
-			tex = _creature_texture(species)
-		var node := _actor_sprite(tex)
+		var node := _actor_sprite(null)
+		var sheets := _bind_sheets(node, entry)
+		if sheets.ud == null and sheets.lr == null:
+			node.texture = _creature_texture(species)
 		var spec := _behavior_spec(entry)
 		_move_actor(node, spot, 24)
-		_set_frame(node, "down", false)
+		_pose(node, sheets.ud, sheets.lr, "down", 0.0, false)
 		actors.add_child(node)
 		creatures.append({
 			"species": species,
@@ -467,6 +525,9 @@ func _spawn_creatures(rows: Array) -> void:
 			"surface": str(spec.get("surface", "")),
 			"flees": bool(spec.get("flees", false)),
 			"patrol": 0,
+			"ud": sheets.ud,
+			"lr": sheets.lr,
+			"sliding": false,
 		})
 
 
@@ -498,13 +559,16 @@ func _spawn_trainer_sprite(entry: Dictionary) -> void:
 		return
 	var at: Array = entry.get("tile", [0, 0])
 	var spot := Vector2i(int(floor(float(at[0]))), int(floor(float(at[1]))))
-	var node := _actor_sprite(_npc_texture(str(entry.get("sprite", "kid"))))
+	var node := _actor_sprite(null)
+	var sheets := _bind_sheets(node, entry)
 	var face := str(entry.get("facing", "down"))
 	_move_actor(node, spot, 24)
-	_set_frame(node, face, false)
+	_pose(node, sheets.ud, sheets.lr, face, 0.0, false)
 	actors.add_child(node)
 	entry["node"] = node
 	entry["tile_i"] = spot
+	entry["ud"] = sheets.ud
+	entry["lr"] = sheets.lr
 
 
 func _spawn_bunting() -> void:
@@ -833,6 +897,65 @@ func _move_actor(node: Sprite2D, spot: Vector2i, tex_h: int) -> void:
 	node.offset = Vector2(0, -tex_h)
 
 
+func _bind_sheets(node: Sprite2D, entry: Dictionary) -> Dictionary:
+	var id := Sheets.stem(entry)
+	if id == "" and entry.has("species"):
+		id = str(entry.species)
+	node.set_meta("sheet_id", id)
+	var ud := Sheets.texture_for(entry, "walk")
+	var lr := Sheets.texture_for(entry, "walk3")
+	var idle := Sheets.texture_for(entry, "idle")
+	if ud == null:
+		ud = idle
+	if lr == null:
+		lr = ud
+	return {"ud": ud, "lr": lr}
+
+
+func _pose(node: Sprite2D, ud: Variant, lr: Variant, dir: String, phase: float, moving: bool) -> void:
+	if node == null:
+		return
+	var side := dir == "left" or dir == "right"
+	var sheet: Texture2D = lr if side and lr is Texture2D else ud if ud is Texture2D else null
+	if sheet == null:
+		_set_frame(node, dir, moving)
+		return
+	node.texture = sheet
+	var index := int(DIR_FRAME.get(dir, 0))
+	if side and sheet.get_width() >= 192:
+		node.hframes = 12
+		var base := 6 if dir == "left" else 9
+		var step := 0
+		if moving:
+			step = int(phase * 3.0) % 3
+		node.frame = base + step
+		return
+	if sheet.get_width() >= 128:
+		node.hframes = 8
+		var base := index * 2
+		node.frame = base + (1 if moving and phase >= 0.5 else 0)
+		return
+	node.hframes = 4 if sheet.get_width() >= 64 else 1
+	node.frame = index if node.hframes >= 4 else 0
+
+
+func _slide_actors(delta: float) -> void:
+	for group in [npcs, creatures]:
+		for record in group:
+			if not bool(record.get("sliding", false)):
+				continue
+			record.slide_t = float(record.slide_t) + delta
+			var along := clampf(float(record.slide_t) / 0.25, 0.0, 1.0)
+			var start: Vector2 = record.slide_from
+			var dest: Vector2 = record.slide_to
+			var sprite: Sprite2D = record.node
+			sprite.position = start.lerp(dest, along).round()
+			_pose(sprite, record.get("ud"), record.get("lr"), str(record.facing), along, true)
+			if along >= 1.0:
+				record.sliding = false
+				sprite.position = dest.round()
+
+
 func _set_frame(node: Sprite2D, dir: String, stepping: bool) -> void:
 	var index := int(DIR_FRAME.get(dir, 0))
 	if node.hframes >= 8:
@@ -876,6 +999,9 @@ func _tick_motion(delta: float) -> void:
 
 
 func _npc_act(record: Dictionary) -> void:
+	if bool(record.get("sliding", false)):
+		record.timer = 0.05
+		return
 	var behavior := str(record.behavior)
 	if behavior == "turn":
 		var order: Array = record.get("dirs", [])
@@ -916,6 +1042,9 @@ func _npc_act(record: Dictionary) -> void:
 
 
 func _creature_act(record: Dictionary) -> void:
+	if bool(record.get("sliding", false)):
+		record.timer = 0.05
+		return
 	var behavior := str(record.get("behavior", "wander"))
 	var dir := ""
 	var reach := int(record.get("radius", 4))
@@ -973,9 +1102,11 @@ func _step_record(record: Dictionary, dir: String, reach: int, on_water: bool) -
 		return
 	record.tile = nxt
 	record.facing = dir
-	step_frame = 1 - step_frame
-	_move_actor(record.node, nxt, 24)
-	_set_frame(record.node, dir, true)
+	record.sliding = true
+	record.slide_from = record.node.position
+	record.slide_to = Vector2(nxt.x * 16, nxt.y * 16 + 16)
+	record.slide_t = 0.0
+	_pose(record.node, record.get("ud"), record.get("lr"), dir, 0.0, true)
 
 
 func _vacant(spot: Vector2i, except: Dictionary) -> bool:
@@ -993,47 +1124,160 @@ func _vacant(spot: Vector2i, except: Dictionary) -> bool:
 	return true
 
 
-func _try_move(dir: String) -> void:
-	facing = dir
-	Game.facing = dir
-	_set_frame(player, dir, false)
+func _assess(dir: String) -> String:
+	if not Rules.DELTA.has(dir):
+		return "bump"
 	var nxt: Vector2i = tile + Rules.DELTA[dir]
 	var warp: Dictionary = _warp_at(nxt)
 	if not warp.is_empty():
-		if not _warp_open(warp):
-			await _blocked_message(warp)
-			return
-		await _go_warp(warp, dir)
-		return
+		if _warp_open(warp):
+			return "warp"
+		var label := str(warp.get("to", "")).to_lower()
+		if "cave" in label:
+			return "prompt:strength"
+		if "ruin" in label or "jade" in label:
+			return "prompt:key"
+		return "prompt:locked"
 	if Rules.cell(map, nxt.x, nxt.y) == "C" and not _gates_open():
-		await Ui.lines([tr("field.gate")])
-		return
+		return "prompt:gate"
 	if Rules.cell(map, nxt.x, nxt.y) == "~" and not _can_surf(nxt):
-		await Ui.lines([tr("field.surf")])
-		return
+		return "prompt:surf"
 	if _npc_blocks(nxt):
-		Sfx.play("bump")
-		return
+		return "block"
 	var land := Rules.landing(map, tile, dir, _gates_open())
 	var creature := _creature_at(nxt)
-	if creature.is_empty():
+	if creature.is_empty() and land.x >= 0:
 		creature = _creature_at(land)
 	if not creature.is_empty():
 		if str(creature.get("interact", "")) != "":
-			Sfx.play("bump")
-			return
-		_wild_battle(str(creature.species), 3)
-		return
-	var surf := Rules.cell(map, nxt.x, nxt.y) == "~" and _can_surf(nxt)
-	if land.x < 0 and not surf:
-		Sfx.play("bump")
-		return
+			return "bump"
+		return "battle"
 	if land.x < 0:
-		land = nxt
-	var jumped := land != nxt and dir == "down"
-	await _commit_step(dir, land)
-	if jumped:
+		return "bump"
+	return "move"
+
+
+func _start_step(dir: String) -> void:
+	facing = dir
+	Game.facing = dir
+	_pose(player, player_ud, player_lr, dir, 0.0, false)
+	var kind := _assess(dir)
+	if kind == "bump" or kind == "block":
+		Sfx.play("bump")
+		Touch.buzz(16)
+		_pose(player, player_ud, player_lr, dir, 0.7, true)
+		return
+	if kind.begins_with("prompt:"):
+		busy = true
+		_say_prompt(kind)
+		return
+	if kind == "warp":
+		busy = true
+		_go_warp(_warp_at(tile + Rules.DELTA[dir]), dir)
+		return
+	if kind == "battle":
+		var nxt: Vector2i = tile + Rules.DELTA[dir]
+		var foe := _creature_at(nxt)
+		if foe.is_empty():
+			foe = _creature_at(Rules.landing(map, tile, dir, _gates_open()))
+		if not foe.is_empty():
+			_wild_battle(str(foe.species), 3)
+		return
+	var land := Rules.landing(map, tile, dir, _gates_open())
+	step_active = true
+	step_dir = dir
+	step_land = land
+	step_from = player.position
+	step_to = Vector2(land.x * 16, land.y * 16 + 16)
+	step_elapsed = 0.0
+	step_hop = land.y >= tile.y + 2 and dir == "down"
+	if hop_shadow != null:
+		hop_shadow.visible = step_hop
+
+
+func _advance_player(delta: float) -> void:
+	step_elapsed += delta
+	var duration := _step_seconds()
+	var along := clampf(step_elapsed / duration, 0.0, 1.0)
+	var pos := step_from.lerp(step_to, along)
+	if step_hop:
+		pos.y -= sin(along * PI) * 7.0
+		if hop_shadow != null:
+			hop_shadow.position = step_from.lerp(step_to, along) + Vector2(8, -2)
+			hop_shadow.visible = true
+	player.position = pos.round()
+	_pose(player, player_ud, player_lr, step_dir, along, true)
+	if along < 1.0:
+		return
+	player.position = step_to.round()
+	tile = step_land
+	Game.tile_x = tile.x
+	Game.tile_y = tile.y
+	step_active = false
+	if hop_shadow != null:
+		hop_shadow.visible = false
+	var hopped := step_hop
+	step_hop = false
+	busy = true
+	_arrive(hopped)
+
+
+func _arrive(hopped: bool) -> void:
+	if await _pickup_at(tile, false):
+		if is_inside_tree():
+			busy = false
+		return
+	if hopped:
 		await _maybe_tip("tip_ledge", tr("field.tip_ledge"))
+	await _shrine()
+	var table := Rules.grass_table(Rules.cell(map, tile.x, tile.y))
+	if table != "" and map.has("encounters"):
+		await _maybe_tip("tip_grass", tr("field.tip_grass"))
+		if not Game.just_battled and _roll_grass(table):
+			return
+	if _trainer_sight():
+		return
+	steps += 1
+	if steps % 20 == 0:
+		Game.autosave()
+	if is_inside_tree():
+		busy = false
+
+
+func _say_prompt(kind: String) -> void:
+	if kind == "prompt:surf":
+		await Ui.lines([tr("field.surf")])
+	elif kind == "prompt:gate":
+		await Ui.lines([tr("field.gate")])
+	elif kind == "prompt:strength":
+		await Ui.lines([tr("field.boulder")])
+	elif kind == "prompt:key":
+		await _blocked_message({"to": "jade ruin", "locked": true})
+	else:
+		await Ui.lines([tr("field.locked")])
+	if is_inside_tree():
+		busy = false
+
+
+func _step_seconds() -> float:
+	if bool(Data.options.get("auto_run", true)):
+		return 1.0 / 7.5
+	return 0.25
+
+
+func _tap_world(screen: Vector2) -> void:
+	if camera == null:
+		return
+	var world: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * screen
+	var spot := Vector2i(int(floor(world.x / 16.0)), int(floor(world.y / 16.0)))
+	if absi(spot.x - tile.x) + absi(spot.y - tile.y) > 2:
+		return
+	if spot != tile:
+		facing = _dir_toward(tile, spot)
+		Game.facing = facing
+		_pose(player, player_ud, player_lr, facing, 0.0, false)
+	busy = true
+	_finish_interact()
 
 
 func _commit_step(dir: String, nxt: Vector2i) -> void:
@@ -1523,3 +1767,108 @@ func _opposite(dir: String) -> String:
 			return "right"
 		_:
 			return "left"
+
+
+func audit_main_path() -> Array:
+	var problems: Array = []
+	if not _audit_seek(true):
+		problems.append("stuck before Route 1 at %s" % str(tile))
+		return problems
+	if str(Game.map_id) != "route_1":
+		problems.append("left town onto %s" % str(Game.map_id))
+		return problems
+	if not _audit_seek(false):
+		problems.append("stuck on Route 1 at %s" % str(tile))
+	return problems
+
+
+func _audit_seek(to_exit: bool) -> bool:
+	var plan: Array = _audit_plan(to_exit)
+	if plan.is_empty():
+		return false
+	for dir in plan:
+		var step := str(dir)
+		var kind := _assess(step)
+		if kind.begins_with("prompt:") or kind == "block" or kind == "battle":
+			push_error("path %s at %s facing %s" % [kind, str(tile), step])
+			return false
+		if kind == "warp":
+			_instant_warp(step)
+			return str(Game.map_id) == "route_1" if to_exit else false
+		var land := Rules.landing(map, tile, step, false)
+		if land.x < 0:
+			return false
+		tile = land
+		Game.tile_x = tile.x
+		Game.tile_y = tile.y
+	if to_exit:
+		return false
+	return tile.y <= 5
+
+
+func _audit_plan(to_exit: bool) -> Array:
+	var start := tile
+	var queue: Array = [start]
+	var prev := {start: Vector2i(-1, -1)}
+	var came: Dictionary = {}
+	var goal := Vector2i(-1, -1)
+	var warp_dir := ""
+	while not queue.is_empty():
+		var here: Vector2i = queue.pop_front()
+		tile = here
+		if to_exit and Rules.cell(map, here.x, here.y) == "E":
+			goal = here
+			break
+		if not to_exit and here.y <= 5 and Rules.cell(map, here.x, here.y) != "~":
+			goal = here
+			break
+		for dir in Rules.DELTA:
+			var kind := _assess(str(dir))
+			if to_exit and kind == "warp":
+				var warp: Dictionary = _warp_at(here + Rules.DELTA[str(dir)])
+				if _map_id_for(str(warp.get("to", ""))) == "route_1":
+					goal = here
+					warp_dir = str(dir)
+					break
+				continue
+			if kind != "move":
+				continue
+			var nxt := Rules.landing(map, here, str(dir), false)
+			if nxt.x < 0 or prev.has(nxt):
+				continue
+			prev[nxt] = here
+			came[nxt] = str(dir)
+			queue.append(nxt)
+		if goal.x >= 0:
+			break
+	tile = start
+	if goal.x < 0:
+		return []
+	var steps: Array = []
+	var cursor := goal
+	while cursor != start:
+		steps.append(str(came[cursor]))
+		cursor = prev[cursor]
+	steps.reverse()
+	if warp_dir != "":
+		steps.append(warp_dir)
+	return steps
+
+
+func _audit_key(at: Vector2i, dir: String) -> String:
+	return "%s:%d,%d:%s" % [Game.map_id, at.x, at.y, dir]
+
+
+func _instant_warp(dir: String) -> void:
+	var warp := _warp_at(tile + Rules.DELTA[dir])
+	var label := str(warp.get("to", ""))
+	var dest := _map_id_for(label)
+	var landing := _landing(dest, warp, dir)
+	Game.map_id = dest
+	Game.tile_x = landing.x
+	Game.tile_y = landing.y
+	Game.facing = _arrival_facing(dest, dir)
+	warps.clear()
+	interact_spots.clear()
+	_load_map()
+	_index_warps()

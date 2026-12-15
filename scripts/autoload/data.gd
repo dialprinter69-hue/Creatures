@@ -21,9 +21,10 @@ var options := {
 	"battle_speed": 1,
 	"auto_run": true,
 	"exp_share": true,
-	"pad_mode": "fixed",
+	"pad_mode": "floating",
 	"pad_scale": 1.0,
 	"pad_side": "left",
+	"pad_opacity": 0.72,
 }
 
 
@@ -80,9 +81,10 @@ func _load_settings() -> void:
 		"battle_speed": 1,
 		"auto_run": true,
 		"exp_share": true,
-		"pad_mode": "fixed",
+		"pad_mode": "floating",
 		"pad_scale": 1.0,
 		"pad_side": "left",
+		"pad_opacity": 0.72,
 	}
 	if not FileAccess.file_exists("user://settings.json"):
 		return
@@ -100,9 +102,10 @@ func _load_settings() -> void:
 	options.battle_speed = clampi(int(parsed.get("battle_speed", 1)), 1, 3)
 	options.auto_run = bool(parsed.get("auto_run", true))
 	options.exp_share = bool(parsed.get("exp_share", true))
-	options.pad_mode = "floating" if str(parsed.get("pad_mode", "fixed")) == "floating" else "fixed"
+	options.pad_mode = "fixed" if str(parsed.get("pad_mode", "floating")) == "fixed" else "floating"
 	options.pad_scale = clampf(float(parsed.get("pad_scale", 1.0)), 0.8, 1.4)
 	options.pad_side = "right" if str(parsed.get("pad_side", "left")) == "right" else "left"
+	options.pad_opacity = clampf(float(parsed.get("pad_opacity", 0.72)), 0.35, 1.0)
 
 
 func _save_settings() -> void:
