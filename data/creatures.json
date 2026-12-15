@@ -1,0 +1,6236 @@
+{
+  "version": 1,
+  "creatures": [
+    {
+      "number": 1,
+      "id": "mosslet",
+      "name_en": "Mosslet",
+      "name_es": "Musgolín",
+      "types": [
+        "Flora"
+      ],
+      "stats": {
+        "hp": 59,
+        "atk": 46,
+        "def": 46,
+        "spa": 47,
+        "spd": 56,
+        "spe": 46
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 16,
+        "into": "slothbloom",
+        "detail": "Nivel 16 → Perezeiba"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "lashvine"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Perezoso de tres dedos",
+      "where": "Inicial: regalo en Pueblo Alba",
+      "design_en": "Round gray-green sloth cub covered in moss, with a brown mask and long cream claws.",
+      "design_es": "Bolita redonda verde grisácea cubierta de musgo, antifaz café y garras largas color crema",
+      "concept_art": "starter-planta.jpg"
+    },
+    {
+      "number": 2,
+      "id": "slothbloom",
+      "name_en": "Slothbloom",
+      "name_es": "Perezeiba",
+      "types": [
+        "Flora"
+      ],
+      "stats": {
+        "hp": 78,
+        "atk": 57,
+        "def": 62,
+        "spa": 64,
+        "spd": 83,
+        "spe": 61
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 34,
+        "into": "canopoth",
+        "detail": "Nivel 34 → Ceibatitán"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "lashvine"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Perezoso + orquídea",
+      "where": "Evolución",
+      "design_en": "Broad, slow sloth with a small ceiba sapling and a pink orchid on its back.",
+      "design_es": "Silueta ancha y lenta; arbolito de ceiba y una orquídea rosa en la espalda",
+      "concept_art": "starter-planta.jpg"
+    },
+    {
+      "number": 3,
+      "id": "canopoth",
+      "name_en": "Canopoth",
+      "name_es": "Ceibatitán",
+      "types": [
+        "Flora",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 114,
+        "atk": 67,
+        "def": 103,
+        "spa": 70,
+        "spd": 97,
+        "spe": 59
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "lashvine"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Perezoso gigante + ceiba",
+      "where": "Evolución",
+      "design_en": "Giant four-legged sloth with bark arms, hanging vines, and a canopy of pink flowers.",
+      "design_es": "Gigante de cuatro patas, brazos de corteza, lianas colgantes y copa con flores rosas",
+      "concept_art": "starter-planta.jpg"
+    },
+    {
+      "number": 4,
+      "id": "xolspark",
+      "name_en": "Xolspark",
+      "name_es": "Xolchispa",
+      "types": [
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 43,
+        "atk": 65,
+        "def": 41,
+        "spa": 47,
+        "spd": 46,
+        "spe": 58
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 16,
+        "into": "xolblaze",
+        "detail": "Nivel 16 → Xolcán"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "ember_nip"
+        },
+        {
+          "level": 5,
+          "move": "cinder_rush"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "wildfire_pounce"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "orb",
+      "family": "Iniciales",
+      "base": "Xoloitzcuintle (perro sin pelo mexicano)",
+      "where": "Inicial: regalo en Pueblo Alba",
+      "design_en": "Slate-gray hairless pup with huge ears, an orange flame on its brow, and a coal on its tail.",
+      "design_es": "Cachorro gris pizarra de orejas enormes, penacho de llama naranja en la frente y brasa en la cola",
+      "concept_art": "starter-fuego.jpg"
+    },
+    {
+      "number": 5,
+      "id": "xolblaze",
+      "name_en": "Xolblaze",
+      "name_es": "Xolcán",
+      "types": [
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 59,
+        "atk": 84,
+        "def": 64,
+        "spa": 61,
+        "spd": 60,
+        "spe": 77
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 36,
+        "into": "xolwraith",
+        "detail": "Nivel 36 → Xolcatl"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "ember_nip"
+        },
+        {
+          "level": 5,
+          "move": "cinder_rush"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "wildfire_pounce"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Xoloitzcuintle",
+      "where": "Evolución",
+      "design_en": "Tall slender hairless dog with an orange fire mane and glowing marks on its paws.",
+      "design_es": "Perro alto y esbelto con melena de fuego naranja y marcas incandescentes en las patas",
+      "concept_art": "starter-fuego.jpg"
+    },
+    {
+      "number": 6,
+      "id": "xolwraith",
+      "name_en": "Xolwraith",
+      "name_es": "Xolcatl",
+      "types": [
+        "Blaze",
+        "Spirit"
+      ],
+      "stats": {
+        "hp": 72,
+        "atk": 97,
+        "def": 71,
+        "spa": 97,
+        "spd": 66,
+        "spe": 107
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "ember_nip"
+        },
+        {
+          "level": 5,
+          "move": "spook"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "cinder_rush"
+        },
+        {
+          "level": 12,
+          "move": "wildfire_pounce"
+        },
+        {
+          "level": 16,
+          "move": "wail"
+        }
+      ],
+      "shape": "orb",
+      "family": "Iniciales",
+      "base": "Xoloitzcuintle, guía de almas",
+      "where": "Evolución",
+      "design_en": "Lanky hairless dog with turquoise and orange flames and white bone-like facial marks.",
+      "design_es": "Perro espigado con llamas turquesa y naranja y marcas blancas de hueso en la cara",
+      "concept_art": "starter-fuego.jpg"
+    },
+    {
+      "number": 7,
+      "id": "capybub",
+      "name_en": "Capybub",
+      "name_es": "Capichapo",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 62,
+        "atk": 45,
+        "def": 54,
+        "spa": 47,
+        "spd": 46,
+        "spe": 46
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 16,
+        "into": "capyrill",
+        "detail": "Nivel 16 → Capirrío"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Capibara",
+      "where": "Inicial: regalo en Pueblo Alba",
+      "design_en": "Stocky blue-green capybara pup with a cream belly and a tuft of reeds on its head.",
+      "design_es": "Cachorro robusto azul verdoso, panza crema y penacho de juncos en la cabeza",
+      "concept_art": "starter-agua.jpg"
+    },
+    {
+      "number": 8,
+      "id": "capyrill",
+      "name_en": "Capyrill",
+      "name_es": "Capirrío",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 79,
+        "atk": 62,
+        "def": 75,
+        "spa": 64,
+        "spd": 64,
+        "spe": 61
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 36,
+        "into": "capycascade",
+        "detail": "Nivel 36 → Capiguazú"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Iniciales",
+      "base": "Capibara",
+      "where": "Evolución",
+      "design_en": "Capybara whose coat swirls like water, with two reed-like blue crests and a white back stripe.",
+      "design_es": "Pelaje con espirales de agua, dos crestas azules como juncos y franja blanca en el lomo",
+      "concept_art": "starter-agua.jpg"
+    },
+    {
+      "number": 9,
+      "id": "capycascade",
+      "name_en": "Capycascade",
+      "name_es": "Capiguazú",
+      "types": [
+        "Tide",
+        "Stone"
+      ],
+      "stats": {
+        "hp": 102,
+        "atk": 92,
+        "def": 125,
+        "spa": 71,
+        "spd": 70,
+        "spe": 50
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "pebble"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "rock_tumble"
+        }
+      ],
+      "shape": "rock",
+      "family": "Iniciales",
+      "base": "Capibara + canto rodado",
+      "where": "Evolución",
+      "design_en": "Round capybara with river-stone plates on its back and a cascading blue mane.",
+      "design_es": "Mole redonda con placas de piedra de río en el lomo y melena azul en cascada",
+      "concept_art": "starter-agua.jpg"
+    },
+    {
+      "number": 10,
+      "id": "eyegrub",
+      "name_en": "Eyegrub",
+      "name_es": "Orugín",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 44,
+        "atk": 56,
+        "def": 48,
+        "spa": 47,
+        "spd": 46,
+        "spe": 59
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 6,
+        "into": "owlcoon",
+        "detail": "Nivel 6 → Capullón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Oruga de mariposa búho",
+      "where": "Zona: Ruta 1 (hierba alta)",
+      "design_en": "Stage 1: chubby olive-green caterpillar with eye-shaped spots along its back.",
+      "design_es": "Oruga verde oliva con manchas en forma de ojo a lo largo del lomo",
+      "concept_art": "010-012-line-eyegrub.jpg"
+    },
+    {
+      "number": 11,
+      "id": "owlcoon",
+      "name_en": "Owlcoon",
+      "name_es": "Capullón",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 58,
+        "atk": 77,
+        "def": 66,
+        "spa": 59,
+        "spd": 61,
+        "spe": 84
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 12,
+        "into": "strixmoth",
+        "detail": "Nivel 12 → Lechuzalas"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Bichos",
+      "base": "Crisálida",
+      "where": "Zona: Ruta 1 (hierba alta)",
+      "design_en": "Stage 2: brown chrysalis hanging from a hook-like twig, with two painted blue eyes on it.",
+      "design_es": "Capullo café con dos ojos azules pintados, cuelga de las ramas",
+      "concept_art": "010-012-line-eyegrub.jpg"
+    },
+    {
+      "number": 12,
+      "id": "strixmoth",
+      "name_en": "Strixmoth",
+      "name_es": "Lechuzalas",
+      "types": [
+        "Swarm",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 71,
+        "atk": 87,
+        "def": 75,
+        "spa": 78,
+        "spd": 67,
+        "spe": 132
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Bichos",
+      "base": "Mariposa búho (Caligo)",
+      "where": "Evolución",
+      "design_en": "Stage 3: large owl-butterfly with fuzzy body, curled antennae and brown wings bearing huge blue and yellow eye-spots that look like owl eyes.",
+      "design_es": "Alas pardas con enormes ojos azules y amarillos que parecen de lechuza",
+      "concept_art": "010-012-line-eyegrub.jpg"
+    },
+    {
+      "number": 13,
+      "id": "grubhorn",
+      "name_en": "Grubhorn",
+      "name_es": "Cuernín",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 45,
+        "atk": 55,
+        "def": 45,
+        "spa": 48,
+        "spd": 46,
+        "spe": 61
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 8,
+        "into": "rhinoshell",
+        "detail": "Nivel 8 → Cuernazo"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Larva de escarabajo",
+      "where": "Zona: Ruta 2",
+      "design_en": "Stage 1: plump white C-shaped beetle grub with a brown head.",
+      "design_es": "Larva blanca regordeta en forma de C con cabeza café",
+      "concept_art": "013-015-line-grubhorn.jpg"
+    },
+    {
+      "number": 14,
+      "id": "rhinoshell",
+      "name_en": "Rhinoshell",
+      "name_es": "Cuernazo",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 63,
+        "atk": 76,
+        "def": 60,
+        "spa": 64,
+        "spd": 64,
+        "spe": 78
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 26,
+        "into": "herculord",
+        "detail": "Nivel 26 → Hércoruz"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Escarabajo rinoceronte",
+      "where": "Zona: Ruta 3",
+      "design_en": "Stage 2: dark green glossy rhinoceros beetle with one short horn on its forehead.",
+      "design_es": "Escarabajo verde oscuro con un cuerno corto en la frente",
+      "concept_art": "013-015-line-grubhorn.jpg"
+    },
+    {
+      "number": 15,
+      "id": "herculord",
+      "name_en": "Herculord",
+      "name_es": "Hércoruz",
+      "types": [
+        "Swarm",
+        "Brawl"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 121,
+        "def": 77,
+        "spa": 71,
+        "spd": 68,
+        "spe": 100
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "jab"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "horn_rush"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Escarabajo Hércules",
+      "where": "Evolución",
+      "design_en": "Stage 3: large muscular Hercules beetle with two long golden pincer-like horns, glossy black wing cases, fighter stance.",
+      "design_es": "Dos cuernos largos dorados como tenazas y élitros negros brillantes",
+      "concept_art": "013-015-line-grubhorn.jpg"
+    },
+    {
+      "number": 16,
+      "id": "cucuglow",
+      "name_en": "Cucuglow",
+      "name_es": "Cocuyín",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 48,
+        "atk": 58,
+        "def": 47,
+        "spa": 45,
+        "spd": 45,
+        "spe": 57
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 20,
+        "into": "cucuvolt",
+        "detail": "Nivel 20 → Cocuyante"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Cocuyo (luciérnaga)",
+      "where": "Zona: Ruta 2 (solo de noche)",
+      "design_en": "Stage 1: flat black click-beetle with two glowing green lantern spots on its abdomen.",
+      "design_es": "Escarabajo plano negro con dos faroles verdes en el abdomen",
+      "concept_art": "016-017-line-cucuglow.jpg"
+    },
+    {
+      "number": 17,
+      "id": "cucuvolt",
+      "name_en": "Cucuvolt",
+      "name_es": "Cocuyante",
+      "types": [
+        "Swarm",
+        "Volt"
+      ],
+      "stats": {
+        "hp": 57,
+        "atk": 68,
+        "def": 51,
+        "spa": 84,
+        "spd": 52,
+        "spe": 93
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "spark_jolt"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "bolt_arc"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Cocuyo",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger elongated beetle with pulsing green-blue lights along its body, spiral antennae and small electric sparks.",
+      "design_es": "Cuerpo alargado, luces verde azuladas que parpadean y antenas en espiral",
+      "concept_art": "016-017-line-cucuglow.jpg"
+    },
+    {
+      "number": 18,
+      "id": "hopsprout",
+      "name_en": "Hopsprout",
+      "name_es": "Chapulete",
+      "types": [
+        "Swarm"
+      ],
+      "stats": {
+        "hp": 44,
+        "atk": 53,
+        "def": 45,
+        "spa": 50,
+        "spd": 45,
+        "spe": 63
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 22,
+        "into": "cornleaper",
+        "detail": "Nivel 22 → Chapuleón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Chapulín (saltamontes)",
+      "where": "Zona: Ruta 3 (pastizal)",
+      "design_en": "Stage 1: reddish grasshopper with huge hind legs and big eyes.",
+      "design_es": "Saltamontes rojizo de patas traseras enormes y ojos grandes",
+      "concept_art": "018-019-line-hopsprout.jpg"
+    },
+    {
+      "number": 19,
+      "id": "cornleaper",
+      "name_en": "Cornleaper",
+      "name_es": "Chapuleón",
+      "types": [
+        "Swarm",
+        "Flora"
+      ],
+      "stats": {
+        "hp": 69,
+        "atk": 68,
+        "def": 61,
+        "spa": 57,
+        "spd": 80,
+        "spe": 70
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "moss_slap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "lashvine"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Saltamontes + hoja de maíz",
+      "where": "Evolución",
+      "design_en": "Stage 2: slender larger grasshopper with wings like green corn leaves and serrated legs, plant motifs.",
+      "design_es": "Esbelto, alas como hojas de milpa y patas dentadas",
+      "concept_art": "018-019-line-hopsprout.jpg"
+    },
+    {
+      "number": 20,
+      "id": "sandsting",
+      "name_en": "Sandsting",
+      "name_es": "Alacrín",
+      "types": [
+        "Swarm",
+        "Venom"
+      ],
+      "stats": {
+        "hp": 41,
+        "atk": 64,
+        "def": 46,
+        "spa": 43,
+        "spd": 49,
+        "spe": 57
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 26,
+        "into": "boltsting",
+        "detail": "Nivel 26 → Alacrayo"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "sting"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "toxic_spit"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Alacrán",
+      "where": "Zona: Desierto Sequía",
+      "design_en": "Stage 1: small sand-colored scorpion with a pink stinger.",
+      "design_es": "Alacrán pequeño color arena con aguijón rosado",
+      "concept_art": "020-021-line-sandsting.jpg"
+    },
+    {
+      "number": 21,
+      "id": "boltsting",
+      "name_en": "Boltsting",
+      "name_es": "Alacrayo",
+      "types": [
+        "Swarm",
+        "Venom"
+      ],
+      "stats": {
+        "hp": 63,
+        "atk": 83,
+        "def": 63,
+        "spa": 55,
+        "spd": 68,
+        "spe": 73
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "swarm_nip"
+        },
+        {
+          "level": 5,
+          "move": "sting"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "leech_nibble"
+        },
+        {
+          "level": 12,
+          "move": "swarm_rush"
+        },
+        {
+          "level": 16,
+          "move": "toxic_spit"
+        }
+      ],
+      "shape": "bug",
+      "family": "Bichos",
+      "base": "Escorpión",
+      "where": "Evolución",
+      "design_en": "Stage 2: long black-violet scorpion with broad claws and a stinger shaped like a lightning bolt, purple venom drip.",
+      "design_es": "Largo, negro violáceo, pinzas anchas y aguijón en forma de rayo",
+      "concept_art": "020-021-line-sandsting.jpg"
+    },
+    {
+      "number": 22,
+      "id": "mockling",
+      "name_en": "Mockling",
+      "name_es": "Cenzonito",
+      "types": [
+        "Plain",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 49,
+        "atk": 41,
+        "def": 47,
+        "spa": 47,
+        "spd": 46,
+        "spe": 70
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 16,
+        "into": "warblefan",
+        "detail": "Nivel 16 → Cenzontle"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Cenzontle (sinsonte)",
+      "where": "Zona: Ruta 1",
+      "design_en": "Stage 1: small round gray and white songbird (mockingbird) with white wing bars and a long tail.",
+      "design_es": "Pájaro gris y blanco con rayas blancas en las alas y cola larga",
+      "concept_art": "022-024-line-mockling.jpg"
+    },
+    {
+      "number": 23,
+      "id": "warblefan",
+      "name_en": "Warblefan",
+      "name_es": "Cenzontle",
+      "types": [
+        "Plain",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 57,
+        "def": 61,
+        "spa": 68,
+        "spd": 58,
+        "spe": 88
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 34,
+        "into": "mocklyre",
+        "detail": "Nivel 34 → Cenzonlira"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Cenzontle",
+      "where": "Zona: Ruta 4 (raro)",
+      "design_en": "Stage 2: larger speckled mockingbird with a crest that fans open like a hand fan while singing, long tail.",
+      "design_es": "Plumaje moteado y cresta que se abre como abanico al cantar",
+      "concept_art": "022-024-line-mockling.jpg"
+    },
+    {
+      "number": 24,
+      "id": "mocklyre",
+      "name_en": "Mocklyre",
+      "name_es": "Cenzonlira",
+      "types": [
+        "Plain",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 83,
+        "atk": 73,
+        "def": 76,
+        "spa": 83,
+        "spd": 80,
+        "spe": 115
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Ave lira",
+      "where": "Evolución",
+      "design_en": "Stage 3: elegant bird with a lyre-shaped tail of silver feathers and a cream chest, regal singing posture.",
+      "design_es": "Cola en forma de lira con plumas plateadas y pecho crema",
+      "concept_art": "022-024-line-mockling.jpg"
+    },
+    {
+      "number": 25,
+      "id": "hummlet",
+      "name_en": "Hummlet",
+      "name_es": "Chupín",
+      "types": [
+        "Gale"
+      ],
+      "stats": {
+        "hp": 44,
+        "atk": 42,
+        "def": 45,
+        "spa": 55,
+        "spd": 44,
+        "spe": 70
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 18,
+        "into": "petalhum",
+        "detail": "Nivel 18 → Chuparrosa"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "gust"
+        },
+        {
+          "level": 5,
+          "move": "wing_beat"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "gale_dive"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Colibrí",
+      "where": "Zona: Ruta 2 (campos de flores)",
+      "design_en": "Stage 1: tiny emerald-green hummingbird with a fuchsia throat and blurred wings.",
+      "design_es": "Diminuto, verde esmeralda con garganta fucsia y alas borrosas",
+      "concept_art": "025-026-line-hummlet.jpg"
+    },
+    {
+      "number": 26,
+      "id": "petalhum",
+      "name_en": "Petalhum",
+      "name_es": "Chuparrosa",
+      "types": [
+        "Gale",
+        "Flora"
+      ],
+      "stats": {
+        "hp": 70,
+        "atk": 53,
+        "def": 54,
+        "spa": 68,
+        "spd": 75,
+        "spe": 85
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "gust"
+        },
+        {
+          "level": 5,
+          "move": "moss_slap"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wing_beat"
+        },
+        {
+          "level": 12,
+          "move": "gale_dive"
+        },
+        {
+          "level": 16,
+          "move": "lashvine"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Colibrí + hibisco",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger hummingbird with a long curved beak and a tail made of red hibiscus petals, green body.",
+      "design_es": "Pico largo y curvo, cola de pétalos rojos",
+      "concept_art": "025-026-line-hummlet.jpg"
+    },
+    {
+      "number": 27,
+      "id": "hootlet",
+      "name_en": "Hootlet",
+      "name_es": "Tecolín",
+      "types": [
+        "Plain",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 51,
+        "atk": 41,
+        "def": 46,
+        "spa": 50,
+        "spd": 47,
+        "spe": 65
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 20,
+        "into": "omenowl",
+        "detail": "Nivel 20 → Tecolote"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Tecolote (búho)",
+      "where": "Zona: Ruta 3 (solo de noche)",
+      "design_en": "Stage 1: round brown owlet with white eyebrows.",
+      "design_es": "Búho redondo color café con cejas blancas",
+      "concept_art": "027-028-line-hootlet.jpg"
+    },
+    {
+      "number": 28,
+      "id": "omenowl",
+      "name_en": "Omenowl",
+      "name_es": "Tecolote",
+      "types": [
+        "Gale",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 57,
+        "atk": 76,
+        "def": 54,
+        "spa": 62,
+        "spd": 55,
+        "spe": 101
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "gust"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wing_beat"
+        },
+        {
+          "level": 12,
+          "move": "gale_dive"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "bird",
+      "family": "Aves",
+      "base": "Búho (ave de presagio)",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger gray-purple horned owl with fixed yellow eyes and long ear tufts, ominous look.",
+      "design_es": "Gris morado, ojos amarillos fijos y penachos largos",
+      "concept_art": "027-028-line-hootlet.jpg"
+    },
+    {
+      "number": 29,
+      "id": "cavylet",
+      "name_en": "Cavylet",
+      "name_es": "Cuyín",
+      "types": [
+        "Plain"
+      ],
+      "stats": {
+        "hp": 57,
+        "atk": 48,
+        "def": 45,
+        "spa": 50,
+        "spd": 49,
+        "spe": 51
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 14,
+        "into": "cavymane",
+        "detail": "Nivel 14 → Cuyorán"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Cuy (conejillo de Indias)",
+      "where": "Zona: Ruta 1",
+      "design_en": "Stage 1: round orange and cream guinea pig with no tail and chubby cheeks.",
+      "design_es": "Bolita naranja y crema sin cola y con mejillas redondas",
+      "concept_art": "029-030-line-cavylet.jpg"
+    },
+    {
+      "number": 30,
+      "id": "cavymane",
+      "name_en": "Cavymane",
+      "name_es": "Cuyorán",
+      "types": [
+        "Plain"
+      ],
+      "stats": {
+        "hp": 72,
+        "atk": 63,
+        "def": 68,
+        "spa": 69,
+        "spd": 68,
+        "spe": 65
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Cuy de pelo largo",
+      "where": "Zona: Ruta 4 (raro)",
+      "design_en": "Stage 2: larger long-haired guinea pig with wavy flowing hair, a mane and very long whiskers.",
+      "design_es": "Pelo largo ondulado, melena y bigotes largos",
+      "concept_art": "029-030-line-cavylet.jpg"
+    },
+    {
+      "number": 31,
+      "id": "gophlet",
+      "name_en": "Gophlet",
+      "name_es": "Tuzín",
+      "types": [
+        "Terra"
+      ],
+      "stats": {
+        "hp": 61,
+        "atk": 42,
+        "def": 67,
+        "spa": 47,
+        "spd": 47,
+        "spe": 36
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 18,
+        "into": "quarrygoph",
+        "detail": "Nivel 18 → Tuzatera"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mud_kick"
+        },
+        {
+          "level": 5,
+          "move": "quake_hop"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "fissure_slam"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Tuza",
+      "where": "Zona: Ruta 3",
+      "design_en": "Stage 1: brown pocket gopher rodent with huge front claws and dirt-smudged cheeks.",
+      "design_es": "Roedor café de garras delanteras enormes y mejillas manchadas de tierra",
+      "concept_art": "031-032-line-gophlet.jpg"
+    },
+    {
+      "number": 32,
+      "id": "quarrygoph",
+      "name_en": "Quarrygoph",
+      "name_es": "Tuzatera",
+      "types": [
+        "Terra"
+      ],
+      "stats": {
+        "hp": 76,
+        "atk": 64,
+        "def": 88,
+        "spa": 62,
+        "spd": 61,
+        "spe": 54
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mud_kick"
+        },
+        {
+          "level": 5,
+          "move": "quake_hop"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "fissure_slam"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "rock",
+      "family": "Mamíferos y mascotas",
+      "base": "Tuza gigante",
+      "where": "Cueva: Cueva Eco",
+      "design_en": "Stage 2: giant gopher with shovel-like claws and a natural stone helmet on its head.",
+      "design_es": "Garras como palas y un casco natural de piedra",
+      "concept_art": "031-032-line-gophlet.jpg"
+    },
+    {
+      "number": 33,
+      "id": "embossum",
+      "name_en": "Embossum",
+      "name_es": "Tlacuachín",
+      "types": [
+        "Plain"
+      ],
+      "stats": {
+        "hp": 60,
+        "atk": 47,
+        "def": 48,
+        "spa": 48,
+        "spd": 51,
+        "spe": 46
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 18,
+        "into": "pyrossum",
+        "detail": "Nivel 18 → Tlacuafuego"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Tlacuache (zarigüeya)",
+      "where": "Zona: Ruta 1 (de noche)",
+      "design_en": "Stage 1: pinkish-gray opossum with a hairless prehensile tail whose tip glows like an ember.",
+      "design_es": "Gris rosado con cola prensil sin pelo y punta como brasa",
+      "concept_art": "033-034-line-embossum.jpg"
+    },
+    {
+      "number": 34,
+      "id": "pyrossum",
+      "name_en": "Pyrossum",
+      "name_es": "Tlacuafuego",
+      "types": [
+        "Plain",
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 72,
+        "atk": 85,
+        "def": 59,
+        "spa": 59,
+        "spd": 56,
+        "spe": 74
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "ember_nip"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "cinder_rush"
+        }
+      ],
+      "shape": "orb",
+      "family": "Mamíferos y mascotas",
+      "base": "Tlacuache, ladrón del fuego",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger ash-gray opossum with a long snout and a tail wreathed in flame.",
+      "design_es": "Hocico largo, pelaje gris ceniza y cola llameante",
+      "concept_art": "033-034-line-embossum.jpg"
+    },
+    {
+      "number": 35,
+      "id": "zapchi",
+      "name_en": "Zapchi",
+      "name_es": "Chinchín",
+      "types": [
+        "Volt"
+      ],
+      "stats": {
+        "hp": 46,
+        "atk": 41,
+        "def": 45,
+        "spa": 66,
+        "spd": 46,
+        "spe": 56
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "friendship",
+        "level": 0,
+        "into": "zapchilla",
+        "detail": "Amistad → Chinchispa"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spark_jolt"
+        },
+        {
+          "level": 5,
+          "move": "bolt_arc"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "thunder_tail"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Chinchilla bebé",
+      "where": "Regalo: huevo en la Central Eléctrica",
+      "design_en": "Stage 1: tiny round baby chinchilla in lavender-gray with sky-blue cheeks and a small spark at its tail tip.",
+      "design_es": "Bolita gris lavanda con mejillas celestes y una chispa en la cola",
+      "concept_art": "035-037-line-zapchi.jpg"
+    },
+    {
+      "number": 36,
+      "id": "zapchilla",
+      "name_en": "Zapchilla",
+      "name_es": "Chinchispa",
+      "types": [
+        "Volt"
+      ],
+      "stats": {
+        "hp": 58,
+        "atk": 57,
+        "def": 62,
+        "spa": 88,
+        "spd": 59,
+        "spe": 81
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "stone",
+        "level": 0,
+        "into": "stormchilla",
+        "detail": "Piedra Rayo → Chinchirayo"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spark_jolt"
+        },
+        {
+          "level": 5,
+          "move": "bolt_arc"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "thunder_tail"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Chinchilla",
+      "where": "Zona: Ruta 4 (junto a la Central)",
+      "design_en": "Stage 2: gray chinchilla with electric-blue cheeks, round ears and a zigzag tail.",
+      "design_es": "Gris con mejillas azul eléctrico, orejas redondas y cola en zigzag",
+      "concept_art": "035-037-line-zapchi.jpg"
+    },
+    {
+      "number": 37,
+      "id": "stormchilla",
+      "name_en": "Stormchilla",
+      "name_es": "Chinchirayo",
+      "types": [
+        "Volt"
+      ],
+      "stats": {
+        "hp": 74,
+        "atk": 81,
+        "def": 70,
+        "spa": 117,
+        "spd": 73,
+        "spe": 95
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spark_jolt"
+        },
+        {
+          "level": 5,
+          "move": "bolt_arc"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "thunder_tail"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Chinchilla",
+      "where": "Evolución",
+      "design_en": "Stage 3: large fluffy silver chinchilla with a crest of blue lightning bolts and a giant bolt-shaped tail, crackling electric aura.",
+      "design_es": "Pelaje plateado esponjoso, cresta de rayos y cola gigante en forma de rayo",
+      "concept_art": "035-037-line-zapchi.jpg"
+    },
+    {
+      "number": 38,
+      "id": "coatling",
+      "name_en": "Coatling",
+      "name_es": "Coatín",
+      "types": [
+        "Plain"
+      ],
+      "stats": {
+        "hp": 82,
+        "atk": 69,
+        "def": 72,
+        "spa": 74,
+        "spd": 68,
+        "spe": 75
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Ramifica en 5 formas (objeto o amistad)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí",
+      "where": "Regalo: Ciudad Marea",
+      "design_en": "Creature 1: normal brown coati with a ringed tail and a long mobile snout.",
+      "design_es": "Café con cola anillada y hocico largo y móvil",
+      "concept_art": "038-040-line-coatling.jpg"
+    },
+    {
+      "number": 39,
+      "id": "coatiflame",
+      "name_en": "Coatiflame",
+      "name_es": "Coatibrasa",
+      "types": [
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 64,
+        "atk": 98,
+        "def": 64,
+        "spa": 65,
+        "spd": 68,
+        "spe": 81
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Piedra Brasa"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "ember_nip"
+        },
+        {
+          "level": 5,
+          "move": "cinder_rush"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "wildfire_pounce"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "orb",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí + brasa",
+      "where": "Evolución",
+      "design_en": "Creature 2: red-furred coati of the same body shape whose tail rings glow like hot coals.",
+      "design_es": "Pelaje rojizo con anillos en la cola que brillan como carbón",
+      "concept_art": "038-040-line-coatling.jpg"
+    },
+    {
+      "number": 40,
+      "id": "coatiwave",
+      "name_en": "Coatiwave",
+      "name_es": "Coatirrío",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 93,
+        "atk": 71,
+        "def": 79,
+        "spa": 64,
+        "spd": 72,
+        "spe": 61
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Piedra Marea"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí + nutria",
+      "where": "Evolución",
+      "design_en": "Creature 3: blue-furred coati of the same body shape with fin-like ears and a blue ringed tail.",
+      "design_es": "Pelaje azul, orejas con aletas y cola anillada azul",
+      "concept_art": "038-040-line-coatling.jpg"
+    },
+    {
+      "number": 41,
+      "id": "coatibloom",
+      "name_en": "Coatibloom",
+      "name_es": "Coatiflor",
+      "types": [
+        "Flora"
+      ],
+      "stats": {
+        "hp": 81,
+        "atk": 64,
+        "def": 70,
+        "spa": 71,
+        "spd": 89,
+        "spe": 65
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Piedra Hoja"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "lashvine"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí + flor",
+      "where": "Evolución",
+      "design_en": "Creature 1: light-green-furred coati with a ringed tail and a large flower blooming on the tail tip.",
+      "design_es": "Pelaje verde claro con una flor grande en la punta de la cola",
+      "concept_art": "041-043-line-coatibloom.jpg"
+    },
+    {
+      "number": 42,
+      "id": "coatifrost",
+      "name_en": "Coatifrost",
+      "name_es": "Coatiescarcha",
+      "types": [
+        "Frost"
+      ],
+      "stats": {
+        "hp": 66,
+        "atk": 65,
+        "def": 72,
+        "spa": 83,
+        "spd": 89,
+        "spe": 65
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Piedra Escarcha"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "frost_nip"
+        },
+        {
+          "level": 5,
+          "move": "rime_coat"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "whiteout"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí + hielo",
+      "where": "Evolución",
+      "design_en": "Creature 2: white-blue frosty coati with crystal ice rings on its tail.",
+      "design_es": "Blanco azulado con anillos de cristal en la cola",
+      "concept_art": "041-043-line-coatibloom.jpg"
+    },
+    {
+      "number": 43,
+      "id": "coatimoon",
+      "name_en": "Coatimoon",
+      "name_es": "Coatiluna",
+      "types": [
+        "Shade"
+      ],
+      "stats": {
+        "hp": 66,
+        "atk": 89,
+        "def": 68,
+        "spa": 66,
+        "spd": 68,
+        "spe": 83
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Amistad (de noche)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "night_snap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Coatí + luna",
+      "where": "Evolución",
+      "design_en": "Creature 3: dark purple coati whose tail rings glow moon-yellow, nocturnal look.",
+      "design_es": "Morado oscuro con anillos de la cola que brillan amarillo luna",
+      "concept_art": "041-043-line-coatibloom.jpg"
+    },
+    {
+      "number": 44,
+      "id": "alpafluff",
+      "name_en": "Alpafluff",
+      "name_es": "Alpaquín",
+      "types": [
+        "Plain",
+        "Frost"
+      ],
+      "stats": {
+        "hp": 52,
+        "atk": 44,
+        "def": 47,
+        "spa": 54,
+        "spd": 57,
+        "spe": 46
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 28,
+        "into": "alpafrost",
+        "detail": "Nivel 28 → Alpacumbre"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "frost_nip"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "rime_coat"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Alpaca",
+      "where": "Zona: Cumbre Nevada",
+      "design_en": "Stage 1: fluffy white baby alpaca wearing a small natural blue wool cap.",
+      "design_es": "Esponjosa y blanca, con un gorrito natural de lana azul",
+      "concept_art": "044-045-line-alpafluff.jpg"
+    },
+    {
+      "number": 45,
+      "id": "alpafrost",
+      "name_en": "Alpafrost",
+      "name_es": "Alpacumbre",
+      "types": [
+        "Frost"
+      ],
+      "stats": {
+        "hp": 56,
+        "atk": 60,
+        "def": 64,
+        "spa": 80,
+        "spd": 83,
+        "spe": 62
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "frost_nip"
+        },
+        {
+          "level": 5,
+          "move": "rime_coat"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "whiteout"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Mamíferos y mascotas",
+      "base": "Alpaca de montaña",
+      "where": "Zona: Cumbre Nevada (raro)",
+      "design_en": "Stage 2: larger alpaca with thick frosted wool, a scarf of snow and small icicles.",
+      "design_es": "Lana espesa con escarcha y bufanda de nieve",
+      "concept_art": "044-045-line-alpafluff.jpg"
+    },
+    {
+      "number": 46,
+      "id": "trilobit",
+      "name_en": "Trilobit",
+      "name_es": "Trilobín",
+      "types": [
+        "Stone",
+        "Tide"
+      ],
+      "stats": {
+        "hp": 58,
+        "atk": 53,
+        "def": 72,
+        "spa": 44,
+        "spd": 45,
+        "spe": 28
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 30,
+        "into": "trilocrown",
+        "detail": "Nivel 30 → Trilorrey"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "splash_tap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "tide_crash"
+        }
+      ],
+      "shape": "rock",
+      "family": "Fósiles",
+      "base": "Trilobite",
+      "where": "Fósil: Fósil Lóbulo (Mina Hondonada)",
+      "design_en": "Stage 1: segmented gray-blue trilobite with three lobes on its body and bulging eyes.",
+      "design_es": "Cuerpo segmentado gris azul de tres lóbulos y ojos saltones",
+      "concept_art": "046-047-line-trilobit.jpg"
+    },
+    {
+      "number": 47,
+      "id": "trilocrown",
+      "name_en": "Trilocrown",
+      "name_es": "Trilorrey",
+      "types": [
+        "Stone",
+        "Alloy"
+      ],
+      "stats": {
+        "hp": 57,
+        "atk": 68,
+        "def": 106,
+        "spa": 55,
+        "spd": 73,
+        "spe": 46
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "clank"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "iron_bash"
+        }
+      ],
+      "shape": "fish",
+      "family": "Fósiles",
+      "base": "Trilobite coronado",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger silver armored trilobite with a crown of spikes and steel plates.",
+      "design_es": "Armadura plateada segmentada con corona de púas",
+      "concept_art": "046-047-line-trilobit.jpg"
+    },
+    {
+      "number": 48,
+      "id": "glyptling",
+      "name_en": "Glyptling",
+      "name_es": "Gliptín",
+      "types": [
+        "Stone",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 53,
+        "atk": 49,
+        "def": 83,
+        "spa": 41,
+        "spd": 46,
+        "spe": 28
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 38,
+        "into": "glyptomace",
+        "detail": "Nivel 38 → Gliptodón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "rock",
+      "family": "Fósiles",
+      "base": "Gliptodonte",
+      "where": "Fósil: Fósil Coraza (Desierto Sequía)",
+      "design_en": "Stage 1: small glyptodont with a domed shell of ochre hexagon plates.",
+      "design_es": "Pequeño con caparazón abovedado de hexágonos ocres",
+      "concept_art": "048-049-line-glyptling.jpg"
+    },
+    {
+      "number": 49,
+      "id": "glyptomace",
+      "name_en": "Glyptomace",
+      "name_es": "Gliptodón",
+      "types": [
+        "Stone",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 69,
+        "def": 114,
+        "spa": 58,
+        "spd": 61,
+        "spe": 30
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "rock",
+      "family": "Fósiles",
+      "base": "Gliptodonte",
+      "where": "Evolución",
+      "design_en": "Stage 2: huge glyptodont with a hexagon-plated shell and a spiked mace-like tail.",
+      "design_es": "Enorme, con cola de maza llena de espinas",
+      "concept_art": "048-049-line-glyptling.jpg"
+    },
+    {
+      "number": 50,
+      "id": "phorusrex",
+      "name_en": "Phorusrex",
+      "name_es": "Forusrex",
+      "types": [
+        "Stone",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 60,
+        "atk": 97,
+        "def": 93,
+        "spa": 59,
+        "spd": 65,
+        "spe": 66
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "bird",
+      "family": "Fósiles",
+      "base": "Ave del terror (Foruscráceo)",
+      "where": "Fósil: Fósil Pico (Ruinas del Sol)",
+      "design_en": "One giant prehistoric terror bird, a fast runner with an enormous hooked beak, gray feathers and sturdy legs, fierce stance.",
+      "design_es": "Corredora de pico ganchudo enorme, plumas grises y patas robustas",
+      "concept_art": "050-single-phorusrex.jpg"
+    },
+    {
+      "number": 51,
+      "id": "wisplet",
+      "name_en": "Wisplet",
+      "name_es": "Lumín",
+      "types": [
+        "Spirit"
+      ],
+      "stats": {
+        "hp": 44,
+        "atk": 45,
+        "def": 45,
+        "spa": 62,
+        "spd": 49,
+        "spe": 55
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 25,
+        "into": "fatuwisp",
+        "detail": "Nivel 25 → Luzmala"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "wail"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "orb",
+      "family": "Espectros",
+      "base": "Luz mala (fuego fatuo)",
+      "where": "Cueva: Torre Ánima (pisos bajos)",
+      "design_en": "Stage 1: floating pale blue flame wisp with small eyes.",
+      "design_es": "Llama azul pálida flotante con ojitos",
+      "concept_art": "051-053-line-wisplet.jpg"
+    },
+    {
+      "number": 52,
+      "id": "fatuwisp",
+      "name_en": "Fatuwisp",
+      "name_es": "Luzmala",
+      "types": [
+        "Spirit",
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 55,
+        "atk": 80,
+        "def": 52,
+        "spa": 79,
+        "spd": 58,
+        "spe": 81
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "trade",
+        "level": 0,
+        "into": "lanternwraith",
+        "detail": "Intercambio (o Piedra Ánima) → Luzmaldita"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "ember_nip"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wail"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "cinder_rush"
+        }
+      ],
+      "shape": "orb",
+      "family": "Espectros",
+      "base": "Luz mala",
+      "where": "Cueva: Torre Ánima (pisos altos)",
+      "design_en": "Stage 2: green flame wisp with smoky hands.",
+      "design_es": "Llama verde con manos de humo",
+      "concept_art": "051-053-line-wisplet.jpg"
+    },
+    {
+      "number": 53,
+      "id": "lanternwraith",
+      "name_en": "Lanternwraith",
+      "name_es": "Luzmaldita",
+      "types": [
+        "Spirit",
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 70,
+        "atk": 103,
+        "def": 66,
+        "spa": 91,
+        "spd": 72,
+        "spe": 108
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "ember_nip"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wail"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "cinder_rush"
+        }
+      ],
+      "shape": "orb",
+      "family": "Espectros",
+      "base": "Luz mala + farol",
+      "where": "Evolución",
+      "design_en": "Stage 3: old hanging iron lantern with a green flame inside and smoke arms, ghostly.",
+      "design_es": "Farol viejo colgante con llama verde y brazos de humo",
+      "concept_art": "051-053-line-wisplet.jpg"
+    },
+    {
+      "number": 54,
+      "id": "sugarskull",
+      "name_en": "Sugarskull",
+      "name_es": "Calaverín",
+      "types": [
+        "Spirit"
+      ],
+      "stats": {
+        "hp": 49,
+        "atk": 44,
+        "def": 45,
+        "spa": 62,
+        "spd": 42,
+        "spe": 58
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 28,
+        "into": "marigeist",
+        "detail": "Nivel 28 → Catrinesca"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "wail"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "orb",
+      "family": "Espectros",
+      "base": "Calavera de azúcar",
+      "where": "Cueva: Torre Ánima",
+      "design_en": "Stage 1: small floating white sugar skull with colorful decorations.",
+      "design_es": "Calavera blanca con adornos de colores",
+      "concept_art": "054-055-line-sugarskull.jpg"
+    },
+    {
+      "number": 55,
+      "id": "marigeist",
+      "name_en": "Marigeist",
+      "name_es": "Catrinesca",
+      "types": [
+        "Spirit",
+        "Flora"
+      ],
+      "stats": {
+        "hp": 69,
+        "atk": 54,
+        "def": 57,
+        "spa": 76,
+        "spd": 76,
+        "spe": 73
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "moss_slap"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wail"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "lashvine"
+        }
+      ],
+      "shape": "orb",
+      "family": "Espectros",
+      "base": "Catrina + cempasúchil",
+      "where": "Evolución",
+      "design_en": "Stage 2: a floating wraith made of smoke and orange marigold flower petals with a skull face and a large collar of marigold petals, no human body, no clothes, no hat.",
+      "design_es": "Espectro de humo y pétalos de cempasúchil con cara de calavera y un gran collar de flores",
+      "concept_art": "054-055-line-sugarskull.jpg"
+    },
+    {
+      "number": 56,
+      "id": "jadeserp",
+      "name_en": "Jadeserp",
+      "name_es": "Amarín",
+      "types": [
+        "Drake"
+      ],
+      "stats": {
+        "hp": 46,
+        "atk": 58,
+        "def": 46,
+        "spa": 56,
+        "spd": 47,
+        "spe": 47
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 28,
+        "into": "plumeserp",
+        "detail": "Nivel 28 → Amarón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "tail_lash"
+        },
+        {
+          "level": 5,
+          "move": "drake_breath"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "ancient_roar"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Dragones",
+      "base": "Amaru (serpiente andina)",
+      "where": "Pesca: Súper Caña (Laguna Espejo, rara)",
+      "design_en": "Stage 1: slender jade-green serpent with one little red feather on its head.",
+      "design_es": "Serpiente delgada color jade con una plumita roja",
+      "concept_art": "056-058-line-jadeserp.jpg"
+    },
+    {
+      "number": 57,
+      "id": "plumeserp",
+      "name_en": "Plumeserp",
+      "name_es": "Amarón",
+      "types": [
+        "Drake"
+      ],
+      "stats": {
+        "hp": 63,
+        "atk": 79,
+        "def": 58,
+        "spa": 82,
+        "spd": 65,
+        "spe": 58
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 48,
+        "into": "quetzaldrake",
+        "detail": "Nivel 48 → Quetzamaru"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "tail_lash"
+        },
+        {
+          "level": 5,
+          "move": "drake_breath"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "ancient_roar"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Dragones",
+      "base": "Serpiente emplumada",
+      "where": "Evolución",
+      "design_en": "Stage 2: longer jade serpent with a collar of turquoise feathers and long whiskers.",
+      "design_es": "Cuerpo jade con collar de plumas turquesa y bigotes largos",
+      "concept_art": "056-058-line-jadeserp.jpg"
+    },
+    {
+      "number": 58,
+      "id": "quetzaldrake",
+      "name_en": "Quetzaldrake",
+      "name_es": "Quetzamaru",
+      "types": [
+        "Drake",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 92,
+        "def": 67,
+        "spa": 102,
+        "spd": 68,
+        "spe": 108
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "tail_lash"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "drake_breath"
+        },
+        {
+          "level": 12,
+          "move": "ancient_roar"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Dragones",
+      "base": "Serpiente emplumada",
+      "where": "Evolución",
+      "design_en": "Stage 3: large winged feathered serpent with long turquoise and gold plumes and a crimson crest, coiled in the air.",
+      "design_es": "Serpiente alada con plumas turquesa y doradas y cresta carmesí",
+      "concept_art": "056-058-line-jadeserp.jpg"
+    },
+    {
+      "number": 59,
+      "id": "pampalet",
+      "name_en": "Pampalet",
+      "name_es": "Ñandulín",
+      "types": [
+        "Brawl"
+      ],
+      "stats": {
+        "hp": 45,
+        "atk": 69,
+        "def": 42,
+        "spa": 49,
+        "spd": 45,
+        "spe": 50
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 22,
+        "into": "pampakick",
+        "detail": "Nivel 22 → Ñandupatada"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "jab"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Lucha y roca",
+      "base": "Ñandú (ave corredora sudamericana)",
+      "where": "Zona: Ruta 4",
+      "design_en": "Stage 1: fluffy gray-brown rhea chick (South American flightless bird) with oversized feet, a white head with a small black mask-like pattern around the eyes, determined look.",
+      "design_es": "Polluelo pardo esponjoso de patas enormes y antifaz negro alrededor de los ojos, como una pequeña máscara de lucha libre",
+      "concept_art": "059-061-line-pampalet.jpg"
+    },
+    {
+      "number": 60,
+      "id": "pampakick",
+      "name_en": "Pampakick",
+      "name_es": "Ñandupatada",
+      "types": [
+        "Brawl"
+      ],
+      "stats": {
+        "hp": 60,
+        "atk": 93,
+        "def": 65,
+        "spa": 59,
+        "spd": 55,
+        "spe": 73
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "trade",
+        "level": 0,
+        "into": "pampastomp",
+        "detail": "Intercambio (o Pluma Campeona) → Ñandutrueno"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "jab"
+        },
+        {
+          "level": 5,
+          "move": "horn_rush"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "bird",
+      "family": "Lucha y roca",
+      "base": "Ñandú",
+      "where": "Zona: Ruta 4 (raro)",
+      "design_en": "Stage 2: teenage rhea with long strong legs and shaggy gray feathers, black-and-white mask-like markings on its face, caught mid-kick in a fighting stance. Pure animal bird, no clothing.",
+      "design_es": "Joven ñandú gris de patas largas y plumas desgreñadas, con marcas de antifaz blanco y negro; patea en pleno salto",
+      "concept_art": "059-061-line-pampalet.jpg"
+    },
+    {
+      "number": 61,
+      "id": "pampastomp",
+      "name_en": "Pampastomp",
+      "name_es": "Ñandutrueno",
+      "types": [
+        "Brawl",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 67,
+        "atk": 108,
+        "def": 67,
+        "spa": 78,
+        "spd": 73,
+        "spe": 117
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "jab"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Lucha y roca",
+      "base": "Ñandú adulto",
+      "where": "Evolución",
+      "design_en": "Stage 3: tall powerful adult rhea with huge muscular legs and sharp clawed feet, shaggy gray-brown plumage, bold mask-like face markings, mighty kick pose. Pure animal bird, no clothing, no human features.",
+      "design_es": "Ave alta y musculosa de patas enormes con garras filosas, plumaje pardo desgreñado y patada devastadora",
+      "concept_art": "059-061-line-pampalet.jpg"
+    },
+    {
+      "number": 62,
+      "id": "pebblit",
+      "name_en": "Pebblit",
+      "name_es": "Guijarín",
+      "types": [
+        "Stone",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 56,
+        "atk": 52,
+        "def": 81,
+        "spa": 42,
+        "spd": 41,
+        "spe": 28
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 25,
+        "into": "cairnoid",
+        "detail": "Nivel 25 → Guijarrón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "rock",
+      "family": "Lucha y roca",
+      "base": "Canto rodado",
+      "where": "Cueva: Cueva Eco",
+      "design_en": "Stage 1: round gray river boulder with short arms and small eyes.",
+      "design_es": "Piedra gris redonda con brazos cortos",
+      "concept_art": "062-064-line-pebblit.jpg"
+    },
+    {
+      "number": 63,
+      "id": "cairnoid",
+      "name_en": "Cairnoid",
+      "name_es": "Guijarrón",
+      "types": [
+        "Stone",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 79,
+        "atk": 69,
+        "def": 111,
+        "spa": 54,
+        "spd": 61,
+        "spe": 31
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "trade",
+        "level": 0,
+        "into": "magmalith",
+        "detail": "Intercambio (o Piedra Cumbre) → Peñón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "rock",
+      "family": "Lucha y roca",
+      "base": "Montón de rocas",
+      "where": "Cueva: Mina Hondonada",
+      "design_en": "Stage 2: pile of stacked rocks with four arms.",
+      "design_es": "Pila de rocas con cuatro brazos",
+      "concept_art": "062-064-line-pebblit.jpg"
+    },
+    {
+      "number": 64,
+      "id": "magmalith",
+      "name_en": "Magmalith",
+      "name_es": "Peñón",
+      "types": [
+        "Stone",
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 70,
+        "atk": 121,
+        "def": 102,
+        "spa": 69,
+        "spd": 75,
+        "spe": 73
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "ember_nip"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "cinder_rush"
+        }
+      ],
+      "shape": "rock",
+      "family": "Lucha y roca",
+      "base": "Megalito",
+      "where": "Evolución",
+      "design_en": "Stage 3: large carved stone megalith with a face and glowing orange lava veins.",
+      "design_es": "Gran megalito tallado con una cara y vetas de lava",
+      "concept_art": "062-064-line-pebblit.jpg"
+    },
+    {
+      "number": 65,
+      "id": "rattlet",
+      "name_en": "Rattlet",
+      "name_es": "Cascabelín",
+      "types": [
+        "Venom"
+      ],
+      "stats": {
+        "hp": 44,
+        "atk": 58,
+        "def": 46,
+        "spa": 48,
+        "spd": 55,
+        "spe": 49
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 22,
+        "into": "rattlord",
+        "detail": "Nivel 22 → Cascabelón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sting"
+        },
+        {
+          "level": 5,
+          "move": "toxic_spit"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "venom_burst"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "serpent",
+      "family": "Venenosos y nocturnos",
+      "base": "Serpiente de cascabel",
+      "where": "Zona: Desierto Sequía",
+      "design_en": "Stage 1: small brown rattlesnake with ochre diamond pattern and a tiny rattle.",
+      "design_es": "Serpiente café con rombos ocres y un cascabel diminuto",
+      "concept_art": "065-066-line-rattlet.jpg"
+    },
+    {
+      "number": 66,
+      "id": "rattlord",
+      "name_en": "Rattlord",
+      "name_es": "Cascabelón",
+      "types": [
+        "Venom",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 72,
+        "atk": 71,
+        "def": 88,
+        "spa": 54,
+        "spd": 69,
+        "spe": 51
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sting"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "toxic_spit"
+        },
+        {
+          "level": 12,
+          "move": "venom_burst"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "serpent",
+      "family": "Venenosos y nocturnos",
+      "base": "Cascabel diamantino",
+      "where": "Zona: Desierto Sequía (raro)",
+      "design_en": "Stage 2: big diamondback rattlesnake with a huge rattle, broad neck and ochre diamonds.",
+      "design_es": "Rombos ocres, cascabel enorme y cuello ancho",
+      "concept_art": "065-066-line-rattlet.jpg"
+    },
+    {
+      "number": 67,
+      "id": "batlet",
+      "name_en": "Batlet",
+      "name_es": "Murcín",
+      "types": [
+        "Shade",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 39,
+        "atk": 55,
+        "def": 41,
+        "spa": 47,
+        "spd": 43,
+        "spe": 75
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 22,
+        "into": "fangwing",
+        "detail": "Nivel 22 → Murcilago"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "night_snap"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bat",
+      "family": "Venenosos y nocturnos",
+      "base": "Murciélago vampiro",
+      "where": "Cueva: Cueva Eco",
+      "design_en": "Stage 1: small brown vampire bat with huge ears.",
+      "design_es": "Pequeño y café, con orejas enormes",
+      "concept_art": "067-069-line-batlet.jpg"
+    },
+    {
+      "number": 68,
+      "id": "fangwing",
+      "name_en": "Fangwing",
+      "name_es": "Murcilago",
+      "types": [
+        "Shade",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 51,
+        "atk": 74,
+        "def": 54,
+        "spa": 66,
+        "spd": 57,
+        "spe": 103
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "friendship",
+        "level": 0,
+        "into": "nightfang",
+        "detail": "Amistad → Murcimago"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "night_snap"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bat",
+      "family": "Venenosos y nocturnos",
+      "base": "Murciélago vampiro",
+      "where": "Cueva: Cueva Eco",
+      "design_en": "Stage 2: wide-winged bat with curved fangs.",
+      "design_es": "Alas anchas y colmillos curvos",
+      "concept_art": "067-069-line-batlet.jpg"
+    },
+    {
+      "number": 69,
+      "id": "nightfang",
+      "name_en": "Nightfang",
+      "name_es": "Murcimago",
+      "types": [
+        "Shade",
+        "Venom"
+      ],
+      "stats": {
+        "hp": 76,
+        "atk": 114,
+        "def": 75,
+        "spa": 68,
+        "spd": 84,
+        "spe": 93
+      },
+      "stage": 2,
+      "catch_rate": 45,
+      "xp_yield": 210,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "sting"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "night_snap"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "toxic_spit"
+        }
+      ],
+      "shape": "bat",
+      "family": "Venenosos y nocturnos",
+      "base": "Murciélago gigante",
+      "where": "Evolución",
+      "design_en": "Stage 3: giant purple-winged bat with long wing membranes and four fangs, dripping venom.",
+      "design_es": "Alas moradas con membranas largas y cuatro colmillos",
+      "concept_art": "067-069-line-batlet.jpg"
+    },
+    {
+      "number": 70,
+      "id": "minnowee",
+      "name_en": "Minnowee",
+      "name_es": "Charalín",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 62,
+        "atk": 46,
+        "def": 56,
+        "spa": 45,
+        "spd": 46,
+        "spe": 45
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 20,
+        "into": "goldfury",
+        "detail": "Nivel 20 → Dorafiero"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Charal (pececito)",
+      "where": "Pesca: Caña Vieja (cualquier agua)",
+      "design_en": "Stage 1: tiny silver fish with a sleepy look, looks weak.",
+      "design_es": "Plateado y casi inútil, con mirada dormida",
+      "concept_art": "070-071-line-minnowee.jpg"
+    },
+    {
+      "number": 71,
+      "id": "goldfury",
+      "name_en": "Goldfury",
+      "name_es": "Dorafiero",
+      "types": [
+        "Tide",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 75,
+        "atk": 76,
+        "def": 67,
+        "spa": 52,
+        "spd": 59,
+        "spe": 76
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Dorado (pez)",
+      "where": "Evolución",
+      "design_en": "Stage 2: fierce golden dorado fish with flame-like fins and open jaws, powerful.",
+      "design_es": "Pez dorado feroz con aletas como llamas",
+      "concept_art": "070-071-line-minnowee.jpg"
+    },
+    {
+      "number": 72,
+      "id": "whiskit",
+      "name_en": "Whiskit",
+      "name_es": "Bagrín",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 64,
+        "atk": 42,
+        "def": 58,
+        "spa": 44,
+        "spd": 44,
+        "spe": 48
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 22,
+        "into": "mudwhisker",
+        "detail": "Nivel 22 → Bagrón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Bagre",
+      "where": "Pesca: Caña Vieja (Río Cantarana)",
+      "design_en": "Stage 1: gray catfish with long whiskers.",
+      "design_es": "Pez gris con bigotes largos",
+      "concept_art": "072-073-line-whiskit.jpg"
+    },
+    {
+      "number": 73,
+      "id": "mudwhisker",
+      "name_en": "Mudwhisker",
+      "name_es": "Bagrón",
+      "types": [
+        "Tide",
+        "Terra"
+      ],
+      "stats": {
+        "hp": 94,
+        "atk": 60,
+        "def": 92,
+        "spa": 56,
+        "spd": 55,
+        "spe": 48
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "mud_kick"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "quake_hop"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Bagre gigante",
+      "where": "Pesca: Caña Buena (Pantano Lodo)",
+      "design_en": "Stage 2: giant mud-covered catfish with barbels and spines.",
+      "design_es": "Grande, con barbas y espinas, cubierto de lodo",
+      "concept_art": "072-073-line-whiskit.jpg"
+    },
+    {
+      "number": 74,
+      "id": "jellit",
+      "name_en": "Jellit",
+      "name_es": "Medusín",
+      "types": [
+        "Tide",
+        "Venom"
+      ],
+      "stats": {
+        "hp": 58,
+        "atk": 51,
+        "def": 55,
+        "spa": 44,
+        "spd": 50,
+        "spe": 42
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 30,
+        "into": "stingbloom",
+        "detail": "Nivel 30 → Medusón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sting"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "toxic_spit"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Aguamala",
+      "where": "Pesca: Caña Buena (Isla Coral)",
+      "design_en": "Stage 1: translucent sky-blue jellyfish with short tentacles.",
+      "design_es": "Campana celeste translúcida con tentáculos cortos",
+      "concept_art": "074-075-line-jellit.jpg"
+    },
+    {
+      "number": 75,
+      "id": "stingbloom",
+      "name_en": "Stingbloom",
+      "name_es": "Medusón",
+      "types": [
+        "Tide",
+        "Venom"
+      ],
+      "stats": {
+        "hp": 77,
+        "atk": 76,
+        "def": 70,
+        "spa": 58,
+        "spd": 70,
+        "spe": 54
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sting"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "toxic_spit"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Aguamala",
+      "where": "Pesca: Súper Caña (Isla Coral)",
+      "design_en": "Stage 2: larger violet jellyfish bell with many long tentacles.",
+      "design_es": "Campana violeta con muchos tentáculos largos",
+      "concept_art": "074-075-line-jellit.jpg"
+    },
+    {
+      "number": 76,
+      "id": "tidelet",
+      "name_en": "Tidelet",
+      "name_es": "Marejín",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 61,
+        "atk": 48,
+        "def": 61,
+        "spa": 43,
+        "spd": 44,
+        "spe": 43
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 32,
+        "into": "tidedrake",
+        "detail": "Nivel 32 → Marejón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Caballito de mar",
+      "where": "Pesca: Caña Buena (Isla Coral)",
+      "design_en": "Stage 1: turquoise seahorse with a spiral tail.",
+      "design_es": "Turquesa con cola en espiral",
+      "concept_art": "076-077-line-tidelet.jpg"
+    },
+    {
+      "number": 77,
+      "id": "tidedrake",
+      "name_en": "Tidedrake",
+      "name_es": "Marejón",
+      "types": [
+        "Tide",
+        "Drake"
+      ],
+      "stats": {
+        "hp": 78,
+        "atk": 72,
+        "def": 71,
+        "spa": 72,
+        "spd": 59,
+        "spe": 53
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tail_lash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "drake_breath"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Caballito de mar",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger seahorse with wing-like fins and golden spines, dragon-like.",
+      "design_es": "Aletas como alas y espinas doradas",
+      "concept_art": "076-077-line-tidelet.jpg"
+    },
+    {
+      "number": 78,
+      "id": "crablet",
+      "name_en": "Crablet",
+      "name_es": "Cangrejín",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 62,
+        "atk": 42,
+        "def": 55,
+        "spa": 47,
+        "spd": 47,
+        "spe": 47
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 28,
+        "into": "stonehermit",
+        "detail": "Nivel 28 → Cangrejón"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "crab",
+      "family": "Pesca",
+      "base": "Cangrejo",
+      "where": "Pesca: Caña Vieja (Ciudad Marea)",
+      "design_en": "Stage 1: small red crab with one claw larger than the other.",
+      "design_es": "Cangrejo rojo pequeño con una pinza más grande",
+      "concept_art": "078-079-line-crablet.jpg"
+    },
+    {
+      "number": 79,
+      "id": "stonehermit",
+      "name_en": "Stonehermit",
+      "name_es": "Cangrejón",
+      "types": [
+        "Tide",
+        "Stone"
+      ],
+      "stats": {
+        "hp": 79,
+        "atk": 71,
+        "def": 103,
+        "spa": 54,
+        "spd": 56,
+        "spe": 42
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "pebble"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "rock_tumble"
+        }
+      ],
+      "shape": "crab",
+      "family": "Pesca",
+      "base": "Cangrejo ermitaño",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger hermit crab with a shell made of rock and broad claws.",
+      "design_es": "Caparazón de roca y pinzas anchas",
+      "concept_art": "078-079-line-crablet.jpg"
+    },
+    {
+      "number": 80,
+      "id": "skymanta",
+      "name_en": "Skymanta",
+      "name_es": "Mantarrayo",
+      "types": [
+        "Tide",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 82,
+        "atk": 57,
+        "def": 79,
+        "spa": 66,
+        "spd": 61,
+        "spe": 95
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Mantarraya",
+      "where": "Pesca: Súper Caña (Isla Coral, mar abierto)",
+      "design_en": "Creature 1: dark blue manta ray with a white belly and star-like spots, gliding.",
+      "design_es": "Azul oscuro con vientre blanco y manchas como estrellas",
+      "concept_art": "080-082-group-skymanta-zapeel-piranhex.jpg"
+    },
+    {
+      "number": 81,
+      "id": "zapeel",
+      "name_en": "Zapeel",
+      "name_es": "Temblador",
+      "types": [
+        "Tide",
+        "Volt"
+      ],
+      "stats": {
+        "hp": 84,
+        "atk": 60,
+        "def": 77,
+        "spa": 85,
+        "spd": 56,
+        "spe": 78
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "spark_jolt"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "bolt_arc"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Anguila eléctrica",
+      "where": "Pesca: Súper Caña (Laguna Espejo)",
+      "design_en": "Creature 2: long olive-green electric eel with an orange belly and crackling sparks.",
+      "design_es": "Larga, verde oliva con vientre naranja y chispas",
+      "concept_art": "080-082-group-skymanta-zapeel-piranhex.jpg"
+    },
+    {
+      "number": 82,
+      "id": "piranhex",
+      "name_en": "Piranhex",
+      "name_es": "Pirañón",
+      "types": [
+        "Tide",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 81,
+        "atk": 79,
+        "def": 75,
+        "spa": 60,
+        "spd": 64,
+        "spe": 81
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "fish",
+      "family": "Pesca",
+      "base": "Piraña",
+      "where": "Pesca: Caña Buena (Río Cantarana)",
+      "design_en": "Creature 3: silver piranha with a red belly and saw-like teeth.",
+      "design_es": "Plateado con vientre rojo y dientes de sierra",
+      "concept_art": "080-082-group-skymanta-zapeel-piranhex.jpg"
+    },
+    {
+      "number": 83,
+      "id": "caimlet",
+      "name_en": "Caimlet",
+      "name_es": "Caimancito",
+      "types": [
+        "Tide"
+      ],
+      "stats": {
+        "hp": 66,
+        "atk": 47,
+        "def": 54,
+        "spa": 42,
+        "spd": 47,
+        "spe": 44
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 28,
+        "into": "mosscaiman",
+        "detail": "Nivel 28 → Caimán"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "tide_crash"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "croc",
+      "family": "Folclore y fauna rara",
+      "base": "Caimán negro",
+      "where": "Zona: Pantano Lodo",
+      "design_en": "Stage 1: small dark green caiman with golden eyes.",
+      "design_es": "Pequeño verde oscuro con ojos dorados",
+      "concept_art": "083-084-line-caimlet.jpg"
+    },
+    {
+      "number": 84,
+      "id": "mosscaiman",
+      "name_en": "Mosscaiman",
+      "name_es": "Caimán",
+      "types": [
+        "Tide",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 78,
+        "atk": 73,
+        "def": 73,
+        "spa": 57,
+        "spd": 57,
+        "spe": 67
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "croc",
+      "family": "Folclore y fauna rara",
+      "base": "Caimán negro",
+      "where": "Evolución",
+      "design_en": "Stage 2: large black caiman with moss-covered back plates and a wide jaw.",
+      "design_es": "Placas en el lomo cubiertas de musgo y mandíbula ancha",
+      "concept_art": "083-084-line-caimlet.jpg"
+    },
+    {
+      "number": 85,
+      "id": "curupyre",
+      "name_en": "Curupyre",
+      "name_es": "Curupira",
+      "types": [
+        "Flora",
+        "Blaze"
+      ],
+      "stats": {
+        "hp": 75,
+        "atk": 85,
+        "def": 61,
+        "spa": 64,
+        "spd": 80,
+        "spe": 75
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "ember_nip"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "lashvine"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "cinder_rush"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Curupira (guardián de la selva)",
+      "where": "Zona: Bosque Niebla (raro)",
+      "design_en": "Creature 1: small animal-like forest imp beast, a mossy green furred lemur-like creature crouching on all fours, covered in leaves, with a flaming red-orange mane of fire, hooves pointing backwards, glowing amber eyes. Not humanoid, no clothes.",
+      "design_es": "Criatura peluda cubierta de musgo y hojas, con melena de llamas rojas, pezuñas hacia atrás y ojos ámbar",
+      "concept_art": "085-088-group-curupyre-lurkhand.jpg"
+    },
+    {
+      "number": 86,
+      "id": "chanelet",
+      "name_en": "Chanelet",
+      "name_es": "Chanequín",
+      "types": [
+        "Flora"
+      ],
+      "stats": {
+        "hp": 55,
+        "atk": 46,
+        "def": 45,
+        "spa": 49,
+        "spd": 60,
+        "spe": 45
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 24,
+        "into": "rootchane",
+        "detail": "Nivel 24 → Chaneque"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "lashvine"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Chaneque (duende de monte)",
+      "where": "Zona: Bosque Niebla",
+      "design_en": "Stage 1: tiny forest sprite with a leaf hat.",
+      "design_es": "Chiquito con sombrero de hoja",
+      "concept_art": "086-087-line-chanelet.jpg"
+    },
+    {
+      "number": 87,
+      "id": "rootchane",
+      "name_en": "Rootchane",
+      "name_es": "Chaneque",
+      "types": [
+        "Flora",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 76,
+        "def": 54,
+        "spa": 55,
+        "spd": 76,
+        "spe": 76
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "moss_slap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "lashvine"
+        },
+        {
+          "level": 12,
+          "move": "canopy_crash"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Chaneque",
+      "where": "Evolución",
+      "design_en": "Stage 2: larger root-bodied sprite with glowing eyes and a mushroom hat.",
+      "design_es": "Cuerpo de raíces, ojos brillantes y sombrero de hongo",
+      "concept_art": "086-087-line-chanelet.jpg"
+    },
+    {
+      "number": 88,
+      "id": "lurkhand",
+      "name_en": "Lurkhand",
+      "name_es": "Ahuizote",
+      "types": [
+        "Tide",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 83,
+        "atk": 78,
+        "def": 76,
+        "spa": 64,
+        "spd": 60,
+        "spe": 79
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "splash_tap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "tide_crash"
+        },
+        {
+          "level": 12,
+          "move": "cascade"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Ahuizotl",
+      "where": "Zona: Pantano Lodo (con lluvia)",
+      "design_en": "Creature 2: brown otter-like aquatic mammal standing on all four legs, whose long tail ends in a large pink hand with five clearly drawn fingers and a palm, like a hand growing from the tail tip. Animal body, not humanoid.",
+      "design_es": "Mamífero acuático café con la cola terminada en una mano",
+      "concept_art": "085-088-group-curupyre-lurkhand.jpg"
+    },
+    {
+      "number": 89,
+      "id": "cadelight",
+      "name_en": "Cadelight",
+      "name_es": "Cadejo Luz",
+      "types": [
+        "Mind"
+      ],
+      "stats": {
+        "hp": 62,
+        "atk": 62,
+        "def": 65,
+        "spa": 99,
+        "spd": 85,
+        "spe": 67
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mind_tap"
+        },
+        {
+          "level": 5,
+          "move": "psi_beam"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 12,
+          "move": "mind_storm"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Cadejo blanco",
+      "where": "Zona: Ruta 5 (de noche)",
+      "design_en": "Creature 1: serene white shaggy dog with tiny horns and a glowing chain.",
+      "design_es": "Perro blanco lanudo con cuernitos y una cadena luminosa",
+      "concept_art": "089-090-group-cadelight-cadeshade.jpg"
+    },
+    {
+      "number": 90,
+      "id": "cadeshade",
+      "name_en": "Cadeshade",
+      "name_es": "Cadejo Sombra",
+      "types": [
+        "Shade"
+      ],
+      "stats": {
+        "hp": 69,
+        "atk": 90,
+        "def": 62,
+        "spa": 70,
+        "spd": 61,
+        "spe": 88
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "night_snap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Cadejo negro",
+      "where": "Zona: Ruta 5 (de noche)",
+      "design_en": "Creature 2: menacing black dog with red eyes and goat hooves.",
+      "design_es": "Perro negro de ojos rojos y pezuñas de cabra",
+      "concept_art": "089-090-group-cadelight-cadeshade.jpg"
+    },
+    {
+      "number": 91,
+      "id": "chupaclaw",
+      "name_en": "Chupaclaw",
+      "name_es": "Chupacabrón",
+      "types": [
+        "Shade"
+      ],
+      "stats": {
+        "hp": 67,
+        "atk": 91,
+        "def": 62,
+        "spa": 65,
+        "spd": 64,
+        "spe": 91
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "night_snap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Chupacabras",
+      "where": "Cueva: Mina Hondonada",
+      "design_en": "Creature 1: hunched reptilian canine with spikes along its back and red eyes.",
+      "design_es": "Reptil canino encorvado, con púas en el lomo y ojos rojos",
+      "concept_art": "091-092-095-group-chupaclaw-alebrix-whistlebone.jpg"
+    },
+    {
+      "number": 92,
+      "id": "alebrix",
+      "name_en": "Alebrix",
+      "name_es": "Alebrín",
+      "types": [
+        "Plain",
+        "Mind"
+      ],
+      "stats": {
+        "hp": 77,
+        "atk": 62,
+        "def": 62,
+        "spa": 99,
+        "spd": 77,
+        "spe": 63
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 5,
+          "move": "mind_tap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "horn_rush"
+        },
+        {
+          "level": 12,
+          "move": "summit_kick"
+        },
+        {
+          "level": 16,
+          "move": "psi_beam"
+        }
+      ],
+      "shape": "serpent",
+      "family": "Folclore y fauna rara",
+      "base": "Alebrije",
+      "where": "Evento: festival de Ciudad Marea",
+      "design_en": "Creature 2: chimera in bright colors with wings, horns and a snake tail, in the style of Oaxacan carved wooden folk art.",
+      "design_es": "Quimera de colores brillantes con alas, cuernos y cola de serpiente",
+      "concept_art": "091-092-095-group-chupaclaw-alebrix-whistlebone.jpg"
+    },
+    {
+      "number": 93,
+      "id": "nahuacub",
+      "name_en": "Nahuacub",
+      "name_es": "Nahualín",
+      "types": [
+        "Shade"
+      ],
+      "stats": {
+        "hp": 47,
+        "atk": 59,
+        "def": 46,
+        "spa": 42,
+        "spd": 47,
+        "spe": 59
+      },
+      "stage": 0,
+      "catch_rate": 200,
+      "xp_yield": 52,
+      "rarity": "line",
+      "evolution": {
+        "method": "level",
+        "level": 30,
+        "into": "nahuajag",
+        "detail": "Nivel 30 → Nahualtigre"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "night_snap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "haste"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Nahual (jaguar)",
+      "where": "Zona: Bosque Niebla",
+      "design_en": "Stage 1: jaguar cub with dark blue rosettes.",
+      "design_es": "Cachorro de jaguar con rosetas azul oscuro",
+      "concept_art": "093-094-line-nahuacub.jpg"
+    },
+    {
+      "number": 94,
+      "id": "nahuajag",
+      "name_en": "Nahuajag",
+      "name_es": "Nahualtigre",
+      "types": [
+        "Shade",
+        "Mind"
+      ],
+      "stats": {
+        "hp": 52,
+        "atk": 74,
+        "def": 56,
+        "spa": 82,
+        "spd": 68,
+        "spe": 73
+      },
+      "stage": 1,
+      "catch_rate": 110,
+      "xp_yield": 128,
+      "rarity": "line",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Etapa final"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "sneak"
+        },
+        {
+          "level": 5,
+          "move": "mind_tap"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "night_snap"
+        },
+        {
+          "level": 12,
+          "move": "shade_rend"
+        },
+        {
+          "level": 16,
+          "move": "psi_beam"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "Nahual (jaguar)",
+      "where": "Evolución",
+      "design_en": "Stage 2: large jaguar with glowing rosettes and a violet aura.",
+      "design_es": "Jaguar grande con rosetas luminosas y aura violeta",
+      "concept_art": "093-094-line-nahuacub.jpg"
+    },
+    {
+      "number": 95,
+      "id": "whistlebone",
+      "name_en": "Whistlebone",
+      "name_es": "Silbón",
+      "types": [
+        "Spirit",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 63,
+        "atk": 78,
+        "def": 65,
+        "spa": 83,
+        "spd": 57,
+        "spe": 94
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "No evoluciona"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "spook"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "wail"
+        },
+        {
+          "level": 12,
+          "move": "spirit_wail"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Folclore y fauna rara",
+      "base": "El Silbón (leyenda de los llanos)",
+      "where": "Cueva: Torre Ánima (piso alto)",
+      "design_en": "Creature 3: tall thin ghostly long-necked creature like a spectral heron made of pale bones and blue mist, with a sack of bones hanging from its back and a hollow flute-like beak. Not human, no hat, no clothes.",
+      "design_es": "Espectro alto de cuello largo, como una garza de huesos y niebla azul, con un saco de huesos en el lomo y pico hueco de flauta",
+      "concept_art": "091-092-095-group-chupaclaw-alebrix-whistlebone.jpg"
+    },
+    {
+      "number": 96,
+      "id": "sunquetzal",
+      "name_en": "Sunquetzal",
+      "name_es": "Solquetzal",
+      "types": [
+        "Mind",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 83,
+        "atk": 76,
+        "def": 74,
+        "spa": 128,
+        "spd": 97,
+        "spe": 122
+      },
+      "stage": 0,
+      "catch_rate": 3,
+      "xp_yield": 300,
+      "rarity": "legendary",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Legendario (no evoluciona)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mind_tap"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "psi_beam"
+        },
+        {
+          "level": 12,
+          "move": "mind_storm"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Legendarios y míticos",
+      "base": "Quetzal resplandeciente",
+      "where": "Legendario: Ruinas del Sol (nivel 50)",
+      "design_en": "One majestic legendary resplendent quetzal bird: turquoise body, crimson chest, three very long golden tail feathers, mystical glowing aura, large imposing size.",
+      "design_es": "Ave turquesa con pecho carmesí y tres plumas largas doradas",
+      "concept_art": "096-single-sunquetzal.jpg"
+    },
+    {
+      "number": 97,
+      "id": "dawncondor",
+      "name_en": "Dawncondor",
+      "name_es": "Cóndoralba",
+      "types": [
+        "Stone",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 97,
+        "def": 120,
+        "spa": 94,
+        "spd": 79,
+        "spe": 110
+      },
+      "stage": 0,
+      "catch_rate": 3,
+      "xp_yield": 300,
+      "rarity": "legendary",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Legendario (no evoluciona)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "pebble"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "focus"
+        },
+        {
+          "level": 7,
+          "move": "rock_tumble"
+        },
+        {
+          "level": 12,
+          "move": "boulder_drop"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Legendarios y míticos",
+      "base": "Cóndor andino",
+      "where": "Legendario: Cumbre Nevada (cima)",
+      "design_en": "One majestic legendary Andean condor: black-gray body, white feather collar, wings with cracks like stone slabs, spread wings, large imposing size.",
+      "design_es": "Negro grisáceo con collar blanco y alas agrietadas como piedra",
+      "concept_art": "097-single-dawncondor.jpg"
+    },
+    {
+      "number": 98,
+      "id": "macawrath",
+      "name_en": "Macawrath",
+      "name_es": "Guacafuria",
+      "types": [
+        "Blaze",
+        "Gale"
+      ],
+      "stats": {
+        "hp": 81,
+        "atk": 115,
+        "def": 79,
+        "spa": 94,
+        "spd": 79,
+        "spe": 132
+      },
+      "stage": 0,
+      "catch_rate": 3,
+      "xp_yield": 300,
+      "rarity": "legendary",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Legendario (no evoluciona)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "ember_nip"
+        },
+        {
+          "level": 5,
+          "move": "gust"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "cinder_rush"
+        },
+        {
+          "level": 12,
+          "move": "wildfire_pounce"
+        },
+        {
+          "level": 16,
+          "move": "wing_beat"
+        }
+      ],
+      "shape": "bird",
+      "family": "Legendarios y míticos",
+      "base": "Guacamayo",
+      "where": "Legendario: Volcán Tizón",
+      "design_en": "One majestic legendary macaw: red, blue and yellow plumage and a crest of glowing embers, wings spread, large imposing size.",
+      "design_es": "Plumaje rojo, azul y amarillo con cresta de brasas",
+      "concept_art": "098-single-macawrath.jpg"
+    },
+    {
+      "number": 99,
+      "id": "obsidax",
+      "name_en": "Obsidax",
+      "name_es": "Nagualux",
+      "types": [
+        "Mind",
+        "Shade"
+      ],
+      "stats": {
+        "hp": 77,
+        "atk": 103,
+        "def": 78,
+        "spa": 120,
+        "spd": 101,
+        "spe": 101
+      },
+      "stage": 0,
+      "catch_rate": 3,
+      "xp_yield": 300,
+      "rarity": "legendary",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Legendario de portada"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mind_tap"
+        },
+        {
+          "level": 5,
+          "move": "sneak"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "psi_beam"
+        },
+        {
+          "level": 12,
+          "move": "mind_storm"
+        },
+        {
+          "level": 16,
+          "move": "night_snap"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Legendarios y míticos",
+      "base": "Jaguar de obsidiana",
+      "where": "Legendario: Cueva Espejo Negro (tras la Liga)",
+      "design_en": "One powerful legendary jaguar made of black glassy obsidian, with mirror-like spots and golden eyes, psychic aura, large imposing size.",
+      "design_es": "Jaguar negro vidrioso con manchas de espejo y ojos dorados",
+      "concept_art": "099-single-obsidax.jpg"
+    },
+    {
+      "number": 100,
+      "id": "aluxling",
+      "name_en": "Aluxling",
+      "name_es": "Aluxín",
+      "types": [
+        "Mind",
+        "Flora"
+      ],
+      "stats": {
+        "hp": 76,
+        "atk": 64,
+        "def": 64,
+        "spa": 88,
+        "spd": 89,
+        "spe": 59
+      },
+      "stage": 0,
+      "catch_rate": 75,
+      "xp_yield": 160,
+      "rarity": "single",
+      "evolution": {
+        "method": "none",
+        "level": 0,
+        "into": "",
+        "detail": "Mítico (no evoluciona)"
+      },
+      "learnset": [
+        {
+          "level": 1,
+          "move": "strike"
+        },
+        {
+          "level": 1,
+          "move": "mind_tap"
+        },
+        {
+          "level": 5,
+          "move": "moss_slap"
+        },
+        {
+          "level": 4,
+          "move": "brace"
+        },
+        {
+          "level": 7,
+          "move": "psi_beam"
+        },
+        {
+          "level": 12,
+          "move": "mind_storm"
+        },
+        {
+          "level": 16,
+          "move": "lashvine"
+        }
+      ],
+      "shape": "quadruped",
+      "family": "Legendarios y míticos",
+      "base": "Alux (duende maya)",
+      "where": "Evento: distribución secreta",
+      "design_en": "One small mythical floating sprite shaped like a reddish clay figurine with jade-green eyes, mysterious and cute.",
+      "design_es": "Figurita de barro rojizo flotante con ojos de jade",
+      "concept_art": "100-single-aluxling.jpg"
+    }
+  ]
+}

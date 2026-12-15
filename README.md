@@ -1,1 +1,98 @@
 # Creatures
+
+A small, playable slice of an original monster-collecting game. It is built with Godot 4.8 and GDScript, aimed at Android first, with the same project meant to export to iOS later.
+
+You pick a starter in Dawn Town (Pueblo Alba), walk a short route, and battle, catch, and raise the creatures in the tall grass. One evolution is close enough to see: the starter's first change happens at level 6.
+
+The creature roster, names, types, and type chart come from the design files in `reference/`. Painted sheets in `concept-art/` are reference only. In-game graphics are placeholder pixel art.
+
+## Play
+
+Open the project in Godot 4.8 and press Play, or run:
+
+```
+godot --path . 
+```
+
+Controls:
+
+- Move with the on-screen D-pad, the arrow keys, or WASD.
+- **A** (the orange button, or Z / Enter / Space) confirms and talks.
+- **B** (the blue button, or X / Esc) cancels and opens the menu on the map.
+- The title screen can switch between English and Spanish. Creature ids stay English; the Spanish names are the ones in the roster.
+
+What to try:
+
+1. New Game, then choose Mosslet, Xolspark, or Capybub.
+2. Talk to Alma. Step into the spring and press A when your partners are tired.
+3. Leave by the south gate. Tall grass starts battles. Short grass does not.
+4. Fight, open the bag, switch partners, throw a Lurepod, or run.
+5. Sol, on the path, will hand you more Lurepods the first time you talk.
+6. After a couple of wins your starter reaches level 6 and evolves.
+7. The menu (B) holds the party, bag, Meadow, and Save. Continue on the title screen loads `user://save.json`.
+
+A full party is six. Further catches wait in the Meadow until you withdraw them.
+
+## Android debug APK
+
+The debug package is `com.dawncreatures.game`, signed with a debug keystore that the build script creates under your user config directory. That keystore is not in git.
+
+On a phone, enable USB debugging and install:
+
+```
+adb install -r creatures-debug.apk
+```
+
+If a previous install of this package was signed with a different key, uninstall it first:
+
+```
+adb uninstall com.dawncreatures.game
+```
+
+The APK is arm64. It is a debug build for sideloading, not a Play Store bundle.
+
+### Rebuild on Linux or macOS
+
+You do not need Android Studio. You do need JDK 17, curl, unzip, and Python 3.
+
+```
+# Debian/Ubuntu
+sudo apt-get install openjdk-17-jdk-headless unzip curl python3
+
+# macOS
+brew install openjdk@17
+```
+
+Then, from the repo root:
+
+```
+tools/build_android.sh
+```
+
+The script downloads Godot 4.8, the matching export templates, and the Android command-line tools if they are missing. It installs `platform-tools`, `build-tools;36.1.0`, and `platforms;android-36` into `~/Android/Sdk` (or `~/Library/Android/sdk` on macOS). Override locations with `GODOT`, `JAVA_HOME`, and `ANDROID_HOME`.
+
+The default output is `build/creatures-debug.apk`. Pass another path if you want one:
+
+```
+tools/build_android.sh /tmp/creatures-debug.apk
+```
+
+## Data and tests
+
+```
+python3 tools/generate_content.py
+godot --headless --path . -s res://tests/smoke.gd
+godot --headless --path . -s res://tests/boot.gd
+```
+
+See `AGENTS.md` for the folder layout, the data formats, the palette and resolution rules, and the rule that creatures stay original animals and folklore beings.
+
+## Slice limits
+
+This build is the first vertical slice, not the full game.
+
+- Placeholder sprites and tiles, not the concept paintings.
+- One town and one route. The south end of the route stops in fog.
+- Level-up evolution only. Stones, friendship, and trading are stored in the data and not executed. Starter first-evolutions are pulled down to level 6 so the scene can be tested; the canonical level is still in `data/creatures.json`.
+- Movepools and base stats are generated from each creature's types. They are not hand-tuned.
+- No trainer battles, fishing, day and night, abilities, or status ailments.

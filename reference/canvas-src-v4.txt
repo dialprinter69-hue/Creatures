@@ -1,0 +1,302 @@
+import { Page, Section, Text, Table, NumberedList, Bars, Callout, Input, Select, Image, Grid, useState, useMemo } from "grok/canvas";
+
+type Creature = { n: number; name: string; en: string; typesEn: string; art: number; types: string; evo: string; base: string; design: string; where: string };
+const ES_NAMES: string[] = ["Musgolín","Perezeiba","Ceibatitán","Xolchispa","Xolcán","Xolcatl","Capichapo","Capirrío","Capiguazú","Orugín","Capullón","Lechuzalas","Cuernín","Cuernazo","Hércoruz","Cocuyín","Cocuyante","Chapulete","Chapuleón","Alacrín","Alacrayo","Cenzonito","Cenzontle","Cenzonlira","Chupín","Chuparrosa","Tecolín","Tecolote","Cuyín","Cuyorán","Tuzín","Tuzatera","Tlacuachín","Tlacuafuego","Chinchín","Chinchispa","Chinchirayo","Coatín","Coatibrasa","Coatirrío","Coatiflor","Coatiescarcha","Coatiluna","Alpaquín","Alpacumbre","Trilobín","Trilorrey","Gliptín","Gliptodón","Forusrex","Lumín","Luzmala","Luzmaldita","Calaverín","Catrinesca","Amarín","Amarón","Quetzamaru","Ñandulín","Ñandupatada","Ñandutrueno","Guijarín","Guijarrón","Peñón","Cascabelín","Cascabelón","Murcín","Murcilago","Murcimago","Charalín","Dorafiero","Bagrín","Bagrón","Medusín","Medusón","Marejín","Marejón","Cangrejín","Cangrejón","Mantarrayo","Temblador","Pirañón","Caimancito","Caimán","Curupira","Chanequín","Chaneque","Ahuizote","Cadejo Luz","Cadejo Sombra","Chupacabrón","Alebrín","Nahualín","Nahualtigre","Silbón","Solquetzal","Cóndoralba","Guacafuria","Nagualux","Aluxín"];
+const EN_NAMES: string[] = ["Mosslet","Slothbloom","Canopoth","Xolspark","Xolblaze","Xolwraith","Capybub","Capyrill","Capycascade","Eyegrub","Owlcoon","Strixmoth","Grubhorn","Rhinoshell","Herculord","Cucuglow","Cucuvolt","Hopsprout","Cornleaper","Sandsting","Boltsting","Mockling","Warblefan","Mocklyre","Hummlet","Petalhum","Hootlet","Omenowl","Cavylet","Cavymane","Gophlet","Quarrygoph","Embossum","Pyrossum","Zapchi","Zapchilla","Stormchilla","Coatling","Coatiflame","Coatiwave","Coatibloom","Coatifrost","Coatimoon","Alpafluff","Alpafrost","Trilobit","Trilocrown","Glyptling","Glyptomace","Phorusrex","Wisplet","Fatuwisp","Lanternwraith","Sugarskull","Marigeist","Jadeserp","Plumeserp","Quetzaldrake","Pampalet","Pampakick","Pampastomp","Pebblit","Cairnoid","Magmalith","Rattlet","Rattlord","Batlet","Fangwing","Nightfang","Minnowee","Goldfury","Whiskit","Mudwhisker","Jellit","Stingbloom","Tidelet","Tidedrake","Crablet","Stonehermit","Skymanta","Zapeel","Piranhex","Caimlet","Mosscaiman","Curupyre","Chanelet","Rootchane","Lurkhand","Cadelight","Cadeshade","Chupaclaw","Alebrix","Nahuacub","Nahuajag","Whistlebone","Sunquetzal","Dawncondor","Macawrath","Obsidax","Aluxling"];
+const ART: number[] = [1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,7,7,8,8,9,9,9,10,10,11,11,12,12,13,13,14,14,15,15,15,16,16,16,17,17,17,18,18,19,19,20,20,21,22,22,22,23,23,24,24,24,25,25,25,26,26,26,27,27,28,28,28,29,29,30,30,31,31,32,32,33,33,34,34,34,35,35,36,37,37,36,38,38,39,39,40,40,39,41,42,43,44,45];
+const TYPE_EN: Record<string, string> = { "Normal": "Plain", "Fuego": "Blaze", "Agua": "Tide", "Planta": "Flora", "Eléctrico": "Volt", "Hielo": "Frost", "Lucha": "Brawl", "Veneno": "Venom", "Tierra": "Terra", "Volador": "Gale", "Psíquico": "Mind", "Bicho": "Swarm", "Roca": "Stone", "Fantasma": "Spirit", "Dragón": "Drake", "Siniestro": "Shade", "Acero": "Alloy" };
+function tEN(t: string): string { return TYPE_EN[t.trim()] || t.trim(); }
+function trList(s: string): string { return s.split(",").map((x: string) => x === " —" || x.trim() === "—" ? "—" : tEN(x)).join(", "); }
+function trEvo(s: string): string {
+  const parts = s.split("→");
+  if (parts.length < 2) return s;
+  const right = parts[1].trim();
+  const i = ES_NAMES.indexOf(right);
+  return parts[0].trim() + " → " + (i >= 0 ? EN_NAMES[i] : right);
+}
+type Group = { title: string; caption: string; rows: string };
+
+const GROUPS: Group[] = [
+{ title: "Iniciales", caption: "Tres líneas de tres etapas: planta, fuego y agua. Se elige una en Pueblo Alba.", rows: [
+"Musgolín|Planta|Nivel 16 → Perezeiba|Perezoso de tres dedos|Bolita redonda verde grisácea cubierta de musgo, antifaz café y garras largas color crema|Inicial: regalo en Pueblo Alba",
+"Perezeiba|Planta|Nivel 34 → Ceibatitán|Perezoso + orquídea|Silueta ancha y lenta; arbolito de ceiba y una orquídea rosa en la espalda|Evolución",
+"Ceibatitán|Planta/Tierra|Etapa final|Perezoso gigante + ceiba|Gigante de cuatro patas, brazos de corteza, lianas colgantes y copa con flores rosas|Evolución",
+"Xolchispa|Fuego|Nivel 16 → Xolcán|Xoloitzcuintle (perro sin pelo mexicano)|Cachorro gris pizarra de orejas enormes, penacho de llama naranja en la frente y brasa en la cola|Inicial: regalo en Pueblo Alba",
+"Xolcán|Fuego|Nivel 36 → Xolcatl|Xoloitzcuintle|Perro alto y esbelto con melena de fuego naranja y marcas incandescentes en las patas|Evolución",
+"Xolcatl|Fuego/Fantasma|Etapa final|Xoloitzcuintle, guía de almas|Perro espigado con llamas turquesa y naranja y marcas blancas de hueso en la cara|Evolución",
+"Capichapo|Agua|Nivel 16 → Capirrío|Capibara|Cachorro robusto azul verdoso, panza crema y penacho de juncos en la cabeza|Inicial: regalo en Pueblo Alba",
+"Capirrío|Agua|Nivel 36 → Capiguazú|Capibara|Pelaje con espirales de agua, dos crestas azules como juncos y franja blanca en el lomo|Evolución",
+"Capiguazú|Agua/Roca|Etapa final|Capibara + canto rodado|Mole redonda con placas de piedra de río en el lomo y melena azul en cascada|Evolución"].join("\n") },
+{ title: "Bichos", caption: "Líneas tempranas de insectos y arácnidos.", rows: [
+"Orugín|Bicho|Nivel 6 → Capullón|Oruga de mariposa búho|Oruga verde oliva con manchas en forma de ojo a lo largo del lomo|Zona: Ruta 1 (hierba alta)",
+"Capullón|Bicho|Nivel 12 → Lechuzalas|Crisálida|Capullo café con dos ojos azules pintados, cuelga de las ramas|Zona: Ruta 1 (hierba alta)",
+"Lechuzalas|Bicho/Volador|Etapa final|Mariposa búho (Caligo)|Alas pardas con enormes ojos azules y amarillos que parecen de lechuza|Evolución",
+"Cuernín|Bicho|Nivel 8 → Cuernazo|Larva de escarabajo|Larva blanca regordeta en forma de C con cabeza café|Zona: Ruta 2",
+"Cuernazo|Bicho|Nivel 26 → Hércoruz|Escarabajo rinoceronte|Escarabajo verde oscuro con un cuerno corto en la frente|Zona: Ruta 3",
+"Hércoruz|Bicho/Lucha|Etapa final|Escarabajo Hércules|Dos cuernos largos dorados como tenazas y élitros negros brillantes|Evolución",
+"Cocuyín|Bicho|Nivel 20 → Cocuyante|Cocuyo (luciérnaga)|Escarabajo plano negro con dos faroles verdes en el abdomen|Zona: Ruta 2 (solo de noche)",
+"Cocuyante|Bicho/Eléctrico|Etapa final|Cocuyo|Cuerpo alargado, luces verde azuladas que parpadean y antenas en espiral|Evolución",
+"Chapulete|Bicho|Nivel 22 → Chapuleón|Chapulín (saltamontes)|Saltamontes rojizo de patas traseras enormes y ojos grandes|Zona: Ruta 3 (pastizal)",
+"Chapuleón|Bicho/Planta|Etapa final|Saltamontes + hoja de maíz|Esbelto, alas como hojas de milpa y patas dentadas|Evolución",
+"Alacrín|Bicho/Veneno|Nivel 26 → Alacrayo|Alacrán|Alacrán pequeño color arena con aguijón rosado|Zona: Desierto Sequía",
+"Alacrayo|Bicho/Veneno|Etapa final|Escorpión|Largo, negro violáceo, pinzas anchas y aguijón en forma de rayo|Evolución"].join("\n") },
+{ title: "Aves", caption: "Pájaros comunes de ruta.", rows: [
+"Cenzonito|Normal/Volador|Nivel 16 → Cenzontle|Cenzontle (sinsonte)|Pájaro gris y blanco con rayas blancas en las alas y cola larga|Zona: Ruta 1",
+"Cenzontle|Normal/Volador|Nivel 34 → Cenzonlira|Cenzontle|Plumaje moteado y cresta que se abre como abanico al cantar|Zona: Ruta 4 (raro)",
+"Cenzonlira|Normal/Volador|Etapa final|Ave lira|Cola en forma de lira con plumas plateadas y pecho crema|Evolución",
+"Chupín|Volador|Nivel 18 → Chuparrosa|Colibrí|Diminuto, verde esmeralda con garganta fucsia y alas borrosas|Zona: Ruta 2 (campos de flores)",
+"Chuparrosa|Volador/Planta|Etapa final|Colibrí + hibisco|Pico largo y curvo, cola de pétalos rojos|Evolución",
+"Tecolín|Normal/Volador|Nivel 20 → Tecolote|Tecolote (búho)|Búho redondo color café con cejas blancas|Zona: Ruta 3 (solo de noche)",
+"Tecolote|Volador/Siniestro|Etapa final|Búho (ave de presagio)|Gris morado, ojos amarillos fijos y penachos largos|Evolución"].join("\n") },
+{ title: "Mamíferos y mascotas", caption: "Roedores, el eléctrico estrella, la línea ramificada y criaturas de frío.", rows: [
+"Cuyín|Normal|Nivel 14 → Cuyorán|Cuy (conejillo de Indias)|Bolita naranja y crema sin cola y con mejillas redondas|Zona: Ruta 1",
+"Cuyorán|Normal|Etapa final|Cuy de pelo largo|Pelo largo ondulado, melena y bigotes largos|Zona: Ruta 4 (raro)",
+"Tuzín|Tierra|Nivel 18 → Tuzatera|Tuza|Roedor café de garras delanteras enormes y mejillas manchadas de tierra|Zona: Ruta 3",
+"Tuzatera|Tierra|Etapa final|Tuza gigante|Garras como palas y un casco natural de piedra|Cueva: Cueva Eco",
+"Tlacuachín|Normal|Nivel 18 → Tlacuafuego|Tlacuache (zarigüeya)|Gris rosado con cola prensil sin pelo y punta como brasa|Zona: Ruta 1 (de noche)",
+"Tlacuafuego|Normal/Fuego|Etapa final|Tlacuache, ladrón del fuego|Hocico largo, pelaje gris ceniza y cola llameante|Evolución",
+"Chinchín|Eléctrico|Amistad → Chinchispa|Chinchilla bebé|Bolita gris lavanda con mejillas celestes y una chispa en la cola|Regalo: huevo en la Central Eléctrica",
+"Chinchispa|Eléctrico|Piedra Rayo → Chinchirayo|Chinchilla|Gris con mejillas azul eléctrico, orejas redondas y cola en zigzag|Zona: Ruta 4 (junto a la Central)",
+"Chinchirayo|Eléctrico|Etapa final|Chinchilla|Pelaje plateado esponjoso, cresta de rayos y cola gigante en forma de rayo|Evolución",
+"Coatín|Normal|Ramifica en 5 formas (objeto o amistad)|Coatí|Café con cola anillada y hocico largo y móvil|Regalo: Ciudad Marea",
+"Coatibrasa|Fuego|Piedra Brasa|Coatí + brasa|Pelaje rojizo con anillos en la cola que brillan como carbón|Evolución",
+"Coatirrío|Agua|Piedra Marea|Coatí + nutria|Pelaje azul, orejas con aletas y cola anillada azul|Evolución",
+"Coatiflor|Planta|Piedra Hoja|Coatí + flor|Pelaje verde claro con una flor grande en la punta de la cola|Evolución",
+"Coatiescarcha|Hielo|Piedra Escarcha|Coatí + hielo|Blanco azulado con anillos de cristal en la cola|Evolución",
+"Coatiluna|Siniestro|Amistad (de noche)|Coatí + luna|Morado oscuro con anillos de la cola que brillan amarillo luna|Evolución",
+"Alpaquín|Normal/Hielo|Nivel 28 → Alpacumbre|Alpaca|Esponjosa y blanca, con un gorrito natural de lana azul|Zona: Cumbre Nevada",
+"Alpacumbre|Hielo|Etapa final|Alpaca de montaña|Lana espesa con escarcha y bufanda de nieve|Zona: Cumbre Nevada (raro)"].join("\n") },
+{ title: "Fósiles", caption: "Se revivan en el laboratorio de Ciudad Marea a partir de un fósil.", rows: [
+"Trilobín|Roca/Agua|Nivel 30 → Trilorrey|Trilobite|Cuerpo segmentado gris azul de tres lóbulos y ojos saltones|Fósil: Fósil Lóbulo (Mina Hondonada)",
+"Trilorrey|Roca/Acero|Etapa final|Trilobite coronado|Armadura plateada segmentada con corona de púas|Evolución",
+"Gliptín|Roca/Tierra|Nivel 38 → Gliptodón|Gliptodonte|Pequeño con caparazón abovedado de hexágonos ocres|Fósil: Fósil Coraza (Desierto Sequía)",
+"Gliptodón|Roca/Tierra|Etapa final|Gliptodonte|Enorme, con cola de maza llena de espinas|Evolución",
+"Forusrex|Roca/Siniestro|No evoluciona|Ave del terror (Foruscráceo)|Corredora de pico ganchudo enorme, plumas grises y patas robustas|Fósil: Fósil Pico (Ruinas del Sol)"].join("\n") },
+{ title: "Espectros", caption: "Fantasmas del folclore.", rows: [
+"Lumín|Fantasma|Nivel 25 → Luzmala|Luz mala (fuego fatuo)|Llama azul pálida flotante con ojitos|Cueva: Torre Ánima (pisos bajos)",
+"Luzmala|Fantasma/Fuego|Intercambio (o Piedra Ánima) → Luzmaldita|Luz mala|Llama verde con manos de humo|Cueva: Torre Ánima (pisos altos)",
+"Luzmaldita|Fantasma/Fuego|Etapa final|Luz mala + farol|Farol viejo colgante con llama verde y brazos de humo|Evolución",
+"Calaverín|Fantasma|Nivel 28 → Catrinesca|Calavera de azúcar|Calavera blanca con adornos de colores|Cueva: Torre Ánima",
+"Catrinesca|Fantasma/Planta|Etapa final|Catrina + cempasúchil|Espectro de humo y pétalos de cempasúchil con cara de calavera y un gran collar de flores|Evolución"].join("\n") },
+{ title: "Dragones", caption: "La línea de dragón.", rows: [
+"Amarín|Dragón|Nivel 28 → Amarón|Amaru (serpiente andina)|Serpiente delgada color jade con una plumita roja|Pesca: Súper Caña (Laguna Espejo, rara)",
+"Amarón|Dragón|Nivel 48 → Quetzamaru|Serpiente emplumada|Cuerpo jade con collar de plumas turquesa y bigotes largos|Evolución",
+"Quetzamaru|Dragón/Volador|Etapa final|Serpiente emplumada|Serpiente alada con plumas turquesa y doradas y cresta carmesí|Evolución"].join("\n") },
+{ title: "Lucha y roca", caption: "Combatientes y rocas vivientes, con evoluciones por intercambio.", rows: [
+"Ñandulín|Lucha|Nivel 22 → Ñandupatada|Ñandú (ave corredora sudamericana)|Polluelo pardo esponjoso de patas enormes y antifaz negro alrededor de los ojos, como una pequeña máscara de lucha libre|Zona: Ruta 4",
+"Ñandupatada|Lucha|Intercambio (o Pluma Campeona) → Ñandutrueno|Ñandú|Joven ñandú gris de patas largas y plumas desgreñadas, con marcas de antifaz blanco y negro; patea en pleno salto|Zona: Ruta 4 (raro)",
+"Ñandutrueno|Lucha/Volador|Etapa final|Ñandú adulto|Ave alta y musculosa de patas enormes con garras filosas, plumaje pardo desgreñado y patada devastadora|Evolución",
+"Guijarín|Roca/Tierra|Nivel 25 → Guijarrón|Canto rodado|Piedra gris redonda con brazos cortos|Cueva: Cueva Eco",
+"Guijarrón|Roca/Tierra|Intercambio (o Piedra Cumbre) → Peñón|Montón de rocas|Pila de rocas con cuatro brazos|Cueva: Mina Hondonada",
+"Peñón|Roca/Fuego|Etapa final|Megalito|Gran megalito tallado con una cara y vetas de lava|Evolución"].join("\n") },
+{ title: "Venenosos y nocturnos", caption: "Serpientes y murciélagos de desierto y cueva.", rows: [
+"Cascabelín|Veneno|Nivel 22 → Cascabelón|Serpiente de cascabel|Serpiente café con rombos ocres y un cascabel diminuto|Zona: Desierto Sequía",
+"Cascabelón|Veneno/Tierra|Etapa final|Cascabel diamantino|Rombos ocres, cascabel enorme y cuello ancho|Zona: Desierto Sequía (raro)",
+"Murcín|Siniestro/Volador|Nivel 22 → Murcilago|Murciélago vampiro|Pequeño y café, con orejas enormes|Cueva: Cueva Eco",
+"Murcilago|Siniestro/Volador|Amistad → Murcimago|Murciélago vampiro|Alas anchas y colmillos curvos|Cueva: Cueva Eco",
+"Murcimago|Siniestro/Veneno|Etapa final|Murciélago gigante|Alas moradas con membranas largas y cuatro colmillos|Evolución"].join("\n") },
+{ title: "Pesca", caption: "Se consiguen con Caña Vieja, Caña Buena o Súper Caña; varias solo existen en el agua.", rows: [
+"Charalín|Agua|Nivel 20 → Dorafiero|Charal (pececito)|Plateado y casi inútil, con mirada dormida|Pesca: Caña Vieja (cualquier agua)",
+"Dorafiero|Agua/Siniestro|Etapa final|Dorado (pez)|Pez dorado feroz con aletas como llamas|Evolución",
+"Bagrín|Agua|Nivel 22 → Bagrón|Bagre|Pez gris con bigotes largos|Pesca: Caña Vieja (Río Cantarana)",
+"Bagrón|Agua/Tierra|Etapa final|Bagre gigante|Grande, con barbas y espinas, cubierto de lodo|Pesca: Caña Buena (Pantano Lodo)",
+"Medusín|Agua/Veneno|Nivel 30 → Medusón|Aguamala|Campana celeste translúcida con tentáculos cortos|Pesca: Caña Buena (Isla Coral)",
+"Medusón|Agua/Veneno|Etapa final|Aguamala|Campana violeta con muchos tentáculos largos|Pesca: Súper Caña (Isla Coral)",
+"Marejín|Agua|Nivel 32 → Marejón|Caballito de mar|Turquesa con cola en espiral|Pesca: Caña Buena (Isla Coral)",
+"Marejón|Agua/Dragón|Etapa final|Caballito de mar|Aletas como alas y espinas doradas|Evolución",
+"Cangrejín|Agua|Nivel 28 → Cangrejón|Cangrejo|Cangrejo rojo pequeño con una pinza más grande|Pesca: Caña Vieja (Ciudad Marea)",
+"Cangrejón|Agua/Roca|Etapa final|Cangrejo ermitaño|Caparazón de roca y pinzas anchas|Evolución",
+"Mantarrayo|Agua/Volador|No evoluciona|Mantarraya|Azul oscuro con vientre blanco y manchas como estrellas|Pesca: Súper Caña (Isla Coral, mar abierto)",
+"Temblador|Agua/Eléctrico|No evoluciona|Anguila eléctrica|Larga, verde oliva con vientre naranja y chispas|Pesca: Súper Caña (Laguna Espejo)",
+"Pirañón|Agua/Siniestro|No evoluciona|Piraña|Plateado con vientre rojo y dientes de sierra|Pesca: Caña Buena (Río Cantarana)"].join("\n") },
+{ title: "Folclore y fauna rara", caption: "Leyendas de Latinoamérica reinterpretadas como criaturas.", rows: [
+"Caimancito|Agua|Nivel 28 → Caimán|Caimán negro|Pequeño verde oscuro con ojos dorados|Zona: Pantano Lodo",
+"Caimán|Agua/Siniestro|Etapa final|Caimán negro|Placas en el lomo cubiertas de musgo y mandíbula ancha|Evolución",
+"Curupira|Planta/Fuego|No evoluciona|Curupira (guardián de la selva)|Criatura peluda cubierta de musgo y hojas, con melena de llamas rojas, pezuñas hacia atrás y ojos ámbar|Zona: Bosque Niebla (raro)",
+"Chanequín|Planta|Nivel 24 → Chaneque|Chaneque (duende de monte)|Chiquito con sombrero de hoja|Zona: Bosque Niebla",
+"Chaneque|Planta/Siniestro|Etapa final|Chaneque|Cuerpo de raíces, ojos brillantes y sombrero de hongo|Evolución",
+"Ahuizote|Agua/Siniestro|No evoluciona|Ahuizotl|Mamífero acuático café con la cola terminada en una mano|Zona: Pantano Lodo (con lluvia)",
+"Cadejo Luz|Psíquico|No evoluciona|Cadejo blanco|Perro blanco lanudo con cuernitos y una cadena luminosa|Zona: Ruta 5 (de noche)",
+"Cadejo Sombra|Siniestro|No evoluciona|Cadejo negro|Perro negro de ojos rojos y pezuñas de cabra|Zona: Ruta 5 (de noche)",
+"Chupacabrón|Siniestro|No evoluciona|Chupacabras|Reptil canino encorvado, con púas en el lomo y ojos rojos|Cueva: Mina Hondonada",
+"Alebrín|Normal/Psíquico|No evoluciona|Alebrije|Quimera de colores brillantes con alas, cuernos y cola de serpiente|Evento: festival de Ciudad Marea",
+"Nahualín|Siniestro|Nivel 30 → Nahualtigre|Nahual (jaguar)|Cachorro de jaguar con rosetas azul oscuro|Zona: Bosque Niebla",
+"Nahualtigre|Siniestro/Psíquico|Etapa final|Nahual (jaguar)|Jaguar grande con rosetas luminosas y aura violeta|Evolución",
+"Silbón|Fantasma/Siniestro|No evoluciona|El Silbón (leyenda de los llanos)|Espectro alto de cuello largo, como una garza de huesos y niebla azul, con un saco de huesos en el lomo y pico hueco de flauta|Cueva: Torre Ánima (piso alto)"].join("\n") },
+{ title: "Legendarios y míticos", caption: "Únicos en la partida.", rows: [
+"Solquetzal|Psíquico/Volador|Legendario (no evoluciona)|Quetzal resplandeciente|Ave turquesa con pecho carmesí y tres plumas largas doradas|Legendario: Ruinas del Sol (nivel 50)",
+"Cóndoralba|Roca/Volador|Legendario (no evoluciona)|Cóndor andino|Negro grisáceo con collar blanco y alas agrietadas como piedra|Legendario: Cumbre Nevada (cima)",
+"Guacafuria|Fuego/Volador|Legendario (no evoluciona)|Guacamayo|Plumaje rojo, azul y amarillo con cresta de brasas|Legendario: Volcán Tizón",
+"Nagualux|Psíquico/Siniestro|Legendario de portada|Jaguar de obsidiana|Jaguar negro vidrioso con manchas de espejo y ojos dorados|Legendario: Cueva Espejo Negro (tras la Liga)",
+"Aluxín|Psíquico/Planta|Mítico (no evoluciona)|Alux (duende maya)|Figurita de barro rojizo flotante con ojos de jade|Evento: distribución secreta"].join("\n") },
+];
+
+let counter = 0;
+const BY_GROUP: { title: string; caption: string; items: Creature[] }[] = GROUPS.map((g: Group) => ({
+  title: g.title,
+  caption: g.caption,
+  items: g.rows.split("\n").map((line: string) => {
+    const p = line.split("|");
+    counter += 1;
+    return { n: counter, name: p[0], en: EN_NAMES[counter - 1], typesEn: p[1].split("/").map(tEN).join(" / "), art: ART[counter - 1], types: p[1], evo: trEvo(p[2]), base: p[3], design: p[4], where: p[5] };
+  }),
+}));
+const ALL: Creature[] = BY_GROUP.reduce((a: Creature[], g) => a.concat(g.items), []);
+
+const TYPES: string[][] = [
+["Normal", "—", "Roca, Acero", "Fantasma"],
+["Fuego", "Planta, Hielo, Bicho, Acero", "Fuego, Agua, Roca, Dragón", "—"],
+["Agua", "Fuego, Tierra, Roca", "Agua, Planta, Dragón", "—"],
+["Planta", "Agua, Tierra, Roca", "Fuego, Planta, Veneno, Volador, Bicho, Dragón, Acero", "—"],
+["Eléctrico", "Agua, Volador", "Eléctrico, Planta, Dragón", "Tierra"],
+["Hielo", "Planta, Tierra, Volador, Dragón", "Fuego, Agua, Hielo, Acero", "—"],
+["Lucha", "Normal, Hielo, Roca, Siniestro, Acero", "Veneno, Volador, Psíquico, Bicho", "Fantasma"],
+["Veneno", "Planta, Bicho", "Veneno, Tierra, Roca, Fantasma", "Acero"],
+["Tierra", "Fuego, Eléctrico, Veneno, Roca, Acero", "Planta, Bicho", "Volador"],
+["Volador", "Planta, Lucha, Bicho", "Eléctrico, Roca, Acero", "—"],
+["Psíquico", "Lucha, Veneno", "Psíquico, Acero", "Siniestro"],
+["Bicho", "Planta, Psíquico, Siniestro", "Fuego, Lucha, Volador, Fantasma, Acero", "—"],
+["Roca", "Fuego, Hielo, Volador, Bicho", "Lucha, Tierra, Acero", "—"],
+["Fantasma", "Psíquico, Fantasma", "Siniestro", "Normal"],
+["Dragón", "Dragón", "Acero", "—"],
+["Siniestro", "Psíquico, Fantasma", "Lucha, Siniestro", "—"],
+["Acero", "Hielo, Roca", "Fuego, Agua, Eléctrico, Acero", "—"],
+];
+const TYPE_NAMES: string[] = TYPES.map((t: string[]) => t[0]);
+const TYPE_COUNTS = TYPE_NAMES.map((t: string) => ({ label: t, value: ALL.filter((c: Creature) => c.types.split("/").indexOf(t) >= 0).length })).sort((a, b) => b.value - a.value);
+
+const WHERE_OPTIONS = [
+  { value: "todos", label: "Todas las ubicaciones" },
+  { value: "Inicial|Regalo", label: "Iniciales y regalos" },
+  { value: "Zona", label: "Zonas y rutas" },
+  { value: "Cueva", label: "Cuevas y torres" },
+  { value: "Pesca", label: "Pesca" },
+  { value: "Fósil", label: "Fósiles" },
+  { value: "Evolución", label: "Solo por evolución" },
+  { value: "Legendario|Evento", label: "Legendarios y eventos" },
+];
+
+function norm(s: string): string {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+export default function App() {
+  const [q, setQ] = useState<string>("");
+  const [tipo, setTipo] = useState<string>("Todos los tipos");
+  const [donde, setDonde] = useState<string>("todos");
+
+  const filtered = useMemo(() => {
+    const nq = norm(q.trim());
+    return BY_GROUP.map((g) => ({
+      title: g.title,
+      caption: g.caption,
+      items: g.items.filter((c: Creature) => {
+        if (tipo !== "Todos los tipos" && c.types.split("/").indexOf(tipo) < 0) return false;
+        if (donde !== "todos") {
+          const prefix = c.where.split(":")[0];
+          if (donde.split("|").indexOf(prefix) < 0) return false;
+        }
+        if (nq && norm(c.name + " " + c.en + " " + c.base + " " + c.design + " " + c.where + " " + c.types).indexOf(nq) < 0) return false;
+        return true;
+      }),
+    })).filter((g) => g.items.length > 0);
+  }, [q, tipo, donde]);
+
+  const shown = filtered.reduce((a: number, g) => a + g.items.length, 0);
+
+  return (
+    <Page
+      width="full"
+      lang="es"
+      title="Creature Roster / Bestiario: 100 original creatures"
+      summary="Catálogo de criaturas para tu RPG de monstruos estilo GBA (Godot 4, Android y iOS). El idioma principal del juego es el inglés y el español es la traducción: cada criatura y cada tipo tiene nombre en inglés y su nombre en español. Incluye 17 tipos, 100 criaturas y arte conceptual de todas."
+    >
+      <Section heading="Reglas para que todo sea 100% original" id="reglas">
+        <NumberedList
+          items={[
+            "Cada criatura parte de un animal, objeto o leyenda real (con mucho folclore latinoamericano) más un elemento. Nunca de otro monstruo de videojuego.",
+            "La silueta va primero: si al pintarla en negro se parece a un monstruo ya existente, se rediseña.",
+            "Los prompts de IA describen anatomía, colores y materiales; nunca nombran otras franquicias ni piden 'algo como' otra criatura.",
+            "Cada línea tiene su propia paleta de 3 a 4 colores, distinta de la del arquetipo que inspira su función (por ejemplo, el inicial de planta no es verde azulado con bulbo).",
+            "Los nombres se inventan juntando raíces en español (animal + sufijo) y se buscan antes de fijarlos para evitar choques con marcas o criaturas existentes.",
+            "Se copian los arquetipos de estructura (iniciales de tres etapas, ave temprana, fósiles, rama de evoluciones, trío legendario...), que son ideas generales; lo protegido es la expresión concreta, y esa es siempre propia.",
+            "Revisión final antes de publicar: cada sprite se compara con las criaturas más parecidas del género, y las dudas se regeneran. Esto es una guía de diseño, no asesoría legal.",
+          ]}
+        />
+      </Section>
+
+      <Section heading="Arte conceptual: las tres líneas iniciales" id="iniciales" caption="Sprites frontales en pixel art de 16 bits. Etapa 1, 2 y 3 de izquierda a derecha.">
+        <Grid columns={2}>
+          <Image src="asset:starter-planta.jpg" alt="Línea Musgolín, Perezeiba y Ceibatitán: perezoso cubierto de musgo que termina con una ceiba florida en la espalda" ratio="16/9" caption="Lámina 1 · Flora: Mosslet / Musgolín → Slothbloom / Perezeiba → Canopoth / Ceibatitán (Flora / Terra)" />
+          <Image src="asset:starter-fuego.jpg" alt="Línea Xolchispa, Xolcán y Xolcatl: perro sin pelo gris con llamas naranjas y luego turquesa" ratio="16/9" caption="Lámina 2 · Blaze: Xolspark / Xolchispa → Xolblaze / Xolcán → Xolwraith / Xolcatl (Blaze / Spirit)" />
+          <Image src="asset:starter-agua.jpg" alt="Línea Capichapo, Capirrío y Capiguazú: capibara azul verdoso con melena de cascada y placas de piedra de río" ratio="16/9" caption="Lámina 3 · Tide: Capybub / Capichapo → Capyrill / Capirrío → Capycascade / Capiguazú (Tide / Stone)" />
+        </Grid>
+      </Section>
+
+      <Section heading="Galería de arte: las 100 criaturas" id="galeria" caption="Cada lámina muestra una línea evolutiva (o un grupo de criaturas sueltas) con el formato 'English / Español'. Los números de lámina coinciden con la columna Arte del roster. Los archivos originales están en /workspace/monster-rpg-art/.">
+        <Section heading="Bichos / Swarm" caption="Láminas 4–8">
+          <Image src="asset:gallery-bichos.jpg" alt="Arte conceptual: Bichos / Swarm" ratio="1280/3900" />
+        </Section>
+        <Section heading="Aves / Birds" caption="Láminas 9–11">
+          <Image src="asset:gallery-aves.jpg" alt="Arte conceptual: Aves / Birds" ratio="1280/2340" />
+        </Section>
+        <Section heading="Mamíferos y mascotas, parte 1" caption="Láminas 12–15">
+          <Image src="asset:gallery-mamiferos-1.jpg" alt="Arte conceptual: Mamíferos y mascotas, parte 1" ratio="1280/3120" />
+        </Section>
+        <Section heading="Mamíferos y mascotas, parte 2" caption="Láminas 16–18">
+          <Image src="asset:gallery-mamiferos-2.jpg" alt="Arte conceptual: Mamíferos y mascotas, parte 2" ratio="1280/2340" />
+        </Section>
+        <Section heading="Fósiles / Fossils" caption="Láminas 19–21">
+          <Image src="asset:gallery-fosiles.jpg" alt="Arte conceptual: Fósiles / Fossils" ratio="1280/2340" />
+        </Section>
+        <Section heading="Espectros / Spirits" caption="Láminas 22–23">
+          <Image src="asset:gallery-espectros.jpg" alt="Arte conceptual: Espectros / Spirits" ratio="1280/1560" />
+        </Section>
+        <Section heading="Dragones / Drakes" caption="Láminas 24">
+          <Image src="asset:gallery-dragones.jpg" alt="Arte conceptual: Dragones / Drakes" ratio="1280/780" />
+        </Section>
+        <Section heading="Lucha y roca / Brawl & Stone" caption="Láminas 25–26">
+          <Image src="asset:gallery-lucha-roca.jpg" alt="Arte conceptual: Lucha y roca / Brawl & Stone" ratio="1280/1560" />
+        </Section>
+        <Section heading="Venenosos y nocturnos" caption="Láminas 27–28">
+          <Image src="asset:gallery-venenosos.jpg" alt="Arte conceptual: Venenosos y nocturnos" ratio="1280/1560" />
+        </Section>
+        <Section heading="Pesca / Fishing" caption="Láminas 29–34">
+          <Image src="asset:gallery-pesca.jpg" alt="Arte conceptual: Pesca / Fishing" ratio="1280/4680" />
+        </Section>
+        <Section heading="Folclore y fauna rara" caption="Láminas 35–40">
+          <Image src="asset:gallery-folclore.jpg" alt="Arte conceptual: Folclore y fauna rara" ratio="1280/4680" />
+        </Section>
+        <Section heading="Legendarios y míticos" caption="Láminas 41–45">
+          <Image src="asset:gallery-legendarios.jpg" alt="Arte conceptual: Legendarios y míticos" ratio="1280/3900" />
+        </Section>
+      </Section>
+
+      <Section heading="Tipos y efectividad" id="tipos" caption="17 tipos con tabla propia: 'Fuerte contra' hace doble daño, 'Débil contra' hace la mitad, 'Sin efecto' no hace daño. Ajustes propios: Veneno golpea fuerte a Bicho, y Fantasma y Dragón son fuertes contra sí mismos.">
+        <Table columns={["Type (Tipo)", "Fuerte contra (×2)", "Débil contra (×½)", "Sin efecto (×0)"]} rows={TYPES.map((r: string[]) => [tEN(r[0]) + " (" + r[0] + ")", trList(r[1]), trList(r[2]), trList(r[3])])} emphasis={0} />
+        <Bars
+          bars={TYPE_COUNTS.map((t) => ({ label: tEN(t.label), value: t.value, display: String(t.value) + " criaturas" }))}
+        />
+      </Section>
+
+      <Section heading="Roster completo" id="roster" caption="Numeradas del 001 al 100 y agrupadas por familia y línea evolutiva. Usa la búsqueda y los filtros.">
+        <Grid columns={3}>
+          <Input label="Buscar" value={q} onChange={setQ} placeholder="Nombre, animal, color o zona" />
+          <Select label="Tipo / Type" options={[{ value: "Todos los tipos", label: "Todos los tipos" }].concat(TYPE_NAMES.map((t: string) => ({ value: t, label: tEN(t) + " (" + t + ")" })))} value={tipo} onChange={setTipo} />
+          <Select label="Dónde aparece" options={WHERE_OPTIONS} value={donde} onChange={setDonde} />
+        </Grid>
+        <Text>{"Mostrando " + shown + " de 100 criaturas."}</Text>
+      </Section>
+
+      {filtered.map((g) => (
+        <Section key={g.title} heading={g.title} caption={g.caption}>
+          <Table
+            columns={["#", "Name", "Nombre en español", "Type(s)", "Evoluciona", "Basado en", "Diseño", "Dónde aparece", "Arte"]}
+            rows={g.items.map((c: Creature) => [String(c.n).padStart(3, "0"), c.en, c.name, c.typesEn, c.evo, c.base, c.design, c.where.replace(/^(Inicial|Regalo|Zona|Cueva|Pesca|Fósil|Legendario|Evento): /, "$1 · "), "Lámina " + c.art])}
+            emphasis={1}
+          />
+        </Section>
+      ))}
+    </Page>
+  );
+}

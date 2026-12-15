@@ -1,0 +1,235 @@
+extends CanvasLayer
+
+signal closed
+
+const Widgets = preload("res://scripts/ui/widgets.gd")
+const Pal = preload("res://scripts/palette.gd")
+
+var _page := "root"
+var _index := 0
+var _entries: Array = []
+var _buttons: Array = []
+var _lock := 0.18
+var _box: VBoxContainer
+var _title: Label
+var _closed := false
+
+
+func _ready() -> void:
+	layer = 30
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.35)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	var panel := Panel.new()
+	panel.position = Vector2(130, 36)
+	panel.size = Vector2(220, 190)
+	panel.add_theme_stylebox_override("panel", Widgets.style())
+	add_child(panel)
+	_title = Widgets.label("", Pal.GOLD)
+	_title.position = Vector2(8, 6)
+	_title.size = Vector2(204, 16)
+	panel.add_child(_title)
+	_box = VBoxContainer.new()
+	_box.position = Vector2(8, 26)
+	_box.size = Vector2(204, 156)
+	_box.add_theme_constant_override("separation", 4)
+	panel.add_child(_box)
+	Sfx.play("menu")
+	_show_root()
+
+
+func _process(delta: float) -> void:
+	if _closed:
+		return
+	if _lock > 0.0:
+		_lock -= delta
+		Touch.consume_accept()
+		Touch.consume_cancel()
+		return
+	if Game.mode() != "menu":
+		return
+	var dir := Touch.consume_dir()
+	if dir == "up" and not _entries.is_empty():
+		_index = posmod(_index - 1, _entries.size())
+		_paint()
+		Sfx.play("menu")
+	elif dir == "down" and not _entries.is_empty():
+		_index = posmod(_index + 1, _entries.size())
+		_paint()
+		Sfx.play("menu")
+	elif Touch.consume_accept() and not _entries.is_empty():
+		_activate(_index)
+	elif Touch.consume_cancel():
+		_back()
+
+
+func _show_root() -> void:
+	_fill(tr("menu.title"), [
+		{"label": tr("menu.party"), "id": "party"},
+		{"label": tr("menu.bag"), "id": "bag"},
+		{"label": tr("menu.meadow"), "id": "meadow"},
+		{"label": tr("menu.save"), "id": "save"},
+		{"label": tr("menu.close"), "id": "close"},
+	])
+
+
+func _show_party() -> void:
+	var rows: Array = []
+	if Game.party.is_empty():
+		rows.append({"label": tr("menu.empty"), "id": "noop"})
+	for inst in Game.party:
+		rows.append({
+			"label": _creature_line(inst),
+			"id": "info",
+		})
+	rows.append({"label": tr("menu.back"), "id": "back"})
+	_fill(tr("menu.party"), rows)
+
+
+func _show_bag() -> void:
+	var rows: Array = []
+	for id in ["tonic", "lurepod"]:
+		var count := int(Game.bag.get(id, 0))
+		rows.append({
+			"label": "%s x%d" % [Data.item_name(id), count],
+			"id": "item",
+			"item": id,
+		})
+	rows.append({"label": tr("menu.back"), "id": "back"})
+	_fill(tr("menu.bag"), rows)
+
+
+func _show_tonic_targets() -> void:
+	var rows: Array = []
+	for i in Game.party.size():
+		rows.append({"label": _creature_line(Game.party[i]), "id": "tonic", "index": i})
+	rows.append({"label": tr("menu.back"), "id": "back"})
+	_fill(tr("menu.which"), rows)
+
+
+func _show_meadow() -> void:
+	var rows: Array = []
+	if Game.meadow.is_empty():
+		rows.append({"label": tr("menu.empty"), "id": "noop"})
+	for i in Game.meadow.size():
+		rows.append({"label": _creature_line(Game.meadow[i]), "id": "withdraw", "index": i})
+	rows.append({"label": tr("menu.back"), "id": "back"})
+	_fill(tr("menu.meadow"), rows)
+
+
+func _creature_line(inst: Dictionary) -> String:
+	var max_hp := Data.max_hp_of(inst)
+	return "%s %s%d  %s %d/%d" % [
+		Data.creature_name(str(inst.species)),
+		tr("menu.lv"),
+		int(inst.level),
+		tr("menu.hp"),
+		int(inst.hp),
+		max_hp,
+	]
+
+
+func _fill(title: String, rows: Array) -> void:
+	_page = title
+	_title.text = title
+	_entries = rows
+	_index = 0
+	for button in _buttons:
+		button.queue_free()
+	_buttons.clear()
+	for i in rows.size():
+		var button := Widgets.button(str(rows[i].label))
+		button.custom_minimum_size = Vector2(200, 22)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var index := i
+		button.pressed.connect(func() -> void:
+			_activate(index)
+		)
+		_box.add_child(button)
+		_buttons.append(button)
+	_paint()
+
+
+func _paint() -> void:
+	for i in _buttons.size():
+		var button: Button = _buttons[i]
+		var selected := i == _index
+		button.add_theme_stylebox_override("normal", Widgets.style(Pal.GOLD if selected else Pal.CREAM, Pal.BARK if selected else Pal.PANEL))
+
+
+func _activate(index: int) -> void:
+	if index < 0 or index >= _entries.size() or Game.mode() != "menu":
+		return
+	_index = index
+	var entry: Dictionary = _entries[index]
+	match str(entry.id):
+		"party":
+			_show_party()
+		"bag":
+			_show_bag()
+		"meadow":
+			_show_meadow()
+		"save":
+			if Save.write_save():
+				Sfx.play("confirm")
+				await Ui.lines([tr("menu.saved")])
+		"close":
+			_close()
+		"back":
+			_show_root()
+		"item":
+			await _use_item(str(entry.item))
+		"tonic":
+			await _apply_tonic(int(entry.index))
+		"withdraw":
+			if Game.withdraw_meadow(int(entry.index)):
+				Sfx.play("confirm")
+				_show_meadow()
+			else:
+				await Ui.lines([tr("menu.party_full")])
+		_:
+			pass
+
+
+func _use_item(item_id: String) -> void:
+	if int(Game.bag.get(item_id, 0)) <= 0:
+		await Ui.lines([tr("menu.empty")])
+		return
+	if item_id == "tonic":
+		_show_tonic_targets()
+		return
+	await Ui.lines([tr("item.%s.desc" % item_id)])
+
+
+func _apply_tonic(index: int) -> void:
+	if int(Game.bag.get("tonic", 0)) <= 0:
+		await Ui.lines([tr("menu.empty")])
+		return
+	var inst: Dictionary = Game.party[index]
+	var max_hp := Data.max_hp_of(inst)
+	if int(inst.hp) <= 0 or int(inst.hp) >= max_hp:
+		await Ui.lines([tr("menu.no_effect")])
+		return
+	inst.hp = mini(max_hp, int(inst.hp) + int(Data.slice.tonic_heal))
+	Game.bag.tonic = int(Game.bag.tonic) - 1
+	Sfx.play("heal")
+	_show_party()
+
+
+func _back() -> void:
+	if _title.text == tr("menu.title"):
+		_close()
+	elif _title.text == tr("menu.which"):
+		_show_bag()
+	else:
+		_show_root()
+
+
+func _close() -> void:
+	if _closed:
+		return
+	_closed = true
+	Sfx.play("cancel")
+	closed.emit()

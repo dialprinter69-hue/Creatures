@@ -1,0 +1,23 @@
+# Godot
+.godot/
+*.translation
+.import/
+
+# Android / export output
+*.apk
+*.aab
+*.idsig
+android/
+build/
+
+# Secrets and local toolchains. The debug keystore is created by tools/build_android.sh.
+*.keystore
+*.jks
+debug.keystore
+tools/.cache/
+.android-sdk/
+
+# OS / editor
+.DS_Store
+*.swp
+*~

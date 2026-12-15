@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "ids": [
+    "Plain",
+    "Blaze",
+    "Tide",
+    "Flora",
+    "Volt",
+    "Frost",
+    "Brawl",
+    "Venom",
+    "Terra",
+    "Gale",
+    "Mind",
+    "Swarm",
+    "Stone",
+    "Spirit",
+    "Drake",
+    "Shade",
+    "Alloy"
+  ],
+  "names_en": {
+    "Plain": "Plain",
+    "Blaze": "Blaze",
+    "Tide": "Tide",
+    "Flora": "Flora",
+    "Volt": "Volt",
+    "Frost": "Frost",
+    "Brawl": "Brawl",
+    "Venom": "Venom",
+    "Terra": "Terra",
+    "Gale": "Gale",
+    "Mind": "Mind",
+    "Swarm": "Swarm",
+    "Stone": "Stone",
+    "Spirit": "Spirit",
+    "Drake": "Drake",
+    "Shade": "Shade",
+    "Alloy": "Alloy"
+  },
+  "names_es": {
+    "Plain": "Normal",
+    "Blaze": "Fuego",
+    "Tide": "Agua",
+    "Flora": "Planta",
+    "Volt": "Eléctrico",
+    "Frost": "Hielo",
+    "Brawl": "Lucha",
+    "Venom": "Veneno",
+    "Terra": "Tierra",
+    "Gale": "Volador",
+    "Mind": "Psíquico",
+    "Swarm": "Bicho",
+    "Stone": "Roca",
+    "Spirit": "Fantasma",
+    "Drake": "Dragón",
+    "Shade": "Siniestro",
+    "Alloy": "Acero"
+  },
+  "chart": {
+    "Plain": {
+      "strong": [],
+      "resist": [
+        "Stone",
+        "Alloy"
+      ],
+      "immune": [
+        "Spirit"
+      ]
+    },
+    "Blaze": {
+      "strong": [
+        "Flora",
+        "Frost",
+        "Swarm",
+        "Alloy"
+      ],
+      "resist": [
+        "Blaze",
+        "Tide",
+        "Stone",
+        "Drake"
+      ],
+      "immune": []
+    },
+    "Tide": {
+      "strong": [
+        "Blaze",
+        "Terra",
+        "Stone"
+      ],
+      "resist": [
+        "Tide",
+        "Flora",
+        "Drake"
+      ],
+      "immune": []
+    },
+    "Flora": {
+      "strong": [
+        "Tide",
+        "Terra",
+        "Stone"
+      ],
+      "resist": [
+        "Blaze",
+        "Flora",
+        "Venom",
+        "Gale",
+        "Swarm",
+        "Drake",
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Volt": {
+      "strong": [
+        "Tide",
+        "Gale"
+      ],
+      "resist": [
+        "Volt",
+        "Flora",
+        "Drake"
+      ],
+      "immune": [
+        "Terra"
+      ]
+    },
+    "Frost": {
+      "strong": [
+        "Flora",
+        "Terra",
+        "Gale",
+        "Drake"
+      ],
+      "resist": [
+        "Blaze",
+        "Tide",
+        "Frost",
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Brawl": {
+      "strong": [
+        "Plain",
+        "Frost",
+        "Stone",
+        "Shade",
+        "Alloy"
+      ],
+      "resist": [
+        "Venom",
+        "Gale",
+        "Mind",
+        "Swarm"
+      ],
+      "immune": [
+        "Spirit"
+      ]
+    },
+    "Venom": {
+      "strong": [
+        "Flora",
+        "Swarm"
+      ],
+      "resist": [
+        "Venom",
+        "Terra",
+        "Stone",
+        "Spirit"
+      ],
+      "immune": [
+        "Alloy"
+      ]
+    },
+    "Terra": {
+      "strong": [
+        "Blaze",
+        "Volt",
+        "Venom",
+        "Stone",
+        "Alloy"
+      ],
+      "resist": [
+        "Flora",
+        "Swarm"
+      ],
+      "immune": [
+        "Gale"
+      ]
+    },
+    "Gale": {
+      "strong": [
+        "Flora",
+        "Brawl",
+        "Swarm"
+      ],
+      "resist": [
+        "Volt",
+        "Stone",
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Mind": {
+      "strong": [
+        "Brawl",
+        "Venom"
+      ],
+      "resist": [
+        "Mind",
+        "Alloy"
+      ],
+      "immune": [
+        "Shade"
+      ]
+    },
+    "Swarm": {
+      "strong": [
+        "Flora",
+        "Mind",
+        "Shade"
+      ],
+      "resist": [
+        "Blaze",
+        "Brawl",
+        "Gale",
+        "Spirit",
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Stone": {
+      "strong": [
+        "Blaze",
+        "Frost",
+        "Gale",
+        "Swarm"
+      ],
+      "resist": [
+        "Brawl",
+        "Terra",
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Spirit": {
+      "strong": [
+        "Mind",
+        "Spirit"
+      ],
+      "resist": [
+        "Shade"
+      ],
+      "immune": [
+        "Plain"
+      ]
+    },
+    "Drake": {
+      "strong": [
+        "Drake"
+      ],
+      "resist": [
+        "Alloy"
+      ],
+      "immune": []
+    },
+    "Shade": {
+      "strong": [
+        "Mind",
+        "Spirit"
+      ],
+      "resist": [
+        "Brawl",
+        "Shade"
+      ],
+      "immune": []
+    },
+    "Alloy": {
+      "strong": [
+        "Frost",
+        "Stone"
+      ],
+      "resist": [
+        "Blaze",
+        "Tide",
+        "Volt",
+        "Alloy"
+      ],
+      "immune": []
+    }
+  }
+}

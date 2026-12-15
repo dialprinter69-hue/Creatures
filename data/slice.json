@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "starter_level": 5,
+  "starter_evo_level": 6,
+  "starters": [
+    "mosslet",
+    "xolspark",
+    "capybub"
+  ],
+  "xp_multiplier": 3,
+  "tonic_heal": 20,
+  "start_bag": {
+    "lurepod": 5,
+    "tonic": 2
+  },
+  "sol_gift": 3
+}
