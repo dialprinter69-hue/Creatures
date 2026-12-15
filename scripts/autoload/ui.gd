@@ -12,6 +12,7 @@ var _choice_index := 0
 var _ack := false
 var _choice_result := -1
 var _choosing := false
+var _going := false
 
 
 func _ready() -> void:
@@ -48,6 +49,26 @@ func _ready() -> void:
 	_choice_box.position = Vector2(150, 40)
 	_choice_box.add_theme_constant_override("separation", 4)
 	root.add_child(_choice_box)
+
+
+func go(path: String) -> void:
+	if _going:
+		return
+	_going = true
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 0)
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(fade)
+	var tween := create_tween()
+	tween.tween_property(fade, "color:a", 1.0, 0.16)
+	await tween.finished
+	get_tree().change_scene_to_file(path)
+	var back := create_tween()
+	back.tween_property(fade, "color:a", 0.0, 0.18)
+	await back.finished
+	fade.queue_free()
+	_going = false
 
 
 func lines(texts: Array) -> void:
@@ -135,7 +156,7 @@ func _rebuild_choices(options: Array) -> void:
 	_clear_choices()
 	for i in options.size():
 		var button := Widgets.button(str(options[i]))
-		button.custom_minimum_size = Vector2(180, 22)
+		button.custom_minimum_size = Vector2(200, 32)
 		var index := i
 		button.pressed.connect(func() -> void:
 			_choice_result = index

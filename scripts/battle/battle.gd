@@ -76,20 +76,24 @@ func _init_pp() -> void:
 
 
 func _build() -> void:
-	var background := ColorRect.new()
-	background.color = Color("1e3a28")
+	var background := TextureRect.new()
+	background.texture = preload("res://scripts/paths.gd").texture("res://assets/backgrounds/battle/grass.png")
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_SCALE
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 
 	var world := Node2D.new()
+	world.name = "World"
 	add_child(world)
 	enemy_sprite = Sprite2D.new()
 	enemy_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	enemy_sprite.position = Vector2(360, 78)
+	enemy_sprite.position = Vector2(520, 78)
 	world.add_child(enemy_sprite)
 	player_sprite = Sprite2D.new()
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_sprite.position = Vector2(100, 150)
+	player_sprite.position = Vector2(-80, 140)
 	world.add_child(player_sprite)
 
 	var enemy_panel := Panel.new()
@@ -157,8 +161,9 @@ func _make_bar() -> ColorRect:
 func _set_bar(bar: ColorRect, hp_now: int, hp_max: int) -> void:
 	var ratio := 0.0 if hp_max <= 0 else clampf(float(hp_now) / float(hp_max), 0.0, 1.0)
 	var fill := bar.get_node("Fill") as ColorRect
-	fill.size.x = 118.0 * ratio
 	fill.color = Widgets.hp_color(ratio)
+	var tween := create_tween()
+	tween.tween_property(fill, "size:x", 118.0 * ratio, 0.35)
 
 
 func _refresh() -> void:
@@ -166,7 +171,7 @@ func _refresh() -> void:
 	enemy_name.text = "%s  %s%d" % [Data.creature_name(str(wild.species)), tr("menu.lv"), int(wild.level)]
 	_set_bar(enemy_bar, int(wild.hp), Data.max_hp_of(wild))
 	var inst := _active()
-	player_sprite.texture = _species_texture(str(inst.species))
+	player_sprite.texture = _species_texture(str(inst.species), true)
 	player_name.text = "%s  %s%d  %s %d/%d" % [
 		Data.creature_name(str(inst.species)),
 		tr("menu.lv"),
@@ -178,9 +183,8 @@ func _refresh() -> void:
 	_set_bar(player_bar, int(inst.hp), Data.max_hp_of(inst))
 
 
-func _species_texture(species_id: String) -> Texture2D:
-	var number := int(Data.creature(species_id).number)
-	return load("res://assets/battle/%03d.png" % number)
+func _species_texture(species_id: String, from_back: bool = false) -> Texture2D:
+	return preload("res://scripts/paths.gd").battle_sprite(species_id, from_back)
 
 
 func _active() -> Dictionary:
@@ -189,10 +193,27 @@ func _active() -> Dictionary:
 
 func _intro() -> void:
 	phase = "intro"
+	Sfx.play_music("battle")
+	Sfx.play("battle_start")
 	_refresh()
+	var world := get_node("World") as Node2D
+	var flash := ColorRect.new()
+	flash.color = Color(1, 1, 1, 1)
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(flash)
+	var intro := create_tween()
+	intro.tween_property(flash, "color:a", 0.0, 0.25)
+	intro.parallel().tween_property(enemy_sprite, "position:x", 360.0, 0.35)
+	intro.parallel().tween_property(player_sprite, "position:x", 100.0, 0.35)
+	await intro.finished
+	flash.queue_free()
+	Sfx.play_cry(str(wild.species))
 	await say(tr("battle.wild") % Data.creature_name(str(wild.species)))
+	Sfx.play_cry(str(_active().species))
 	await say(tr("battle.go") % Data.creature_name(str(_active().species)))
 	_show_commands()
+	world.position = Vector2.ZERO
 
 
 func _show_commands() -> void:
@@ -200,7 +221,7 @@ func _show_commands() -> void:
 		return
 	phase = "command"
 	cursor = 0
-	message.text = tr("battle.fight")
+	message.text = tr("battle.what")
 	_set_buttons([tr("battle.fight"), tr("battle.bag"), tr("battle.party"), tr("battle.run")])
 
 
@@ -402,6 +423,9 @@ func _perform(by_player: bool, move_id: String) -> bool:
 	var rolled := Formulas.damage(int(attacker.level), int(move.power), attack, defense, stab, effect, randf_range(0.85, 1.0), crit)
 	defender.hp = maxi(0, int(defender.hp) - rolled)
 	Sfx.play("super" if effect >= 2.0 else "hit")
+	_move_burst(str(move.type), not by_player)
+	if effect >= 2.0:
+		_shake()
 	_refresh()
 	if crit:
 		await say(tr("battle.crit"))
@@ -410,6 +434,36 @@ func _perform(by_player: bool, move_id: String) -> bool:
 	elif effect < 1.0:
 		await say(tr("battle.weak"))
 	return int(defender.hp) <= 0
+
+
+func _move_burst(type_id: String, on_player: bool) -> void:
+	var bits := CPUParticles2D.new()
+	var fx := preload("res://scripts/paths.gd").texture("res://assets/fx/moves/%s.png" % type_id.to_lower())
+	if fx == null:
+		fx = preload("res://scripts/paths.gd").texture("res://assets/fx/spark.png")
+	bits.texture = fx
+	bits.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	bits.amount = 14
+	bits.lifetime = 0.35
+	bits.one_shot = true
+	bits.explosiveness = 0.9
+	bits.position = player_sprite.position if on_player else enemy_sprite.position
+	bits.direction = Vector2(0, -1)
+	bits.spread = 80.0
+	bits.gravity = Vector2(0, 20)
+	bits.initial_velocity_min = 20.0
+	bits.initial_velocity_max = 50.0
+	get_node("World").add_child(bits)
+	bits.emitting = true
+
+
+func _shake() -> void:
+	var world := get_node("World") as Node2D
+	var tween := create_tween()
+	for _i in 4:
+		tween.tween_property(world, "position:x", 4.0, 0.03)
+		tween.tween_property(world, "position:x", -4.0, 0.03)
+	tween.tween_property(world, "position:x", 0.0, 0.03)
 
 
 func _apply_stage(effect: String, stages: Dictionary, name: String) -> String:

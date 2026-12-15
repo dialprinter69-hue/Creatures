@@ -12,6 +12,7 @@ var _blurb: Label
 
 
 func _ready() -> void:
+	Data.apply_language()
 	Game.set_mode("starter")
 	var background := ColorRect.new()
 	background.color = Pal.DEEP

@@ -17,7 +17,9 @@ Every creature is an original animal, plant, fossil, or folklore being. Never co
 - **16px** tiles. Overworld characters are 16×24. Battle sprites are **96×96**.
 - Nearest-neighbor filtering. No smooth scaling of pixel art.
 - One master palette (`data/palette.json`). New tiles and sprites use only those colors.
-- English is the source language. Spanish is the second. UI and dialogue go through `tr()` and `locale/ui.csv`. Creature, move, type, and item display names are registered at runtime from the JSON `name_en` / `name_es` fields, so `tr("creature.mosslet")` follows the locale. Canonical ids and source names are English (`mosslet`, not the Spanish name).
+- English is the source language and the default on every device. The phone's locale is ignored. Spanish is used only after the player picks it in Options, and that choice is stored in `user://settings.json` and in the save. Creature names are always the English names, even in Spanish. Location names have an English form (Dawn Town, Alba Path) and a Spanish form. UI and dialogue go through `tr()` and `locale/ui.csv`.
+
+Art and audio slots are listed in `docs/ART_SPEC.md` and `docs/AUDIO_SPEC.md`. Replace those files in place. Do not invent a second path for the same sprite.
 
 ## Layout
 

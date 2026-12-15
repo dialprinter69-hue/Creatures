@@ -24,7 +24,7 @@ func _ready() -> void:
 	add_child(dim)
 	var panel := Panel.new()
 	panel.position = Vector2(130, 36)
-	panel.size = Vector2(220, 190)
+	panel.size = Vector2(240, 230)
 	panel.add_theme_stylebox_override("panel", Widgets.style())
 	add_child(panel)
 	_title = Widgets.label("", Pal.GOLD)
@@ -33,7 +33,7 @@ func _ready() -> void:
 	panel.add_child(_title)
 	_box = VBoxContainer.new()
 	_box.position = Vector2(8, 26)
-	_box.size = Vector2(204, 156)
+	_box.size = Vector2(216, 188)
 	_box.add_theme_constant_override("separation", 4)
 	panel.add_child(_box)
 	Sfx.play("menu")
@@ -71,6 +71,7 @@ func _show_root() -> void:
 		{"label": tr("menu.bag"), "id": "bag"},
 		{"label": tr("menu.meadow"), "id": "meadow"},
 		{"label": tr("menu.save"), "id": "save"},
+		{"label": tr("ui.options"), "id": "options"},
 		{"label": tr("menu.close"), "id": "close"},
 	])
 
@@ -141,7 +142,7 @@ func _fill(title: String, rows: Array) -> void:
 	_buttons.clear()
 	for i in rows.size():
 		var button := Widgets.button(str(rows[i].label))
-		button.custom_minimum_size = Vector2(200, 22)
+		button.custom_minimum_size = Vector2(216, 28)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var index := i
 		button.pressed.connect(func() -> void:
@@ -175,6 +176,10 @@ func _activate(index: int) -> void:
 			if Save.write_save():
 				Sfx.play("confirm")
 				await Ui.lines([tr("menu.saved")])
+		"options":
+			var menu := preload("res://scripts/ui/options.gd").new()
+			add_child(menu)
+			await menu.closed
 		"close":
 			_close()
 		"back":

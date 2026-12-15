@@ -10,6 +10,7 @@ var tile_y := -1
 var facing := "down"
 var play_time := 0.0
 var locale := "en"
+var player_name := ""
 var banner := ""
 var pending_encounter := {}
 var pending_evolution := {}
@@ -42,8 +43,8 @@ func pop_mode() -> void:
 
 
 func set_locale(next: String) -> void:
-	locale = next
-	TranslationServer.set_locale(next)
+	locale = "es" if next == "es" else "en"
+	Data.choose_language(locale)
 
 
 func new_game(starter_id: String) -> void:
@@ -97,7 +98,9 @@ func withdraw_meadow(index: int) -> bool:
 func to_dict() -> Dictionary:
 	return {
 		"version": 1,
-		"locale": locale,
+		"locale": Data.language,
+		"language_explicit": Data.language_explicit,
+		"player_name": player_name,
 		"map": map_id,
 		"x": tile_x,
 		"y": tile_y,
@@ -111,8 +114,10 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(data: Dictionary) -> void:
-	locale = str(data.get("locale", "en"))
-	set_locale(locale)
+	player_name = str(data.get("player_name", player_name))
+	if bool(data.get("language_explicit", false)):
+		Data.choose_language(str(data.get("locale", "en")))
+	locale = Data.language
 	map_id = str(data.get("map", "dawn_town"))
 	tile_x = int(data.get("x", 0))
 	tile_y = int(data.get("y", 0))

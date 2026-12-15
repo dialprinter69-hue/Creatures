@@ -11,6 +11,15 @@ ui.yes,Yes,Sí
 ui.no,No,No
 ui.no_save,No saved journey yet.,Todavía no hay partida.
 ui.controls,Arrows move   A confirm   B menu,Flechas mueven   A confirma   B menú
+ui.press_start,Press Start,Pulsa Start
+ui.options,Options,Opciones
+intro.prof1,I am Professor Solano. The creatures of Dawn Town have been restless.,Soy el profesor Solano. Las criaturas de Dawn Town están inquietas.
+intro.prof2,"Past the south gate, Alba Path hides them in the tall grass.","Pasado el portón sur, Alba Path las esconde en la hierba alta."
+intro.prof3,Before you choose a partner, tell me your name.,Antes de elegir un compañero, dime tu nombre.
+intro.name,What is your name?,¿Cómo te llamas?
+intro.name_hint,Alex,Alex
+intro.prof4,"%s, three partners are waiting. Choose with care.","%s, tres compañeros esperan. Elige con cuidado."
+battle.what,What will you do?,¿Qué vas a hacer?
 starter.title,Choose a partner,Elige un compañero
 starter.ask,Take %s?,¿Te llevas a %s?
 starter.back,Back,Volver
@@ -22,12 +31,12 @@ starter.joined,%s joined you.,%s se unió a ti.
 dlg.elder.1,"Welcome to Dawn Town. I'm Alma. The tall grass past the south gate has been rustling all week.","Te doy la bienvenida a Pueblo Alba. Soy Alma. La hierba alta, pasado el portón sur, lleva días susurrando."
 dlg.elder.2,"If your partners grow tired, step into the spring and press A. The water mends them.","Si tus compañeros se cansan, entra al manantial y pulsa A. El agua los repone."
 dlg.elder.3,Take care of the one you chose. Everything out here is still growing.,Cuida al que elegiste. Todo lo que hay aquí sigue creciendo.
-dlg.kid.1,I saw a caterpillar with eyespots down its back. That's an Eyegrub.,Vi una oruga con ojos en el lomo. Es un Orugín.
+dlg.kid.1,I saw a caterpillar with eyespots down its back. That's an Eyegrub.,Vi una oruga con ojos en el lomo. Es un Eyegrub.
 dlg.kid.2,"Wild creatures only jump out of the deep grass, not the short lawn.","Las criaturas salvajes solo salen de la hierba alta, no del césped corto."
 dlg.gardener.1,Short grass is for walking. The deep grass is where the small ones hide.,El césped corto es para caminar. En la hierba alta se esconden los pequeños.
 dlg.sol.1,I'm Sol. I watch the Alba Path. Weaken a creature before you offer a Lurepod.,Soy Sol. Cuido el Camino del Alba. Debilita a una criatura antes de ofrecerle una Vaina señuelo.
 dlg.sol.gift,"Here, take three Lurepods.","Toma, tres Vainas señuelo."
-dlg.hiker.1,"Eyegrub becomes Owlcoon if it sticks with the journey. Yours might change sooner than you think.","Orugín se vuelve Capullón si sigue el camino. El tuyo también puede cambiar antes de lo que crees."
+dlg.hiker.1,"Eyegrub becomes Owlcoon if it sticks with the journey. Yours might change sooner than you think.","Eyegrub se vuelve Owlcoon si sigue el camino. El tuyo también puede cambiar antes de lo que crees."
 dlg.sign.town,Dawn Town. South gate: Alba Path.,Pueblo Alba. Portón sur: Camino del Alba.
 dlg.sign.route,Alba Path. Deep grass hides wild creatures.,Camino del Alba. La hierba alta esconde criaturas salvajes.
 dlg.sign.fog,The path sinks into fog. Turn back for now.,El camino se hunde en la niebla. Por ahora da la vuelta.

@@ -208,11 +208,21 @@ func _check_translations(data) -> void:
 		_fail("english translations")
 	if tr("type.flora") != "Flora":
 		_fail("english type name")
-	TranslationServer.set_locale("es")
-	if tr("ui.new_game") != "Nueva partida" or tr("creature.mosslet") != "Musgolín":
-		_fail("spanish translations got %s / %s" % [tr("ui.new_game"), tr("creature.mosslet")])
+	data.choose_language("es")
+	if tr("ui.new_game") != "Nueva partida" or data.creature_name("mosslet") != "Mosslet":
+		_fail("spanish ui or creature name got %s / %s" % [tr("ui.new_game"), data.creature_name("mosslet")])
+	if tr("map.dawn_town") != "Pueblo Alba" or tr("map.route_1") != "Camino del Alba":
+		_fail("spanish location names got %s / %s" % [tr("map.dawn_town"), tr("map.route_1")])
 	if tr("type.blaze") != "Fuego" or tr("item.lurepod") != "Vaina señuelo":
-		_fail("spanish type or item")
+		_fail("spanish type or item got %s / %s" % [tr("type.blaze"), tr("item.lurepod")])
+	data.language_explicit = false
+	data.language = "en"
+	data.apply_language()
+	if tr("map.dawn_town") != "Dawn Town" or tr("map.route_1") != "Alba Path":
+		_fail("english location names")
+	if data.creature_name("mosslet") != "Mosslet":
+		_fail("creature_name must stay English")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://settings.json"))
 	TranslationServer.set_locale("en")
 	var keys := {}
 	var file := FileAccess.open("res://locale/ui.csv", FileAccess.READ)

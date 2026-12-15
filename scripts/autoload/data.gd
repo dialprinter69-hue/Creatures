@@ -12,13 +12,80 @@ var chart := {}
 var maps := {}
 var slice := {}
 var font: Font
+var language := "en"
+var language_explicit := false
+var _applying_language := false
+
+
+func _enter_tree() -> void:
+	# The engine copies the phone locale. English wins unless the player chose otherwise.
+	TranslationServer.set_locale("en")
 
 
 func _ready() -> void:
 	load_all()
 	_install_translations()
+	_load_settings()
+	apply_language()
 	font = _load_font()
-	TranslationServer.set_locale("en")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and not _applying_language:
+		var current := TranslationServer.get_locale()
+		if not current.begins_with(wanted_locale()):
+			apply_language()
+
+
+func wanted_locale() -> String:
+	if language_explicit and language == "es":
+		return "es"
+	return "en"
+
+
+func apply_language() -> void:
+	if _applying_language:
+		return
+	_applying_language = true
+	var want := wanted_locale()
+	TranslationServer.set_locale(want)
+	language = want
+	if is_inside_tree() and get_node_or_null("/root/Game") != null:
+		Game.locale = want
+	_applying_language = false
+
+
+func choose_language(code: String) -> void:
+	language = "es" if code == "es" else "en"
+	language_explicit = true
+	_save_settings()
+	apply_language()
+
+
+func _load_settings() -> void:
+	language = "en"
+	language_explicit = false
+	if not FileAccess.file_exists("user://settings.json"):
+		return
+	var file := FileAccess.open("user://settings.json", FileAccess.READ)
+	if file == null:
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	if bool(parsed.get("language_explicit", false)):
+		language_explicit = true
+		language = "es" if str(parsed.get("language", "en")) == "es" else "en"
+
+
+func _save_settings() -> void:
+	var file := FileAccess.open("user://settings.json", FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify({
+		"language": language,
+		"language_explicit": language_explicit,
+	}, "  "))
 
 
 func load_all() -> void:
@@ -62,7 +129,14 @@ func map(id: String) -> Dictionary:
 
 
 func creature_name(id: String) -> String:
-	return tr("creature." + id)
+	# Creature names stay English in both languages.
+	if creatures.has(id):
+		return str(creatures[id].name_en)
+	return id
+
+
+func map_name(map_id: String) -> String:
+	return tr("map." + map_id)
 
 
 func move_name(id: String) -> String:
@@ -120,8 +194,9 @@ func _install_translations() -> void:
 	_load_csv("res://locale/ui.csv", en, es)
 	for entry in creature_list:
 		var id := str(entry.id)
-		en.add_message("creature." + id, str(entry.name_en))
-		es.add_message("creature." + id, str(entry.name_es))
+		var english_name := str(entry.name_en)
+		en.add_message("creature." + id, english_name)
+		es.add_message("creature." + id, english_name)
 	for id in moves:
 		en.add_message("move." + id, str(moves[id].name_en))
 		es.add_message("move." + id, str(moves[id].name_es))
@@ -162,7 +237,9 @@ func _load_csv(path: String, en: Translation, es: Translation) -> void:
 
 
 func _load_font() -> Font:
-	var loaded = load("res://assets/fonts/creatures.fnt")
+	var loaded = load("res://assets/ui/font.fnt")
+	if not (loaded is FontFile):
+		loaded = load("res://assets/fonts/creatures.fnt")
 	if loaded is FontFile:
 		loaded.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 		loaded.hinting = TextServer.HINTING_NONE

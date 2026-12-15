@@ -1,25 +1,39 @@
 extends RefCounted
 
 const Pal = preload("res://scripts/palette.gd")
+const Paths = preload("res://scripts/paths.gd")
+
+const FONT_SIZE := 16
 
 
 static func label(text: String, color: Color = Pal.PAPER) -> Label:
 	var node := Label.new()
 	node.text = text
 	node.add_theme_font_override("font", Data.font)
-	node.add_theme_font_size_override("font_size", 8)
+	node.add_theme_font_size_override("font_size", FONT_SIZE)
 	node.add_theme_color_override("font_color", color)
 	node.add_theme_constant_override("line_spacing", 2)
 	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return node
 
 
-static func style(border: Color = Pal.CREAM, fill: Color = Pal.PANEL) -> StyleBoxFlat:
+static func style(border: Color = Pal.CREAM, fill: Color = Pal.PANEL) -> StyleBox:
+	var frame := Paths.ui_frame()
+	if frame != null:
+		var textured := StyleBoxTexture.new()
+		textured.texture = frame
+		textured.texture_margin_left = 8
+		textured.texture_margin_right = 8
+		textured.texture_margin_top = 8
+		textured.texture_margin_bottom = 8
+		textured.set_content_margin_all(6)
+		textured.modulate_color = Color.WHITE if border == Pal.CREAM else Color(1, 0.95, 0.8)
+		return textured
 	var box := StyleBoxFlat.new()
 	box.bg_color = fill
 	box.border_color = border
 	box.set_border_width_all(3)
-	box.set_content_margin_all(4)
+	box.set_content_margin_all(6)
 	return box
 
 
@@ -28,7 +42,7 @@ static func button(text: String) -> Button:
 	node.text = text
 	node.focus_mode = Control.FOCUS_NONE
 	node.add_theme_font_override("font", Data.font)
-	node.add_theme_font_size_override("font_size", 8)
+	node.add_theme_font_size_override("font_size", FONT_SIZE)
 	node.add_theme_color_override("font_color", Pal.PAPER)
 	node.add_theme_color_override("font_hover_color", Pal.GOLD)
 	node.add_theme_color_override("font_pressed_color", Pal.GOLD)

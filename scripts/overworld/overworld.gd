@@ -22,7 +22,9 @@ var grass_frame := 0
 
 
 func _ready() -> void:
+	Data.apply_language()
 	Game.set_mode("overworld")
+	Sfx.play_music("town" if str(Game.map_id) == "dawn_town" else "route")
 	map = Data.map(Game.map_id)
 	if Game.tile_x < 0:
 		var spawn: Dictionary = map.spawn
@@ -76,7 +78,7 @@ func _build_world() -> void:
 	add_child(sun)
 
 	player = Sprite2D.new()
-	player.texture = load("res://assets/sprites/player.png")
+	player.texture = preload("res://scripts/paths.gd").player_walk()
 	player.hframes = 8
 	player.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	player.centered = false
@@ -111,27 +113,26 @@ func _build_world() -> void:
 	player.add_child(camera)
 	camera.make_current()
 
-	var sheet: Texture2D = load("res://assets/sprites/npcs.png")
 	for npc in map.get("npcs", []):
 		var sprite := Sprite2D.new()
-		sprite.texture = sheet
-		sprite.hframes = 16
+		sprite.texture = preload("res://scripts/paths.gd").npc_sheet(str(npc.id))
+		sprite.hframes = 4 if sprite.texture != null and sprite.texture.get_width() <= 64 else 16
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		sprite.centered = false
 		sprite.position = Vector2(int(npc.x) * Grid.TILE, int(npc.y) * Grid.TILE - 8)
 		sprite.z_index = int(npc.y)
-		sprite.frame = int(npc.sprite) * 4 + _dir_index(str(npc.facing))
+		sprite.frame = _dir_index(str(npc.facing)) if sprite.hframes == 4 else int(npc.sprite) * 4 + _dir_index(str(npc.facing))
 		add_child(sprite)
 		npc_nodes[str(npc.id)] = sprite
 
 	var tag := CanvasLayer.new()
 	tag.layer = 5
 	add_child(tag)
-	var name_label := Widgets.label(tr("map." + str(map.id)), Pal.PAPER)
+	var name_label := Widgets.label(Data.map_name(str(map.id)), Pal.PAPER)
 	name_label.position = Vector2(8, 4)
 	var backing := Panel.new()
 	backing.position = Vector2(4, 2)
-	backing.size = Vector2(name_label.get_theme_font("font").get_string_size(name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 12, 16)
+	backing.size = Vector2(name_label.get_theme_font("font").get_string_size(name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 16, 28)
 	backing.add_theme_stylebox_override("panel", Widgets.style())
 	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_child(backing)
@@ -286,7 +287,7 @@ func _face_npc(npc: Dictionary) -> void:
 	var sprite: Sprite2D = npc_nodes.get(str(npc.id))
 	if sprite == null:
 		return
-	sprite.frame = int(npc.sprite) * 4 + _dir_index(Grid.opposite(facing))
+	sprite.frame = _dir_index(Grid.opposite(facing)) if sprite.hframes == 4 else int(npc.get("sprite", 0)) * 4 + _dir_index(Grid.opposite(facing))
 
 
 func _open_menu() -> void:

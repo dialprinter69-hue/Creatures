@@ -7,7 +7,9 @@ var _sprite: TextureRect
 
 
 func _ready() -> void:
+	Data.apply_language()
 	Game.set_mode("evolution")
+	Sfx.play_music("evolution")
 	var background := ColorRect.new()
 	background.color = Pal.DEEP
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
