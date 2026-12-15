@@ -2133,5 +2133,41 @@
    "Colossal fortress matamata turtle: a mountain shell with huge jagged ridges and waterfalls pouring off it, an enormous triangular head with gaping jaws, mossy fringes and thick clawed legs"
   ],
   "kind": "line"
+ },
+ {
+  "file": "209-211-line-dribbit",
+  "sheet": "dribbit",
+  "art": 74,
+  "nums": [
+   209,
+   210,
+   211
+  ],
+  "names": [
+   "Llovizín",
+   "Chubascapo",
+   "Tlalosapo"
+  ],
+  "en": [
+   "Dribbit",
+   "Squallop",
+   "Tlalodon"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Tierra"
+  ],
+  "es_desc": [
+   "Ranita bebé redonda y sencilla color turquesa cubierta de franjas en zigzag azul marino, ojos grandes con anteojeras de jade ribeteadas en oro, mejillas rosadas y dos colmillitos curvos en una sonrisa alegre; agazapada y lista para saltar",
+   "Sapo joven más grande y rudo a cuatro patas, con las mismas franjas en zigzag y anteojeras, sus primeras placas de jade tallado ribeteadas en oro en hombros y lomo, colmillos curvos cortos, una ceja pesada que empieza a parecer la máscara de Tláloc y una pequeña nube de tormenta con rayos y lluvia sobre la cabeza",
+   "Sapo de tormenta masivo en postura baja, ancha y achaparrada a cuatro patas, con la panza casi en el suelo: su cara es la máscara de Tláloc con grandes anteojeras de jade y oro, largos colmillos curvos de marfil y fauces rugientes; armadura de jade tallado con grecas de lluvia ribeteadas en oro por todo el cuerpo verrugoso y una corona de nubarrones negros con rayos que descarga lluvia sobre él"
+  ],
+  "en_desc": [
+   "Simple round baby frog in turquoise covered with navy zigzag stripes, big eyes behind gold-trimmed jade goggle rings, rosy cheeks and two tiny curled fangs in a happy smile; crouched and ready to hop",
+   "Bigger, tougher young toad on four legs with the same zigzag stripes and goggles, its first gold-trimmed carved jade plates on shoulders and back, short curled tusks, a heavy brow starting to resemble Tláloc's mask and a small storm cloud with lightning and rain over its head",
+   "Massive storm toad in a low, wide, squat four-legged stance with its belly near the ground: its face is Tláloc's mask with large gold-and-jade goggle rings, long curling ivory tusks and a roaring maw; gold-trimmed carved jade armor with rain frets covers its warty body, and a crown of black thunderclouds with lightning pours rain on it"
+  ],
+  "kind": "line"
  }
 ]

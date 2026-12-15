@@ -4,7 +4,7 @@ A small, playable slice of an original monster-collecting game. It is built with
 
 You pick a starter in Dawn Town (Pueblo Alba), walk a short route, and battle, catch, and raise the creatures in the tall grass. One evolution is close enough to see: the starter's first change happens at level 6.
 
-The design roster is 196 creatures (`reference/names.json`). Painted sheets in `concept-art/` are reference only. In-game pixel art, the Dawn Town and Route 1 maps, and the UI font ship in the repo. The UI font is [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by the Press Start 2P Project Authors, licensed under the SIL Open Font License. The license is `assets/ui/font_OFL_LICENSE.txt`.
+The design roster is 211 creatures (`reference/names.json`). Painted sheets in `concept-art/` are reference only. In-game pixel art, the Dawn Town and Route 1 maps, and the UI font ship in the repo. The UI font is [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by the Press Start 2P Project Authors, licensed under the SIL Open Font License. The license is `assets/ui/font_OFL_LICENSE.txt`.
 
 ## Play
 
@@ -37,13 +37,13 @@ A full party is six. Further catches wait in the Meadow until you withdraw them.
 
 The debug package is `com.dawncreatures.game`, signed with a debug keystore that the build script creates under your user config directory. That keystore is not in git.
 
-The demo APK is attached to the prerelease [v0.2.2-demo](https://github.com/dialprinter69-hue/Creatures/releases/tag/v0.2.2-demo).
+The demo APK is attached to the prerelease [v0.2.3-demo](https://github.com/dialprinter69-hue/Creatures/releases/tag/v0.2.3-demo).
 
 ### Install on a phone, no computer
 
 The repository is private, so sign in to GitHub in the phone's browser first.
 
-1. Open this link in Chrome (or the browser you want to use): [creatures-debug.apk](https://github.com/dialprinter69-hue/Creatures/releases/download/v0.2.2-demo/creatures-debug.apk)
+1. Open this link in Chrome (or the browser you want to use): [creatures-debug.apk](https://github.com/dialprinter69-hue/Creatures/releases/download/v0.2.3-demo/creatures-debug.apk)
 2. Download the file. If GitHub shows the release page instead, tap `creatures-debug.apk` under Assets.
 3. Android blocks the install until that browser is allowed to install unknown apps. Open Settings, find that browser (Chrome, for example), and turn on **Install unknown apps**. On some phones this is under Apps, then the browser, then Advanced.
 4. Open the downloaded APK from the notification or the Downloads app and tap Install.
@@ -107,7 +107,7 @@ See `AGENTS.md` for the folder layout, the data formats, the palette and resolut
 
 This build is the first vertical slice, not the full game.
 
-- Dawn Town and Route 1 use the pixel-art pack. The other design creatures (196 in the concept roster) are concept sheets, not all of them have battle stats.
+- Dawn Town and Route 1 use the pixel-art pack. The other design creatures (211 in the concept roster) are concept sheets, not all of them have battle stats. The starter battle and overworld sprites are cropped from the concept sheets.
 - Route 2, the cave, the jade ruin, and the field gate stay closed. Surf and fishing spots explain the key item they need; those items are not awarded yet.
 - Trainer battles are one creature at a time, including the twins.
 - Level-up evolution only. Stones, friendship, and trading are stored in the data and not executed. Starter first-evolutions are pulled down to level 6 so the scene can be tested; the canonical level is still in `data/creatures.json`.
