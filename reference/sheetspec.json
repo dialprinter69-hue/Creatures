@@ -1,0 +1,454 @@
+[
+ {
+  "id": "bichos",
+  "title": "Bichos / Swarm",
+  "items": [
+   {
+    "file": "010-012-line-orugin.jpg",
+    "lam": 4,
+    "label": "Lámina 4 · 010-012 · Eyegrub / Orugín  →  Owlcoon / Capullón  →  Strixmoth / Lechuzalas"
+   },
+   {
+    "file": "013-015-line-cuernin.jpg",
+    "lam": 5,
+    "label": "Lámina 5 · 013-015 · Grubhorn / Cuernín  →  Rhinoshell / Cuernazo  →  Herculord / Hércoruz"
+   },
+   {
+    "file": "016-018-line-cucuglow.jpg",
+    "lam": 6,
+    "label": "Lámina 6 · 016-018 · Cucuglow / Cocuyín  →  Cucubeam / Cocuhaz  →  Cucuvolt / Cocuyante"
+   },
+   {
+    "file": "019-021-line-hopsprout.jpg",
+    "lam": 7,
+    "label": "Lámina 7 · 019-021 · Hopsprout / Chapulete  →  Cornhopper / Chapusalto  →  Cornleaper / Chapuleón"
+   },
+   {
+    "file": "022-024-line-sandsting.jpg",
+    "lam": 8,
+    "label": "Lámina 8 · 022-024 · Sandsting / Alacrín  →  Dunesting / Alacrarena  →  Boltsting / Alacrayo"
+   },
+   {
+    "file": "025-027-line-orchilet.jpg",
+    "lam": 9,
+    "label": "Lámina 9 · 025-027 · Orchilet / Orquidín  →  Orchimantis / Orquimantis  →  Orchiregal / Orquirreina"
+   }
+  ]
+ },
+ {
+  "id": "aves",
+  "title": "Aves / Birds",
+  "items": [
+   {
+    "file": "028-030-line-mockling.jpg",
+    "lam": 10,
+    "label": "Lámina 10 · 028-030 · Mockling / Cenzonito  →  Warblefan / Cenzontle  →  Mocklyre / Cenzonlira"
+   },
+   {
+    "file": "031-033-line-hummlet.jpg",
+    "lam": 11,
+    "label": "Lámina 11 · 031-033 · Hummlet / Chupín  →  Buzzbloom / Chupaflor  →  Petalhum / Chuparrosa"
+   },
+   {
+    "file": "034-036-line-hootlet.jpg",
+    "lam": 12,
+    "label": "Lámina 12 · 034-036 · Hootlet / Tecolín  →  Duskhoot / Tecoluna  →  Omenowl / Tecolote"
+   }
+  ]
+ },
+ {
+  "id": "mamiferos-1",
+  "title": "Mamíferos y mascotas, parte 1",
+  "items": [
+   {
+    "file": "037-039-line-cavylet.jpg",
+    "lam": 13,
+    "label": "Lámina 13 · 037-039 · Cavylet / Cuyín  →  Cavybrawl / Cuyardo  →  Cavymane / Cuyorán"
+   },
+   {
+    "file": "040-042-line-gophlet.jpg",
+    "lam": 14,
+    "label": "Lámina 14 · 040-042 · Gophlet / Tuzín  →  Pitgoph / Tuzacavo  →  Quarrygoph / Tuzatera"
+   },
+   {
+    "file": "043-045-line-embossum.jpg",
+    "lam": 15,
+    "label": "Lámina 15 · 043-045 · Embossum / Tlacuachín  →  Cinderossum / Tlacuabrasa  →  Pyrossum / Tlacuafuego"
+   },
+   {
+    "file": "046-048-line-zapchi.jpg",
+    "lam": 16,
+    "label": "Lámina 16 · 046-048 · Zapchi / Chinchín  →  Zapchilla / Chinchispa  →  Stormchilla / Chinchirayo"
+   }
+  ]
+ },
+ {
+  "id": "mamiferos-2",
+  "title": "Mamíferos y mascotas, parte 2",
+  "items": [
+   {
+    "file": "049-050-line-coatling.jpg",
+    "lam": 17,
+    "label": "Lámina 17 · 049-050 · Coatling / Coatín  →  Coatrover / Coatirrante"
+   },
+   {
+    "file": "051-053-line-coatiflame.jpg",
+    "lam": 18,
+    "label": "Lámina 18 · 051-053 · Coatiflame / Coatibrasa  →  Coatiwave / Coatirrío  →  Coatibloom / Coatiflor"
+   },
+   {
+    "file": "054-055-line-coatifrost.jpg",
+    "lam": 19,
+    "label": "Lámina 19 · 054-055 · Coatifrost / Coatiescarcha  →  Coatimoon / Coatiluna"
+   },
+   {
+    "file": "056-058-line-alpafluff.jpg",
+    "lam": 20,
+    "label": "Lámina 20 · 056-058 · Alpafluff / Alpaquín  →  Alpasleet / Alpanieve  →  Alpafrost / Alpacumbre"
+   },
+   {
+    "file": "059-061-line-agoulet.jpg",
+    "lam": 21,
+    "label": "Lámina 21 · 059-061 · Agoulet / Agutín  →  Agouvolt / Agutrueno  →  Agoustorm / Agutormenta"
+   },
+   {
+    "file": "062-064-line-kinklet.jpg",
+    "lam": 22,
+    "label": "Lámina 22 · 062-064 · Kinklet / Kinkajín  →  Kinkasage / Kinkasabio  →  Kinkamystic / Kinkaoráculo"
+   }
+  ]
+ },
+ {
+  "id": "fosiles",
+  "title": "Fósiles / Fossils",
+  "items": [
+   {
+    "file": "065-067-line-trilobit.jpg",
+    "lam": 23,
+    "label": "Lámina 23 · 065-067 · Trilobit / Trilobín  →  Trilomail / Trilocota  →  Trilocrown / Trilorrey"
+   },
+   {
+    "file": "068-070-line-glyptling.jpg",
+    "lam": 24,
+    "label": "Lámina 24 · 068-070 · Glyptling / Gliptín  →  Glyptoram / Gliptocoraza  →  Glyptomace / Gliptodón"
+   },
+   {
+    "file": "071-073-line-phorusrex.jpg",
+    "lam": 25,
+    "label": "Lámina 25 · 071-073 · Phorulet / Forulín  →  Phorustalk / Forucorre  →  Phorusrex / Forusrex"
+   },
+   {
+    "file": "074-076-line-smilet.jpg",
+    "lam": 26,
+    "label": "Lámina 26 · 074-076 · Smilet / Esmilín  →  Smilash / Esmilazo  →  Smilodrex / Esmilodón"
+   },
+   {
+    "file": "077-079-line-toxlet.jpg",
+    "lam": 27,
+    "label": "Lámina 27 · 077-079 · Toxlet / Toxolín  →  Toxaram / Toxoaríete  →  Toxodoom / Toxodón"
+   }
+  ]
+ },
+ {
+  "id": "espectros",
+  "title": "Espectros / Spirits",
+  "items": [
+   {
+    "file": "080-082-line-wisplet.jpg",
+    "lam": 28,
+    "label": "Lámina 28 · 080-082 · Wisplet / Lumín  →  Fatuwisp / Luzmala  →  Lanternwraith / Luzmaldita"
+   },
+   {
+    "file": "083-085-line-sugarskull.jpg",
+    "lam": 29,
+    "label": "Lámina 29 · 083-085 · Sugarskull / Calaverín  →  Marigeist / Catrinesca  →  Altarith / Altarón"
+   },
+   {
+    "file": "086-088-line-pinalet.jpg",
+    "lam": 30,
+    "label": "Lámina 30 · 086-088 · Pinalet / Piñatín  →  Pinabash / Piñatazo  →  Pinadread / Piñatormenta"
+   },
+   {
+    "file": "089-091-line-sabrelet.jpg",
+    "lam": 31,
+    "label": "Lámina 31 · 089-091 · Sabrelet / Sablín  →  Cutlassfin / Alfanjón  →  Wreckblade / Hundidor"
+   }
+  ]
+ },
+ {
+  "id": "dragones",
+  "title": "Dragones / Drakes",
+  "items": [
+   {
+    "file": "092-094-line-jadeserp.jpg",
+    "lam": 32,
+    "label": "Lámina 32 · 092-094 · Jadeserp / Amarín  →  Plumeserp / Amarón  →  Quetzaldrake / Quetzamaru"
+   },
+   {
+    "file": "095-097-line-axolit.jpg",
+    "lam": 33,
+    "label": "Lámina 33 · 095-097 · Axolit / Ajolín  →  Axodrake / Ajodraque  →  Axodread / Ajolotitán"
+   }
+  ]
+ },
+ {
+  "id": "lucha-roca",
+  "title": "Lucha y roca / Brawl & Stone",
+  "items": [
+   {
+    "file": "098-100-line-pampalet.jpg",
+    "lam": 34,
+    "label": "Lámina 34 · 098-100 · Pampalet / Ñandulín  →  Pampakick / Ñandupatada  →  Pampastomp / Ñandutrueno"
+   },
+   {
+    "file": "101-103-line-pebblit.jpg",
+    "lam": 35,
+    "label": "Lámina 35 · 101-103 · Pebblit / Guijarín  →  Cairnoid / Guijarrón  →  Magmalith / Peñón"
+   },
+   {
+    "file": "104-106-line-anteling.jpg",
+    "lam": 36,
+    "label": "Lámina 36 · 104-106 · Anteling / Hormiguín  →  Tamanclaw / Tamanduro  →  Tamancrusher / Tamandurazo"
+   }
+  ]
+ },
+ {
+  "id": "venenosos",
+  "title": "Venenosos y nocturnos",
+  "items": [
+   {
+    "file": "107-109-line-rattlet.jpg",
+    "lam": 37,
+    "label": "Lámina 37 · 107-109 · Rattlet / Cascabelín  →  Rattlefang / Cascabrava  →  Rattlord / Cascabelón"
+   },
+   {
+    "file": "110-112-line-batlet.jpg",
+    "lam": 38,
+    "label": "Lámina 38 · 110-112 · Batlet / Murcín  →  Fangwing / Murcilago  →  Nightfang / Murcimago"
+   }
+  ]
+ },
+ {
+  "id": "pesca-1",
+  "title": "Pesca / Fishing, parte 1",
+  "items": [
+   {
+    "file": "113-115-line-minnowee.jpg",
+    "lam": 39,
+    "label": "Lámina 39 · 113-115 · Minnowee / Charalín  →  Gleamfin / Doradito  →  Goldfury / Dorafiero"
+   },
+   {
+    "file": "116-118-line-whiskit.jpg",
+    "lam": 40,
+    "label": "Lámina 40 · 116-118 · Whiskit / Bagrín  →  Whiskhorn / Bagrillo  →  Mudwhisker / Bagrón"
+   },
+   {
+    "file": "119-121-line-jellit.jpg",
+    "lam": 41,
+    "label": "Lámina 41 · 119-121 · Jellit / Medusín  →  Lashbell / Medusilla  →  Stingbloom / Medusón"
+   },
+   {
+    "file": "122-124-line-tidelet.jpg",
+    "lam": 42,
+    "label": "Lámina 42 · 122-124 · Tidelet / Marejín  →  Brinefin / Marejilla  →  Tidedrake / Marejón"
+   },
+   {
+    "file": "125-127-line-crablet.jpg",
+    "lam": 43,
+    "label": "Lámina 43 · 125-127 · Crablet / Cangrejín  →  Cobblepinch / Cangrejuelo  →  Stonehermit / Cangrejón"
+   }
+  ]
+ },
+ {
+  "id": "pesca-2",
+  "title": "Pesca / Fishing, parte 2",
+  "items": [
+   {
+    "file": "128-130-line-oarlet.jpg",
+    "lam": 44,
+    "label": "Lámina 44 · 128-130 · Oarlet / Remín  →  Oarwyrm / Remiserpe  →  Oarleviath / Remileviatán"
+   },
+   {
+    "file": "131-133-line-skymanta.jpg",
+    "lam": 45,
+    "label": "Lámina 45 · 131-133 · Mantalet / Mantarrín  →  Cloudmanta / Mantanube  →  Skymanta / Mantarrayo"
+   },
+   {
+    "file": "134-136-line-zapeel.jpg",
+    "lam": 46,
+    "label": "Lámina 46 · 134-136 · Elverlet / Anguilín  →  Zapelver / Anguichispa  →  Zapeel / Temblador"
+   },
+   {
+    "file": "137-139-line-piranhex.jpg",
+    "lam": 47,
+    "label": "Lámina 47 · 137-139 · Piranlet / Pirañín  →  Snapiran / Pirañazo  →  Piranhex / Pirañón"
+   }
+  ]
+ },
+ {
+  "id": "folclore-1",
+  "title": "Folclore y fauna rara, parte 1",
+  "items": [
+   {
+    "file": "140-142-line-caimlet.jpg",
+    "lam": 48,
+    "label": "Lámina 48 · 140-142 · Caimlet / Caimancito  →  Bogcaiman / Caimanejo  →  Mosscaiman / Caimán"
+   },
+   {
+    "file": "143-145-line-curupyre.jpg",
+    "lam": 49,
+    "label": "Lámina 49 · 143-145 · Curucub / Curupín  →  Curuprowl / Curuacecho  →  Curupyre / Curupira"
+   },
+   {
+    "file": "146-148-line-chanelet.jpg",
+    "lam": 50,
+    "label": "Lámina 50 · 146-148 · Chanelet / Chanequín  →  Briarchane / Chanequillo  →  Rootchane / Chaneque"
+   },
+   {
+    "file": "149-151-line-lurkhand.jpg",
+    "lam": 51,
+    "label": "Lámina 51 · 149-151 · Lurklet / Ahuizotín  →  Lurkpaw / Ahuizarra  →  Lurkhand / Ahuizote"
+   },
+   {
+    "file": "152-155-line-cadejos.jpg",
+    "lam": 52,
+    "label": "Lámina 52 · 152-155 · Cadepup / Cadejín  →  Cadehound / Cadejón  →  Cadelight / Cadejo Luz  |  Cadeshade / Cadejo Sombra"
+   }
+  ]
+ },
+ {
+  "id": "folclore-2",
+  "title": "Folclore y fauna rara, parte 2",
+  "items": [
+   {
+    "file": "156-158-line-chupaclaw.jpg",
+    "lam": 53,
+    "label": "Lámina 53 · 156-158 · Chupalet / Chupalito  →  Chupafang / Chupacolmillo  →  Chupaclaw / Chupacabrón"
+   },
+   {
+    "file": "159-161-line-alebrix.jpg",
+    "lam": 54,
+    "label": "Lámina 54 · 159-161 · Alebrit / Alebritín  →  Alebrash / Alebrijillo  →  Alebrix / Alebrín"
+   },
+   {
+    "file": "162-164-line-nahuacub.jpg",
+    "lam": 55,
+    "label": "Lámina 55 · 162-164 · Nahuacub / Nahualín  →  Nahuaprowl / Nahualito  →  Nahuajag / Nahualtigre"
+   },
+   {
+    "file": "165-167-line-whistlebone.jpg",
+    "lam": 56,
+    "label": "Lámina 56 · 165-167 · Bonepip / Silbito  →  Bonepiper / Silbante  →  Whistlebone / Silbón"
+   }
+  ]
+ },
+ {
+  "id": "legendarios",
+  "title": "Legendarios y míticos",
+  "items": [
+   {
+    "file": "168-single-sunquetzal.jpg",
+    "lam": 57,
+    "label": "Lámina 57 · 168 · Sunquetzal / Solquetzal"
+   },
+   {
+    "file": "169-single-dawncondor.jpg",
+    "lam": 58,
+    "label": "Lámina 58 · 169 · Dawncondor / Cóndoralba"
+   },
+   {
+    "file": "170-single-macawrath.jpg",
+    "lam": 59,
+    "label": "Lámina 59 · 170 · Macawrath / Guacafuria"
+   },
+   {
+    "file": "171-single-obsidax.jpg",
+    "lam": 60,
+    "label": "Lámina 60 · 171 · Obsidax / Nagualux"
+   },
+   {
+    "file": "172-single-aluxling.jpg",
+    "lam": 61,
+    "label": "Lámina 61 · 172 · Aluxling / Aluxín"
+   }
+  ]
+ },
+ {
+  "id": "nuevos-1",
+  "title": "Nuevas líneas 173-184: Hada, Hielo/Acero, Dragón, Eléctrico/Acero",
+  "items": [
+   {
+    "file": "173-175-line-pudulet.jpg",
+    "lam": 62,
+    "label": "Lámina 62 · 173-175 · Pudulet / Pudulín  →  Gleamhart / Ciervoluz  →  Sylvantler / Cervisilva"
+   },
+   {
+    "file": "176-178-line-rimadillo.jpg",
+    "lam": 63,
+    "label": "Lámina 63 · 176-178 · Rimadillo / Rimadín  →  Frostplate / Escarchaplaca  →  Glaciarmor / Glaciarmón"
+   },
+   {
+    "file": "179-181-line-calderling.jpg",
+    "lam": 64,
+    "label": "Lámina 64 · 179-181 · Calderling / Cráterín  →  Calderwyrm / Cráterdrago  →  Calderoth / Cratergón"
+   },
+   {
+    "file": "182-184-line-voltcalf.jpg",
+    "lam": 65,
+    "label": "Lámina 65 · 182-184 · Voltcalf / Voltorín  →  Dynabull / Dinamotoro  →  Voltaurus / Voltauro"
+   }
+  ]
+ },
+ {
+  "id": "nuevos-2",
+  "title": "Nuevas líneas 185-196: Volador/Lucha, Roca/Hada, Bicho/Acero, Planta/Veneno",
+  "items": [
+   {
+    "file": "185-187-line-caralet.jpg",
+    "lam": 66,
+    "label": "Lámina 66 · 185-187 · Caralet / Caracarín  →  Carabrawl / Quebrantazo  →  Caratyrant / Quebrantirano"
+   },
+   {
+    "file": "188-190-line-gemquill.jpg",
+    "lam": 67,
+    "label": "Lámina 67 · 188-190 · Gemquill / Gemerín  →  Prismquill / Prismerizo  →  Spectraquill / Espectrerizo"
+   },
+   {
+    "file": "191-193-line-centilet.jpg",
+    "lam": 68,
+    "label": "Lámina 68 · 191-193 · Centilet / Ciempín  →  Rivetipede / Remachiempiés  →  Dreadnipede / Acorazaciempiés"
+   },
+   {
+    "file": "194-196-line-pitchlet.jpg",
+    "lam": 69,
+    "label": "Lámina 69 · 194-196 · Pitchlet / Jarrín  →  Gulpitcher / Tragajarra  →  Nepenthrash / Nepentrón"
+   }
+  ]
+ },
+ {
+  "id": "nuevos-3",
+  "title": "Nuevas líneas 197-208: Río y humedal (bufeo, nutria gigante, manatí, matamata)",
+  "items": [
+   {
+    "file": "197-199-line-botolet.jpg",
+    "lam": 70,
+    "label": "Lámina 70 · 197-199 · Botolet / Bufeíto  →  Botoswirl / Bufeolas  →  Botodread / Bufeotán"
+   },
+   {
+    "file": "200-202-line-pebbotter.jpg",
+    "lam": 71,
+    "label": "Lámina 71 · 200-202 · Pebbotter / Nutrín  →  Currentail / Nutriola  →  Lupotide / Loborrío"
+   },
+   {
+    "file": "203-205-line-manalet.jpg",
+    "lam": 72,
+    "label": "Lámina 72 · 203-205 · Manalet / Manatín  →  Kelpatee / Manalga  →  Reefalith / Manarrecife"
+   },
+   {
+    "file": "206-208-line-snorklet.jpg",
+    "lam": 73,
+    "label": "Lámina 73 · 206-208 · Snorklet / Matamatín  →  Mataridge / Matacresta  →  Matamassif / Matamontaña"
+   }
+  ]
+ }
+]

@@ -1989,5 +1989,149 @@
    "Planta carnívora colosal de varias jarras moradas y carmesí en lianas como látigos, armadura de hojas espinosas, hileras de colmillos goteando ácido verde y flores venenosas; ojos amarillos"
   ],
   "kind": "line"
+ },
+ {
+  "file": "197-199-line-botolet",
+  "sheet": "botolet",
+  "art": 70,
+  "nums": [
+   197,
+   198,
+   199
+  ],
+  "names": [
+   "Bufeíto",
+   "Bufeolas",
+   "Bufeotán"
+  ],
+  "en": [
+   "Botolet",
+   "Botoswirl",
+   "Botodread"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Psíquico",
+   "Agua/Psíquico"
+  ],
+  "es_desc": [
+   "Delfín de río bebé rosa pastel y regordete, con piquito largo, frente redonda, ojos alegres y anillos de puntos turquesa brillantes; flota dentro de una burbuja de agua que gotea",
+   "Delfín de río rosado y esbelto que salta desde una ola con una cinta de agua en espiral, pico largo con dientes y anillos turquesa brillantes en los costados; sonrisa confiada",
+   "Leviatán de río colosal rosa magenta con cicatrices, coraza de placas de piedra de río pizarra y espinas dorsales dentadas, pico enorme lleno de dientes como de cocodrilo, ojos y anillos turquesa brillantes; emerge de una gran ola"
+  ],
+  "en_desc": [
+   "Chubby pastel-pink baby river dolphin with a little long beak, round forehead, happy eyes and glowing teal dot rings; floats inside a dripping water bubble",
+   "Sleek pink river dolphin leaping from a wave with a spiralling water ribbon, a long toothy beak and glowing teal rings along its sides; confident grin",
+   "Colossal scarred magenta river leviathan armored with slate river-stone plates and jagged dorsal spines, a huge crocodile-like toothed beak, glowing teal eyes and rings; erupts from a giant wave"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "200-202-line-pebbotter",
+  "sheet": "pebbotter",
+  "art": 71,
+  "nums": [
+   200,
+   201,
+   202
+  ],
+  "names": [
+   "Nutrín",
+   "Nutriola",
+   "Loborrío"
+  ],
+  "en": [
+   "Pebbotter",
+   "Currentail",
+   "Lupotide"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Lucha"
+  ],
+  "es_desc": [
+   "Cría de nutria gigante café chocolate y esponjosa, con mancha crema en la garganta y ojos grandes; abraza una piedra de río lisa y tiene un rizo de agua en la cola",
+   "Nutria gigante joven, ágil y lustrosa a cuatro patas, con vetas de corriente azul en el pelaje, mancha crema y una cola larga envuelta en agua; sonrisa pícara",
+   "'Lobo de río' colosal y musculoso a cuatro patas, pelaje café con relámpagos de corriente azul, máscara crema, colmillos al descubierto, ojos azules feroces y una cresta de olas rompientes del lomo a la cola"
+  ],
+  "en_desc": [
+   "Fluffy chocolate-brown giant otter pup with a cream throat patch and big eyes; hugs a smooth river pebble, with a curl of water on its tail",
+   "Sleek, agile young giant otter on all fours, blue current streaks in its fur, a cream blaze and a long tail wrapped in water; cheeky grin",
+   "Colossal, heavily muscled 'river wolf' on all fours, brown fur with blue current streaks, cream mask, bared fangs, fierce blue eyes and a crest of breaking waves from back to tail"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "203-205-line-manalet",
+  "sheet": "manalet",
+  "art": 72,
+  "nums": [
+   203,
+   204,
+   205
+  ],
+  "names": [
+   "Manatín",
+   "Manalga",
+   "Manarrecife"
+  ],
+  "en": [
+   "Manalet",
+   "Kelpatee",
+   "Reefalith"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Planta",
+   "Agua/Planta"
+  ],
+  "es_desc": [
+   "Manatí bebé redondo gris azulado, hocico bigotudo y sonriente, aletitas y un mechón de pasto marino en la cabeza; flota entre burbujas",
+   "Manatí joven y robusto con melena de algas y pasto marino y corales morados creciendo en el lomo; nada con decisión entre olas",
+   "Titán manatí colosal con un arrecife vivo en el lomo: rocas, corales morados y raíces de manglar, colmillos de marfil, ojos cian brillantes, aletas enormes y olas a su alrededor"
+  ],
+  "en_desc": [
+   "Round gray-blue baby manatee with a whiskery smiling snout, tiny flippers and a tuft of seagrass on its head; floats among bubbles",
+   "Sturdy young manatee with a mane of kelp and seagrass and purple corals growing on its back; swims determinedly through waves",
+   "Colossal sea-cow titan carrying a living reef on its back (rocks, purple corals and mangrove roots), ivory tusks, glowing cyan eyes, huge flippers and surging waves"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "206-208-line-snorklet",
+  "sheet": "snorklet",
+  "art": 73,
+  "nums": [
+   206,
+   207,
+   208
+  ],
+  "names": [
+   "Matamatín",
+   "Matacresta",
+   "Matamontaña"
+  ],
+  "en": [
+   "Snorklet",
+   "Mataridge",
+   "Matamassif"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Roca",
+   "Agua/Roca"
+  ],
+  "es_desc": [
+   "Tortuguita matamata verde y redonda con nariz de esnórquel, flecos como hojitas en las mejillas, caparazón liso y ojos curiosos",
+   "Tortuga matamata con caparazón nudoso de crestas y plantitas acuáticas, cabeza plana y triangular, flecos y un chorro de agua por el esnórquel",
+   "Tortuga matamata colosal como una fortaleza: caparazón de montaña con grandes crestas dentadas, cascadas que caen de él, cabeza triangular enorme con fauces abiertas, flecos de musgo y patas con garras gruesas"
+  ],
+  "en_desc": [
+   "Round little green matamata turtle with a snorkel nose, leaf-like cheek fringes, a smooth shell and curious eyes",
+   "Matamata turtle with a knobby ridged shell sprouting water plants, a flat triangular head, fringes and a jet of water from its snorkel",
+   "Colossal fortress matamata turtle: a mountain shell with huge jagged ridges and waterfalls pouring off it, an enormous triangular head with gaping jaws, mossy fringes and thick clawed legs"
+  ],
+  "kind": "line"
  }
 ]
