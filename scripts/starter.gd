@@ -2,8 +2,7 @@ extends Control
 
 const Widgets = preload("res://scripts/ui/widgets.gd")
 const Pal = preload("res://scripts/palette.gd")
-const IDS := ["mosslet", "xolspark", "capybub"]
-
+var _ids: Array = []
 var _index := 0
 var _sprite: TextureRect
 var _name: Label
@@ -13,6 +12,11 @@ var _blurb: Label
 
 func _ready() -> void:
 	Data.apply_language()
+	var listed: Variant = Data.slice.get("starters", [])
+	if typeof(listed) == TYPE_ARRAY and not listed.is_empty():
+		_ids = listed
+	else:
+		_ids = ["mosslet", "xolspark", "capybub"]
 	Game.set_mode("starter")
 	var background := ColorRect.new()
 	background.color = Pal.DEEP
@@ -65,11 +69,11 @@ func _process(_delta: float) -> void:
 		return
 	var dir := Touch.consume_dir()
 	if dir == "left":
-		_index = posmod(_index - 1, IDS.size())
+		_index = posmod(_index - 1, _ids.size())
 		_refresh()
 		Sfx.play("menu")
 	elif dir == "right":
-		_index = posmod(_index + 1, IDS.size())
+		_index = posmod(_index + 1, _ids.size())
 		_refresh()
 		Sfx.play("menu")
 	elif Touch.consume_accept():
@@ -79,7 +83,7 @@ func _process(_delta: float) -> void:
 
 
 func _refresh() -> void:
-	var id: String = IDS[_index]
+	var id := str(_ids[_index])
 	var species: Dictionary = Data.creature(id)
 	var number := int(species.number)
 	_sprite.texture = load("res://assets/battle/%03d.png" % number)
@@ -92,7 +96,7 @@ func _refresh() -> void:
 
 
 func _confirm() -> void:
-	var id: String = IDS[_index]
+	var id := str(_ids[_index])
 	if not await Ui.confirm(tr("starter.ask") % Data.creature_name(id)):
 		return
 	Game.new_game(id)
