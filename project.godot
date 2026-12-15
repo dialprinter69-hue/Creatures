@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Creatures"
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/splash.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.141, 0.188, 0.141, 1)

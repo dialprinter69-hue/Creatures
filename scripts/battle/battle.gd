@@ -25,6 +25,11 @@ var player_name: Label
 var enemy_bar: ColorRect
 var player_bar: ColorRect
 var _reading := false
+var trainer_mode := false
+var trainer_meta := {}
+var trainer_team: Array = []
+var trainer_index := 0
+var speed_button: Button
 
 
 func _ready() -> void:
@@ -34,7 +39,19 @@ func _ready() -> void:
 	var enc: Dictionary = Game.pending_encounter
 	if enc.is_empty():
 		enc = {"species": "eyegrub", "level": 2}
-	wild = Data.make_instance(str(enc.species), int(enc.level))
+	if str(enc.get("kind", "")) == "trainer":
+		trainer_mode = true
+		trainer_meta = enc
+		var team: Variant = enc.get("team", [])
+		trainer_team = team if typeof(team) == TYPE_ARRAY else []
+		trainer_index = 0
+		var first: Dictionary = {"species": "eyegrub", "level": 3}
+		if not trainer_team.is_empty() and typeof(trainer_team[0]) == TYPE_DICTIONARY:
+			var row: Dictionary = trainer_team[0]
+			first = row
+		wild = Data.make_instance(str(first.species), int(first.level))
+	else:
+		wild = Data.make_instance(str(enc.species), int(enc.level))
 	player_index = maxi(0, Game.first_living())
 	_init_pp()
 	_build()
@@ -75,14 +92,29 @@ func _init_pp() -> void:
 		wild_pp[str(move_id)] = int(Data.move(str(move_id)).pp)
 
 
+func _pace(seconds: float) -> float:
+	return seconds / float(maxi(1, int(Data.options.get("battle_speed", 1))))
+
+
 func _build() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = Pal.DEEP
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
 	var background := TextureRect.new()
 	background.texture = preload("res://scripts/paths.gd").texture("res://assets/backgrounds/battle/grass.png")
 	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
-	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	background.position = Vector2.ZERO
+	background.size = Vector2(480, 180)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
+	speed_button = Widgets.button(_speed_label())
+	speed_button.position = Vector2(392, 8)
+	speed_button.custom_minimum_size = Vector2(80, 24)
+	speed_button.pressed.connect(_cycle_battle_speed)
+	add_child(speed_button)
 
 	var world := Node2D.new()
 	world.name = "World"
@@ -163,7 +195,7 @@ func _set_bar(bar: ColorRect, hp_now: int, hp_max: int) -> void:
 	var fill := bar.get_node("Fill") as ColorRect
 	fill.color = Widgets.hp_color(ratio)
 	var tween := create_tween()
-	tween.tween_property(fill, "size:x", 118.0 * ratio, 0.35)
+	tween.tween_property(fill, "size:x", 118.0 * ratio, _pace(0.35))
 
 
 func _refresh() -> void:
@@ -203,13 +235,20 @@ func _intro() -> void:
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(flash)
 	var intro := create_tween()
-	intro.tween_property(flash, "color:a", 0.0, 0.25)
-	intro.parallel().tween_property(enemy_sprite, "position:x", 360.0, 0.35)
-	intro.parallel().tween_property(player_sprite, "position:x", 100.0, 0.35)
+	intro.tween_property(flash, "color:a", 0.0, _pace(0.25))
+	intro.parallel().tween_property(enemy_sprite, "position:x", 360.0, _pace(0.35))
+	intro.parallel().tween_property(player_sprite, "position:x", 100.0, _pace(0.35))
 	await intro.finished
 	flash.queue_free()
 	Sfx.play_cry(str(wild.species))
-	await say(tr("battle.wild") % Data.creature_name(str(wild.species)))
+	if trainer_mode:
+		var intro_line := str(trainer_meta.get("intro", ""))
+		if intro_line == "":
+			intro_line = tr("battle.trainer") % str(trainer_meta.get("name", "Trainer"))
+		await say(intro_line)
+		await say(tr("battle.sent") % [str(trainer_meta.get("name", "Trainer")), Data.creature_name(str(wild.species))])
+	else:
+		await say(tr("battle.wild") % Data.creature_name(str(wild.species)))
 	Sfx.play_cry(str(_active().species))
 	await say(tr("battle.go") % Data.creature_name(str(_active().species)))
 	_show_commands()
@@ -444,7 +483,7 @@ func _move_burst(type_id: String, on_player: bool) -> void:
 	bits.texture = fx
 	bits.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	bits.amount = 14
-	bits.lifetime = 0.35
+	bits.lifetime = _pace(0.35)
 	bits.one_shot = true
 	bits.explosiveness = 0.9
 	bits.position = player_sprite.position if on_player else enemy_sprite.position
@@ -523,8 +562,24 @@ func _staged(inst: Dictionary, species: Dictionary, key: String, stages: Diction
 	return maxi(1, int(round(float(base) * Formulas.stage_mult(int(stages.get(key, 0))))))
 
 
+func _speed_label() -> String:
+	return "%sx" % int(Data.options.get("battle_speed", 1))
+
+
+func _cycle_battle_speed() -> void:
+	var speed := int(Data.options.get("battle_speed", 1))
+	speed = 1 if speed >= 3 else speed + 1
+	Data.set_option("battle_speed", speed)
+	if speed_button != null:
+		speed_button.text = _speed_label()
+
+
 func _try_run() -> void:
 	phase = "busy"
+	if trainer_mode:
+		await say(tr("battle.no_run"))
+		_show_commands()
+		return
 	run_attempts += 1
 	if Formulas.run_success(_speed(_active(), player_stages), _speed(wild, enemy_stages), run_attempts):
 		await say(tr("battle.fled"))
@@ -539,6 +594,10 @@ func _try_run() -> void:
 
 func _throw_lure() -> void:
 	phase = "busy"
+	if trainer_mode:
+		await say(tr("battle.no_run"))
+		_show_commands()
+		return
 	if int(Game.bag.get("lurepod", 0)) <= 0:
 		await say(tr("menu.empty"))
 		_show_commands()
@@ -592,29 +651,56 @@ func _win() -> void:
 	phase = "busy"
 	Sfx.play("faint")
 	await say(tr("battle.fainted") % Data.creature_name(str(wild.species)))
-	_leave(await _award_xp())
+	var evolved := await _award_xp()
+	if trainer_mode and trainer_index + 1 < trainer_team.size() and not evolved:
+		trainer_index += 1
+		var nxt: Dictionary = trainer_team[trainer_index]
+		wild = Data.make_instance(str(nxt.species), int(nxt.level))
+		wild_pp.clear()
+		for move_id in wild.moves:
+			wild_pp[str(move_id)] = int(Data.move(str(move_id)).pp)
+		enemy_stages = _blank_stages()
+		_refresh()
+		Sfx.play_cry(str(wild.species))
+		await say(tr("battle.sent") % [str(trainer_meta.get("name", "Trainer")), Data.creature_name(str(wild.species))])
+		_show_commands()
+		return
+	if trainer_mode:
+		Game.flags["trainer_%s" % str(trainer_meta.get("id", ""))] = true
+		Game.money += int(trainer_meta.get("reward", 0))
+		await say(tr("battle.defeated") % str(trainer_meta.get("name", "Trainer")))
+	_leave(evolved)
 
 
 func _award_xp() -> bool:
-	var inst := _active()
-	if int(inst.hp) <= 0:
+	var fighter := _active()
+	if int(fighter.hp) <= 0:
 		return false
-	var species := Data.creature(str(inst.species))
-	var amount := Formulas.xp_gain(int(Data.creature(str(wild.species)).xp_yield), int(wild.level), int(Data.slice.xp_multiplier))
-	await say(tr("battle.xp") % [Data.creature_name(str(inst.species)), amount])
-	for level in Progress.grant_xp(inst, amount, species):
-		Sfx.play("level")
-		await say(tr("battle.levelup") % [Data.creature_name(str(inst.species)), int(level)])
-		_refresh()
-		bottom.visible = false
-		for move_id in Progress.moves_at_level(species, int(level)):
-			await Ui.offer_move(inst, str(move_id))
-		bottom.visible = true
-	var into := Progress.evolution_into(inst, Data.creature(str(inst.species)), Data.slice)
-	if into != "":
-		Game.pending_evolution = {"index": player_index}
-		return true
-	return false
+	var yield_amount := Formulas.xp_gain(int(Data.creature(str(wild.species)).xp_yield), int(wild.level), int(Data.slice.xp_multiplier))
+	var share := bool(Data.options.get("exp_share", true))
+	var evolved := false
+	for i in Game.party.size():
+		var inst: Dictionary = Game.party[i]
+		if int(inst.hp) <= 0:
+			continue
+		if not share and inst != fighter:
+			continue
+		var amount := yield_amount
+		var species := Data.creature(str(inst.species))
+		await say(tr("battle.xp") % [Data.creature_name(str(inst.species)), amount])
+		for level in Progress.grant_xp(inst, amount, species):
+			Sfx.play("level")
+			await say(tr("battle.levelup") % [Data.creature_name(str(inst.species)), int(level)])
+			_refresh()
+			bottom.visible = false
+			for move_id in Progress.moves_at_level(species, int(level)):
+				await Ui.offer_move(inst, str(move_id))
+			bottom.visible = true
+		if Progress.evolution_into(inst, Data.creature(str(inst.species)), Data.slice) != "":
+			Game.pending_evolution = {"index": i}
+			evolved = true
+			break
+	return evolved
 
 
 func _on_player_faint() -> void:
@@ -631,11 +717,18 @@ func _on_player_faint() -> void:
 
 func _blackout() -> void:
 	Game.heal_party()
-	var ret: Dictionary = Data.map("dawn_town").heal_return
-	Game.map_id = "dawn_town"
-	Game.tile_x = int(ret.x)
-	Game.tile_y = int(ret.y)
-	Game.facing = str(ret.facing)
+	var respawn: Dictionary = Game.flags.get("respawn", {})
+	if respawn.has("map"):
+		Game.map_id = str(respawn.get("map", "dawn_town"))
+		Game.tile_x = int(respawn.get("x", 7))
+		Game.tile_y = int(respawn.get("y", 43))
+		Game.facing = str(respawn.get("facing", "up"))
+	else:
+		var ret: Dictionary = Data.map("dawn_town").heal_return
+		Game.map_id = "dawn_town"
+		Game.tile_x = int(ret.x)
+		Game.tile_y = int(ret.y)
+		Game.facing = str(ret.facing)
 	Game.banner = "battle.blackout"
 	Game.pending_evolution = {}
 	await say(tr("battle.blackout"))
@@ -646,6 +739,7 @@ func _leave(to_evolution: bool) -> void:
 	if phase == "done":
 		return
 	phase = "done"
+	Game.just_battled = true
 	if to_evolution:
 		get_tree().change_scene_to_file("res://scenes/evolution.tscn")
 	else:
@@ -667,7 +761,7 @@ func say(text: String) -> void:
 	message.text = text
 	_clear_buttons()
 	var elapsed := 0.0
-	while _reading and elapsed < 1.15:
+	while _reading and elapsed < Data.text_delay(1.15):
 		if not is_inside_tree():
 			return
 		await get_tree().process_frame

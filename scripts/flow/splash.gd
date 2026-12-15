@@ -1,6 +1,5 @@
 extends Control
 
-const Paths = preload("res://scripts/paths.gd")
 const Pal = preload("res://scripts/palette.gd")
 
 var _left := false
@@ -14,18 +13,26 @@ func _ready() -> void:
 	background.color = Pal.DEEP
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
-	var logo := TextureRect.new()
-	logo.texture = Paths.texture("res://assets/ui/studio_logo.png")
-	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	logo.modulate.a = 0.0
-	add_child(logo)
+	var card := Panel.new()
+	card.position = Vector2(50, 96)
+	card.size = Vector2(380, 72)
+	card.modulate.a = 0.0
+	card.add_theme_stylebox_override("panel", preload("res://scripts/ui/widgets.gd").style())
+	add_child(card)
+	var logo := Label.new()
+	logo.text = "FIGUEROA GAMES"
+	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	logo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	logo.add_theme_font_override("font", Data.font)
+	logo.add_theme_font_size_override("font_size", 16)
+	logo.add_theme_color_override("font_color", Pal.PAPER)
+	logo.position = Vector2(8, 16)
+	logo.size = Vector2(364, 40)
+	card.add_child(logo)
 	var tween := create_tween()
-	tween.tween_property(logo, "modulate:a", 1.0, 0.45)
+	tween.tween_property(card, "modulate:a", 1.0, 0.45)
 	tween.tween_interval(0.7)
-	tween.tween_property(logo, "modulate:a", 0.0, 0.35)
+	tween.tween_property(card, "modulate:a", 0.0, 0.35)
 	tween.finished.connect(_next)
 
 

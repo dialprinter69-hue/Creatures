@@ -81,7 +81,8 @@ func lines(texts: Array) -> void:
 		_text.text = str(entry)
 		_ack = false
 		var elapsed := 0.0
-		while not _ack and elapsed < 1.35:
+		var limit := Data.text_delay(1.35)
+		while not _ack and elapsed < limit:
 			await get_tree().process_frame
 			elapsed += get_process_delta_time()
 			if Touch.consume_accept() or Touch.consume_cancel():

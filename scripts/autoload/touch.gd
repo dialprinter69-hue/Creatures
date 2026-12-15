@@ -8,6 +8,10 @@ var queued_dir := ""
 var queued_accept := false
 var queued_cancel := false
 var _root: Control
+var pad: Control
+var face_a: Button
+var face_b: Button
+var floater: Control
 var _used_frame := {"accept": -1, "cancel": -1, "dir": -1}
 
 
@@ -18,9 +22,15 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
+	floater = Control.new()
+	floater.set_anchors_preset(Control.PRESET_FULL_RECT)
+	floater.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	floater.gui_input.connect(_float_input)
+	_root.add_child(floater)
 	_add_dpad()
-	_add_face_button("A", Vector2(424, 168), Pal.EMBER, "ui_accept", true)
-	_add_face_button("B", Vector2(384, 206), Pal.TIDE, "ui_cancel", false)
+	face_a = _add_face_button("A", Pal.EMBER, "ui_accept", true)
+	face_b = _add_face_button("B", Pal.TIDE, "ui_cancel", false)
+	apply_layout()
 
 
 func _process(_delta: float) -> void:
@@ -131,8 +141,56 @@ func _joy_button(action: String, button: JoyButton) -> void:
 	InputMap.action_add_event(action, event)
 
 
+func apply_layout() -> void:
+	if pad == null or face_a == null or face_b == null:
+		return
+	var scale := clampf(float(Data.options.get("pad_scale", 1.0)), 0.8, 1.4)
+	var side := str(Data.options.get("pad_side", "left"))
+	var floating := str(Data.options.get("pad_mode", "fixed")) == "floating"
+	var pad_size := 84.0 * scale
+	var button := 40.0 * scale
+	pad.size = Vector2(pad_size, pad_size)
+	face_a.size = Vector2(button, button)
+	face_b.size = Vector2(button, button)
+	if not floating:
+		if side == "right":
+			pad.position = Vector2(480.0 - 6.0 - pad_size, 270.0 - 8.0 - pad_size)
+			face_a.position = Vector2(8, 168)
+			face_b.position = Vector2(8 + button + 6, 206)
+		else:
+			pad.position = Vector2(6, 270.0 - 8.0 - pad_size)
+			face_a.position = Vector2(480.0 - 8.0 - button, 168)
+			face_b.position = Vector2(480.0 - 16.0 - button * 2.0, 206)
+	pad.queue_redraw()
+	if floater != null:
+		floater.mouse_filter = Control.MOUSE_FILTER_STOP if floating else Control.MOUSE_FILTER_IGNORE
+
+
+func _float_input(event: InputEvent) -> void:
+	if str(Data.options.get("pad_mode", "fixed")) != "floating":
+		return
+	var pressed := false
+	var pos := Vector2.ZERO
+	if event is InputEventScreenTouch:
+		pressed = event.pressed
+		pos = event.position
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		pressed = event.pressed
+		pos = event.position
+	else:
+		return
+	if not pressed:
+		return
+	var on_right := str(Data.options.get("pad_side", "left")) == "right"
+	var in_zone := pos.x > 240.0 if on_right else pos.x < 240.0
+	if not in_zone or pos.y < 80.0:
+		return
+	var pad_size := pad.size
+	pad.position = Vector2(clampf(pos.x - pad_size.x * 0.5, 0, 480 - pad_size.x), clampf(pos.y - pad_size.y * 0.5, 0, 270 - pad_size.y))
+
+
 func _add_dpad() -> void:
-	var pad := Control.new()
+	pad = Control.new()
 	pad.position = Vector2(6, 168)
 	pad.size = Vector2(84, 84)
 	pad.gui_input.connect(func(event: InputEvent) -> void:
@@ -192,19 +250,20 @@ func _release_dirs() -> void:
 		Input.action_release("ui_" + dir)
 
 
-func _draw_dpad(pad: Control) -> void:
+func _draw_dpad(node: Control) -> void:
 	var color := Color(Pal.INK, 0.55)
 	var edge := Color(Pal.CREAM, 0.9)
-	pad.draw_rect(Rect2(30, 0, 24, 84), color)
-	pad.draw_rect(Rect2(0, 30, 84, 24), color)
-	pad.draw_rect(Rect2(30, 0, 24, 84), edge, false, 2.0)
-	pad.draw_rect(Rect2(0, 30, 84, 24), edge, false, 2.0)
+	var s := node.size.x / 84.0
+	node.draw_rect(Rect2(30.0 * s, 0, 24.0 * s, node.size.y), color)
+	node.draw_rect(Rect2(0, 30.0 * s, node.size.x, 24.0 * s), color)
+	node.draw_rect(Rect2(30.0 * s, 0, 24.0 * s, node.size.y), edge, false, 2.0)
+	node.draw_rect(Rect2(0, 30.0 * s, node.size.x, 24.0 * s), edge, false, 2.0)
 
 
-func _add_face_button(letter: String, at: Vector2, color: Color, action: String, is_accept: bool) -> void:
+func _add_face_button(letter: String, color: Color, action: String, is_accept: bool) -> Button:
 	var button := Button.new()
 	button.text = letter
-	button.position = at
+	button.position = Vector2(424, 168) if is_accept else Vector2(384, 206)
 	button.size = Vector2(40, 40)
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_override("font", Data.font)
@@ -228,3 +287,4 @@ func _add_face_button(letter: String, at: Vector2, color: Color, action: String,
 		Input.action_release(action)
 	)
 	_root.add_child(button)
+	return button

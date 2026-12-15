@@ -15,12 +15,25 @@ var banner := ""
 var pending_encounter := {}
 var pending_evolution := {}
 var just_battled := false
+var money := 0
+var item_box := {}
 var mode_stack: Array = ["boot"]
 
 
 func _process(delta: float) -> void:
 	if mode() == "overworld" or mode() == "battle" or mode() == "menu" or mode() == "dialogue":
 		play_time += delta
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		autosave()
+
+
+func autosave() -> bool:
+	if party.is_empty():
+		return false
+	return Save.write_save()
 
 
 func mode() -> String:
@@ -52,12 +65,13 @@ func new_game(starter_id: String) -> void:
 	party = [Data.make_instance(starter_id, level)]
 	bag = Data.slice.start_bag.duplicate(true)
 	meadow = []
-	flags = {}
-	var spawn: Dictionary = Data.map("dawn_town").spawn
+	item_box = {}
+	money = 0
+	flags = {"world": 2, "respawn": {"map": "dawn_town", "x": 7, "y": 43, "facing": "up"}}
 	map_id = "dawn_town"
-	tile_x = int(spawn.x)
-	tile_y = int(spawn.y)
-	facing = str(spawn.facing)
+	tile_x = 7
+	tile_y = 43
+	facing = "up"
 	play_time = 0.0
 	banner = ""
 	pending_encounter = {}
@@ -110,6 +124,8 @@ func to_dict() -> Dictionary:
 		"meadow": meadow,
 		"flags": flags,
 		"play_time": play_time,
+		"money": money,
+		"item_box": item_box,
 	}
 
 
@@ -127,6 +143,9 @@ func from_dict(data: Dictionary) -> void:
 	meadow = data.get("meadow", [])
 	flags = data.get("flags", {})
 	play_time = float(data.get("play_time", 0.0))
+	money = int(data.get("money", 0))
+	var stored: Variant = data.get("item_box", {})
+	item_box = stored if typeof(stored) == TYPE_DICTIONARY else {}
 	banner = ""
 	pending_encounter = {}
 	pending_evolution = {}

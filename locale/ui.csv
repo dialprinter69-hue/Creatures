@@ -14,7 +14,7 @@ ui.controls,Arrows move   A confirm   B menu,Flechas mueven   A confirma   B men
 ui.press_start,Press Start,Pulsa Start
 ui.options,Options,Opciones
 intro.prof1,I am Professor Solano. The creatures of Dawn Town have been restless.,Soy el profesor Solano. Las criaturas de Dawn Town están inquietas.
-intro.prof2,"Past the south gate, Alba Path hides them in the tall grass.","Pasado el portón sur, Alba Path las esconde en la hierba alta."
+intro.prof2,"Route 1 leaves Dawn Town to the north. Tall grass hides them along the way.","La Ruta 1 sale de Dawn Town hacia el norte. La hierba alta las esconde en el camino."
 intro.prof3,Before you choose a partner, tell me your name.,Antes de elegir un compañero, dime tu nombre.
 intro.name,What is your name?,¿Cómo te llamas?
 intro.name_hint,Alex,Alex
@@ -96,3 +96,45 @@ battle.pick_move,Choose a move,Elige un movimiento
 evo.what,What? %s is changing!,¿Qué? ¡%s está cambiando!
 evo.became,%s became %s!,¡%s se convirtió en %s!
 type.line,Type,Tipo
+menu.box,Box,Caja
+menu.store,Store,Guardar
+menu.deposit,Deposit,Dejar
+menu.relearn,Relearn,Reaprender
+menu.summary,Summary,Resumen
+menu.learned,Relearned %s.,Reaprendiste %s.
+menu.which_move,Replace which move?,¿Qué movimiento reemplazas?
+opt.text,Text,Texto
+opt.battle,Battle,Combate
+opt.run,Auto-run,Auto-correr
+opt.exp,EXP share,Reparto EXP
+opt.pad,Pad,Cruz
+opt.size,Pad size,Tamaño
+opt.on,On,Sí
+opt.off,Off,No
+opt.fixed,Fixed,Fija
+opt.float,Floating,Flotante
+opt.left,Left,Izquierda
+opt.right,Right,Derecha
+opt.speed_slow,Slow,Lenta
+opt.speed_mid,Normal,Normal
+opt.speed_fast,Fast,Rápida
+opt.speed_instant,Instant,Instantáneo
+battle.no_run,No running from this battle.,No puedes huir de este combate.
+battle.trainer,%s wants to battle!,¡%s quiere combatir!
+battle.sent,%s sent out %s.,%s envió a %s.
+battle.defeated,You defeated %s.,Derrotaste a %s.
+field.locked,It's locked.,Está cerrado.
+field.gate,A thick bush blocks the way. A Machete Charm could clear it.,Un arbusto espeso bloquea el paso. Un amuleto machete podría abrirlo.
+field.surf,The water is too deep without a Surf Charm.,El agua es profunda sin un amuleto surf.
+field.rod,An Old Rod would work here.,Una caña vieja serviría aquí.
+field.got,You found %s.,Encontraste %s.
+field.heal,Your party was healed.,Tu equipo se recuperó.
+field.tip_grass,Tall grass can hide a wild creature.,La hierba alta puede esconder una criatura.
+field.tip_ledge,You can jump a ledge going south. You can't climb back.,Puedes saltar una cornisa hacia el sur. No se puede trepar.
+field.tip_door,Stand in a doorway and step through.,Ponte en una puerta y entra.
+field.boulder,A boulder blocks the cave.,Una roca bloquea la cueva.
+field.ruin,The jade ruin is sealed.,La ruina de jade está sellada.
+field.route2,The road north is closed for now.,El camino al norte sigue cerrado.
+obj.route,North to Route 1,Al norte: Ruta 1
+obj.trainers,Trainers on Route 1,Entrenadores en la Ruta 1
+obj.north,The north gate is shut,El portón norte está cerrado

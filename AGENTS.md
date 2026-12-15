@@ -28,7 +28,8 @@ project.godot          Godot 4.8 project, main scene is the title
 scenes/                title, starter choice, overworld, battle, evolution
 scripts/autoload/      Data, Game, Save, Sfx, Ui, Touch
 scripts/battle/        formulas, progression, battle scene
-scripts/overworld/     grid rules and the map scene
+scripts/world/         Dawn Town v2 and Route 1 field scene
+scripts/overworld/     shared grid helpers for the original slice maps
 scripts/ui/            widgets and the pause menu
 data/                  creatures, moves, types, items, maps, slice, palette
 locale/ui.csv          English + Spanish UI and dialogue
@@ -53,7 +54,7 @@ python3 tools/generate_content.py
 
 That overwrites `data/`, `assets/battle/`, tiles, the font, and placeholder sprites. It does **not** overwrite `locale/ui.csv`. Edit map geometry in `build_maps()` inside the generator (or edit `data/maps/*.json` and do not regenerate maps).
 
-`data/creatures.json` is the roster of 100. Important fields:
+The design roster is 172 creatures in `reference/names.json` (English and Spanish). Every non-legendary has 3 stages; legendaries are a single stage. Painted lines live in `concept-art/`. `data/creatures.json` is the implemented subset that already has battle stats. Only those species can be sent into battle. `data/roster.json` points at the design list. Important fields:
 
 - `id`, `number`, `name_en`, `name_es`, `types`
 - `stats` (`hp`, `atk`, `def`, `spa`, `spd`, `spe`) — generated, not from the design doc

@@ -15,6 +15,16 @@ var font: Font
 var language := "en"
 var language_explicit := false
 var _applying_language := false
+var species_by_name := {}
+var options := {
+	"text_speed": "mid",
+	"battle_speed": 1,
+	"auto_run": true,
+	"exp_share": true,
+	"pad_mode": "fixed",
+	"pad_scale": 1.0,
+	"pad_side": "left",
+}
 
 
 func _enter_tree() -> void:
@@ -65,35 +75,79 @@ func choose_language(code: String) -> void:
 func _load_settings() -> void:
 	language = "en"
 	language_explicit = false
+	options = {
+		"text_speed": "mid",
+		"battle_speed": 1,
+		"auto_run": true,
+		"exp_share": true,
+		"pad_mode": "fixed",
+		"pad_scale": 1.0,
+		"pad_side": "left",
+	}
 	if not FileAccess.file_exists("user://settings.json"):
 		return
 	var file := FileAccess.open("user://settings.json", FileAccess.READ)
 	if file == null:
 		return
-	var parsed = JSON.parse_string(file.get_as_text())
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
 	if bool(parsed.get("language_explicit", false)):
 		language_explicit = true
 		language = "es" if str(parsed.get("language", "en")) == "es" else "en"
+	if parsed.has("text_speed"):
+		options.text_speed = str(parsed.get("text_speed", "mid"))
+	options.battle_speed = clampi(int(parsed.get("battle_speed", 1)), 1, 3)
+	options.auto_run = bool(parsed.get("auto_run", true))
+	options.exp_share = bool(parsed.get("exp_share", true))
+	options.pad_mode = "floating" if str(parsed.get("pad_mode", "fixed")) == "floating" else "fixed"
+	options.pad_scale = clampf(float(parsed.get("pad_scale", 1.0)), 0.8, 1.4)
+	options.pad_side = "right" if str(parsed.get("pad_side", "left")) == "right" else "left"
 
 
 func _save_settings() -> void:
 	var file := FileAccess.open("user://settings.json", FileAccess.WRITE)
 	if file == null:
 		return
-	file.store_string(JSON.stringify({
-		"language": language,
-		"language_explicit": language_explicit,
-	}, "  "))
+	var payload := options.duplicate()
+	payload["language"] = language
+	payload["language_explicit"] = language_explicit
+	file.store_string(JSON.stringify(payload, "  "))
+
+
+func set_option(key: String, value: Variant) -> void:
+	options[key] = value
+	_save_settings()
+	if is_inside_tree() and get_node_or_null("/root/Touch") != null:
+		Touch.apply_layout()
+
+
+func text_delay(base: float) -> float:
+	var speed := str(options.get("text_speed", "mid"))
+	var scale := 1.0
+	match speed:
+		"slow":
+			scale = 1.7
+		"fast":
+			scale = 0.45
+		"instant":
+			scale = 0.0
+		_:
+			scale = 1.0
+	var wait := base * scale
+	if is_inside_tree() and get_node_or_null("/root/Game") != null and Game.mode() == "battle":
+		wait /= float(maxi(1, int(options.get("battle_speed", 1))))
+	return wait
 
 
 func load_all() -> void:
 	var creature_doc: Dictionary = _read_json("res://data/creatures.json")
 	creature_list = creature_doc.creatures
 	creatures.clear()
+	species_by_name.clear()
 	for entry in creature_list:
 		creatures[str(entry.id)] = entry
+		species_by_name[str(entry.name_en).to_lower()] = str(entry.id)
 	var move_doc: Dictionary = _read_json("res://data/moves.json")
 	moves.clear()
 	for entry in move_doc.moves:
@@ -126,6 +180,13 @@ func item(id: String) -> Dictionary:
 
 func map(id: String) -> Dictionary:
 	return maps[id]
+
+
+func species_id(name: String) -> String:
+	var key := name.to_lower().strip_edges()
+	if creatures.has(key):
+		return key
+	return str(species_by_name.get(key, ""))
 
 
 func creature_name(id: String) -> String:

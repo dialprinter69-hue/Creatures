@@ -10,20 +10,30 @@ func _ready() -> void:
 	Data.apply_language()
 	Game.set_mode("cinematic")
 	Sfx.play_music("cinematic")
+	var speeds := [0.0, 12.0, 28.0]
+	var index := 0
 	for path in [
 		"res://assets/backgrounds/cinematic/sky.png",
 		"res://assets/backgrounds/cinematic/mountains.png",
 		"res://assets/backgrounds/cinematic/trees.png",
 	]:
-		var layer := TextureRect.new()
-		layer.texture = Paths.texture(path)
-		layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		layer.stretch_mode = TextureRect.STRETCH_SCALE
-		layer.set_anchors_preset(Control.PRESET_FULL_RECT)
-		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(layer)
-		_layers.append(layer)
+		var holder := Control.new()
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.position = Vector2.ZERO
+		holder.size = Vector2(960, 270)
+		add_child(holder)
+		for copy in 2:
+			var layer := TextureRect.new()
+			layer.texture = Paths.texture(path)
+			layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			layer.stretch_mode = TextureRect.STRETCH_SCALE
+			layer.position = Vector2(copy * 480, 0)
+			layer.size = Vector2(480, 270)
+			layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(layer)
+		_layers.append({"node": holder, "speed": speeds[index]})
+		index += 1
 	var legendary := TextureRect.new()
 	legendary.texture = Paths.texture("res://assets/sprites/cinematic/legendary.png")
 	legendary.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -40,10 +50,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _layers.size() < 3:
-		return
-	_layers[1].position.x = wrapf(_layers[1].position.x - 8.0 * delta, -40.0, 0.0)
-	_layers[2].position.x = wrapf(_layers[2].position.x - 18.0 * delta, -40.0, 0.0)
+	for entry in _layers:
+		var row: Dictionary = entry
+		var speed := float(row.speed)
+		if speed == 0.0:
+			continue
+		var node: Control = row.node
+		node.position.x -= speed * delta
+		if node.position.x <= -480.0:
+			node.position.x += 480.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
