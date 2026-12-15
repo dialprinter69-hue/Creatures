@@ -71,12 +71,13 @@ func go(path: String) -> void:
 	_going = false
 
 
-func lines(texts: Array) -> void:
+func lines(texts: Array) -> bool:
 	if texts.is_empty():
-		return
+		return false
 	Game.push_mode("dialogue")
 	_blocker.visible = true
 	_panel.visible = true
+	var skipped := false
 	for entry in texts:
 		_text.text = str(entry)
 		_ack = false
@@ -85,12 +86,18 @@ func lines(texts: Array) -> void:
 		while not _ack and elapsed < limit:
 			await get_tree().process_frame
 			elapsed += get_process_delta_time()
-			if Touch.consume_accept() or Touch.consume_cancel():
+			if Touch.consume_cancel():
+				skipped = true
 				_ack = true
+			elif Touch.consume_accept():
+				_ack = true
+		if skipped:
+			break
 		Touch.consume_accept()
 	_panel.visible = false
 	_blocker.visible = false
 	Game.pop_mode()
+	return skipped
 
 
 func choose(prompt: String, options: Array) -> int:

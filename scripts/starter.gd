@@ -24,41 +24,44 @@ func _ready() -> void:
 	add_child(background)
 
 	var heading := Widgets.label(tr("starter.title"), Pal.GOLD)
-	heading.position = Vector2(16, 12)
+	heading.position = Vector2(8, 4)
+	heading.size = Vector2(464, 20)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(heading)
 
 	_sprite = TextureRect.new()
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sprite.position = Vector2(192, 28)
-	_sprite.size = Vector2(96, 96)
+	_sprite.position = Vector2(168, 24)
+	_sprite.size = Vector2(144, 128)
 	add_child(_sprite)
 
 	_name = Widgets.label("", Pal.GOLD)
-	_name.position = Vector2(16, 136)
-	_name.size = Vector2(448, 16)
+	_name.position = Vector2(8, 154)
+	_name.size = Vector2(464, 16)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_name)
 	_type = Widgets.label("")
-	_type.position = Vector2(16, 152)
-	_type.size = Vector2(448, 16)
+	_type.position = Vector2(8, 170)
+	_type.size = Vector2(464, 16)
 	_type.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_type)
 	_blurb = Widgets.label("")
-	_blurb.position = Vector2(48, 172)
-	_blurb.size = Vector2(384, 40)
+	_blurb.position = Vector2(16, 186)
+	_blurb.size = Vector2(340, 40)
+	_blurb.clip_text = true
 	_blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_blurb)
 
 	var take := Widgets.button(tr("starter.take"))
-	take.position = Vector2(176, 220)
-	take.size = Vector2(128, 28)
+	take.position = Vector2(176, 232)
+	take.size = Vector2(128, 32)
 	take.pressed.connect(_confirm)
 	add_child(take)
 	var back := Widgets.button(tr("starter.back"))
-	back.position = Vector2(16, 236)
-	back.size = Vector2(72, 24)
+	back.position = Vector2(16, 234)
+	back.size = Vector2(88, 28)
 	back.pressed.connect(_back)
 	add_child(back)
 	_refresh()

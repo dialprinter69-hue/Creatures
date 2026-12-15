@@ -121,37 +121,37 @@ func _build() -> void:
 	add_child(world)
 	enemy_sprite = Sprite2D.new()
 	enemy_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	enemy_sprite.position = Vector2(520, 78)
+	enemy_sprite.position = Vector2(520, 64)
 	world.add_child(enemy_sprite)
 	player_sprite = Sprite2D.new()
 	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_sprite.position = Vector2(-80, 140)
+	player_sprite.position = Vector2(-80, 112)
 	world.add_child(player_sprite)
 
 	var enemy_panel := Panel.new()
 	enemy_panel.position = Vector2(12, 10)
-	enemy_panel.size = Vector2(176, 52)
+	enemy_panel.size = Vector2(188, 58)
 	enemy_panel.add_theme_stylebox_override("panel", Widgets.style())
 	add_child(enemy_panel)
 	enemy_name = Widgets.label("")
 	enemy_name.position = Vector2(8, 4)
-	enemy_name.size = Vector2(160, 16)
+	enemy_name.size = Vector2(172, 18)
 	enemy_panel.add_child(enemy_name)
 	enemy_bar = _make_bar()
-	enemy_bar.position = Vector2(8, 28)
+	enemy_bar.position = Vector2(8, 36)
 	enemy_panel.add_child(enemy_bar)
 
 	var player_panel := Panel.new()
-	player_panel.position = Vector2(250, 112)
-	player_panel.size = Vector2(210, 56)
+	player_panel.position = Vector2(248, 108)
+	player_panel.size = Vector2(220, 64)
 	player_panel.add_theme_stylebox_override("panel", Widgets.style())
 	add_child(player_panel)
 	player_name = Widgets.label("")
 	player_name.position = Vector2(8, 4)
-	player_name.size = Vector2(194, 16)
+	player_name.size = Vector2(204, 32)
 	player_panel.add_child(player_name)
 	player_bar = _make_bar()
-	player_bar.position = Vector2(8, 28)
+	player_bar.position = Vector2(8, 40)
 	player_panel.add_child(player_bar)
 
 	bottom = Panel.new()
@@ -204,7 +204,7 @@ func _refresh() -> void:
 	_set_bar(enemy_bar, int(wild.hp), Data.max_hp_of(wild))
 	var inst := _active()
 	player_sprite.texture = _species_texture(str(inst.species), true)
-	player_name.text = "%s  %s%d  %s %d/%d" % [
+	player_name.text = "%s  %s%d\n%s %d/%d" % [
 		Data.creature_name(str(inst.species)),
 		tr("menu.lv"),
 		int(inst.level),
@@ -236,8 +236,8 @@ func _intro() -> void:
 	add_child(flash)
 	var intro := create_tween()
 	intro.tween_property(flash, "color:a", 0.0, _pace(0.25))
-	intro.parallel().tween_property(enemy_sprite, "position:x", 360.0, _pace(0.35))
-	intro.parallel().tween_property(player_sprite, "position:x", 100.0, _pace(0.35))
+	intro.parallel().tween_property(enemy_sprite, "position:x", 392.0, _pace(0.35))
+	intro.parallel().tween_property(player_sprite, "position:x", 92.0, _pace(0.35))
 	await intro.finished
 	flash.queue_free()
 	Sfx.play_cry(str(wild.species))
@@ -245,6 +245,8 @@ func _intro() -> void:
 		var intro_line := str(trainer_meta.get("intro", ""))
 		if intro_line == "":
 			intro_line = tr("battle.trainer") % str(trainer_meta.get("name", "Trainer"))
+		elif intro_line.find(" ") < 0 and intro_line.find(".") >= 0:
+			intro_line = tr(intro_line)
 		await say(intro_line)
 		await say(tr("battle.sent") % [str(trainer_meta.get("name", "Trainer")), Data.creature_name(str(wild.species))])
 	else:
@@ -260,7 +262,7 @@ func _show_commands() -> void:
 		return
 	phase = "command"
 	cursor = 0
-	message.text = tr("battle.what")
+	message.text = tr("battle.what") % Data.creature_name(str(_active().species))
 	_set_buttons([tr("battle.fight"), tr("battle.bag"), tr("battle.party"), tr("battle.run")])
 
 

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Crop the three starter concept sheets into the in-game sprite slots.
+"""Crop every playable creature out of its concept sheet into a battle sprite.
 
-The painted sheets in concept-art/ are the source. Each sheet is three
-creatures on white. This knocks out only the background that touches the
-edge, splits the sheet on the vertical gaps, and writes:
+Sheets live in concept-art/ and are not loaded at runtime. Each creature is
+cut out by its connected pixels, the white margin is cleared, and the body is
+placed on a 128x128 transparent canvas. The downscale is a box filter (one
+sample per destination pixel) so edges stay sharp. The game draws these with
+nearest-neighbor filtering and no mipmaps.
 
-- assets/sprites/battle/front/<id>.png and back/<id>.png at 96x96
-- assets/battle/NNN.png, the same front, used by the starter and evolution screens
-- overworld idle (64x24), walk (128x24), and walk3 (192x24) sheets
-
-Colors are snapped to data/palette.json. Back sprites are the front mirrored,
-which is the same step tools/layout_assets.py uses.
+Front: assets/sprites/battle/front/<id>.png
+Back:  assets/sprites/battle/back/<id>.png  (front, mirrored)
+Menu:  assets/battle/NNN.png  (same front; starter choice and evolution)
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections import deque
 from pathlib import Path
 
@@ -24,28 +24,18 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 CONCEPT = ROOT / "concept-art"
-PALETTE = json.loads((ROOT / "data" / "palette.json").read_text(encoding="utf-8"))["colors"]
-INK = tuple(int(PALETTE["ink"][i : i + 2], 16) for i in (1, 3, 5)) + (255,)
-
-LINES = [
-    ("starter-planta.jpg", ["mosslet", "slothbloom", "canopoth"], [1, 2, 3]),
-    ("starter-fuego.jpg", ["xolspark", "xolblaze", "xolwraith"], [4, 5, 6]),
-    ("starter-agua.jpg", ["capybub", "capyrill", "capycascade"], [7, 8, 9]),
-]
-
-
-def palette_rgb() -> np.ndarray:
-    colors = []
-    for hex_color in PALETTE.values():
-        colors.append(tuple(int(hex_color[i : i + 2], 16) for i in (1, 3, 5)))
-    return np.array(colors, dtype=np.int16)
-
-
-PAL = palette_rgb()
+SIZE = 128
+SKIP = {
+    "starters-lineup.jpg",
+    "starters-compare.jpg",
+    "new-water-lines-preview.jpg",
+    "new-creatures-preview.jpg",
+    "polish2-compare.jpg",
+}
 
 
 def knock_out_background(im: Image.Image, thresh: int = 246) -> Image.Image:
-    """Clear near-white pixels that connect to the canvas edge. Interior whites stay."""
+    """Clear near-white pixels that touch the canvas edge. Eyes and teeth stay."""
     im = im.convert("RGBA")
     arr = np.array(im)
     height, width = arr.shape[:2]
@@ -76,7 +66,7 @@ def knock_out_background(im: Image.Image, thresh: int = 246) -> Image.Image:
     return Image.fromarray(arr)
 
 
-def _components(opaque: np.ndarray) -> list[dict]:
+def _components(opaque: np.ndarray, min_pixels: int = 40) -> list[dict]:
     height, width = opaque.shape
     seen = np.zeros_like(opaque, dtype=bool)
     found: list[dict] = []
@@ -100,19 +90,20 @@ def _components(opaque: np.ndarray) -> list[dict]:
                 if 0 <= nx < width and 0 <= ny < height and opaque[ny, nx] and not seen[ny, nx]:
                     seen[ny, nx] = True
                     q.append((nx, ny))
-        found.append(
-            {
-                "n": len(pixels),
-                "pixels": pixels,
-                "box": (minx, miny, maxx, maxy),
-                "cx": (minx + maxx) / 2,
-                "cy": (miny + maxy) / 2,
-            }
-        )
+        if len(pixels) >= min_pixels:
+            found.append(
+                {
+                    "n": len(pixels),
+                    "pixels": pixels,
+                    "box": (minx, miny, maxx, maxy),
+                    "cx": (minx + maxx) / 2,
+                    "cy": (miny + maxy) / 2,
+                }
+            )
     return found
 
 
-def _box_distance(cx: float, cy: float, box: tuple[int, int, int, int], pad: int = 36) -> float:
+def _box_distance(cx: float, cy: float, box: tuple[int, int, int, int], pad: int = 40) -> float:
     minx, miny, maxx, maxy = box
     minx -= pad
     miny -= pad
@@ -123,22 +114,17 @@ def _box_distance(cx: float, cy: float, box: tuple[int, int, int, int], pad: int
     return dx + dy
 
 
-def split_three(im: Image.Image) -> list[Image.Image]:
-    """The three creatures are the largest blobs. Bubbles and splashes join the nearest one.
-
-    Bounding boxes can overlap when a mane or splash crosses a neighbor, so the
-    cut is by connected pixels rather than a vertical slice.
-    """
+def split_creatures(im: Image.Image, count: int) -> list[Image.Image]:
     arr = np.array(im)
     opaque = arr[:, :, 3] > 16
-    parts = [part for part in _components(opaque) if part["n"] > 40]
-    if len(parts) < 3:
-        raise SystemExit(f"expected at least 3 creatures, found {len(parts)}")
+    parts = _components(opaque)
+    if len(parts) < count:
+        raise SystemExit(f"expected {count} creatures, found {len(parts)}")
     parts.sort(key=lambda part: part["n"], reverse=True)
-    bodies = parts[:3]
-    for extra in parts[3:]:
+    bodies = parts[:count]
+    for extra in parts[count:]:
         nearest = min(bodies, key=lambda body: _box_distance(extra["cx"], extra["cy"], body["box"]))
-        if _box_distance(extra["cx"], extra["cy"], nearest["box"]) <= 80:
+        if _box_distance(extra["cx"], extra["cy"], nearest["box"]) <= 90:
             nearest["pixels"].extend(extra["pixels"])
             minx, miny, maxx, maxy = nearest["box"]
             ex0, ey0, ex1, ey1 = extra["box"]
@@ -161,113 +147,55 @@ def split_three(im: Image.Image) -> list[Image.Image]:
     return pieces
 
 
-def snap_colors(im: Image.Image) -> Image.Image:
-    arr = np.array(im.convert("RGBA"))
-    rgb = arr[:, :, :3].astype(np.int16)
-    alpha = arr[:, :, 3]
-    flat = rgb.reshape(-1, 3)
-    # 96x96 is small. Distance to the master palette, then the nearest color.
-    dist = np.abs(flat[:, None, :] - PAL[None, :, :]).sum(axis=2)
-    nearest = PAL[dist.argmin(axis=1)]
-    out = np.zeros_like(arr)
-    out[:, :, :3] = nearest.reshape(arr.shape[0], arr.shape[1], 3).astype(np.uint8)
-    out[:, :, 3] = np.where(alpha > 32, 255, 0).astype(np.uint8)
-    return Image.fromarray(out)
-
-
-def fit(im: Image.Image, size: int, margin: int) -> Image.Image:
-    snapped = snap_colors(im)
-    box = snapped.getbbox()
-    if box is not None:
-        snapped = snapped.crop(box)
-    limit = size - margin * 2
-    scale = min(limit / snapped.width, limit / snapped.height)
-    resized = snapped.resize(
-        (max(1, int(round(snapped.width * scale))), max(1, int(round(snapped.height * scale)))),
+def fit(im: Image.Image, size: int = SIZE) -> Image.Image:
+    box = im.getbbox()
+    if box is None:
+        return Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    body = im.crop(box)
+    limit = size - 4
+    scale = min(limit / body.width, limit / body.height)
+    # Box filter averages each destination pixel. It keeps the drawing sharp
+    # without the smear of a linear filter, then the game samples nearest.
+    resized = body.resize(
+        (max(1, int(round(body.width * scale))), max(1, int(round(body.height * scale)))),
         Image.Resampling.BOX,
     )
-    # BOX blends the palette. Snap again so every pixel is a palette color.
-    resized = snap_colors(resized)
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    canvas.paste(resized, ((size - resized.width) // 2, (size - resized.height) // 2), resized)
-    return outline(canvas)
+    canvas.paste(resized, ((size - resized.width) // 2, size - resized.height - 2), resized)
+    return canvas
 
 
-def outline(im: Image.Image) -> Image.Image:
-    arr = np.array(im)
-    alpha = arr[:, :, 3] > 16
-    padded = np.pad(alpha, 1, constant_values=False)
-    neighbor = (
-        padded[:-2, 1:-1]
-        | padded[2:, 1:-1]
-        | padded[1:-1, :-2]
-        | padded[1:-1, 2:]
-    )
-    edge = neighbor & ~alpha
-    arr[edge] = INK
-    return Image.fromarray(arr)
+def sheet_map(english: list[str]) -> dict[str, tuple[Path, int, int]]:
+    """English name -> (sheet, index on the sheet, creature count).
 
+    The numbers in a filename are the design roster, which is not the same
+    order as data/creatures.json. Match creatures by name.
+    """
+    found: dict[str, tuple[Path, int, int]] = {}
 
-def fit_actor(im: Image.Image) -> Image.Image:
-    """One 16x24 overworld frame, feet on the bottom row."""
-    frame = fit(im, 24, 1)
-    box = frame.getbbox()
-    if box is None:
-        return Image.new("RGBA", (16, 24), (0, 0, 0, 0))
-    body = frame.crop(box)
-    limit_w, limit_h = 14, 22
-    scale = min(limit_w / body.width, limit_h / body.height)
-    body = body.resize(
-        (max(1, int(round(body.width * scale))), max(1, int(round(body.height * scale)))),
-        Image.Resampling.NEAREST,
-    )
-    body = snap_colors(body)
-    cell = Image.new("RGBA", (16, 24), (0, 0, 0, 0))
-    x = (16 - body.width) // 2
-    y = 24 - body.height
-    cell.paste(body, (x, y), body)
-    return cell
+    def cover(path: Path, start: int, end: int) -> None:
+        count = end - start + 1
+        for index, number in enumerate(range(start, end + 1)):
+            if 1 <= number <= len(english):
+                found[english[number - 1]] = (path, index, count)
 
-
-def shift(im: Image.Image, dx: int, dy: int) -> Image.Image:
-    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    out.paste(im, (dx, dy), im)
-    return out
-
-
-def overworld_sheets(body: Image.Image) -> tuple[Image.Image, Image.Image, Image.Image]:
-    down = fit_actor(body)
-    # The sheets only show one view. Left is that view; right is the mirror.
-    # Up reuses the same pose shifted so a turn still changes the frame.
-    up = shift(down, 0, -1)
-    left = down
-    right = down.transpose(Image.FLIP_LEFT_RIGHT)
-    idle = Image.new("RGBA", (64, 24), (0, 0, 0, 0))
-    for index, frame in enumerate((down, up, left, right)):
-        idle.paste(frame, (index * 16, 0), frame)
-    walk = Image.new("RGBA", (128, 24), (0, 0, 0, 0))
-    pairs = (
-        (down, shift(down, 0, -1)),
-        (up, shift(up, 0, 1)),
-        (left, shift(left, -1, -1)),
-        (right, shift(right, 1, -1)),
-    )
-    cursor = 0
-    for still, step in pairs:
-        walk.paste(still, (cursor, 0), still)
-        cursor += 16
-        walk.paste(step, (cursor, 0), step)
-        cursor += 16
-    walk3 = Image.new("RGBA", (192, 24), (0, 0, 0, 0))
-    # 12 frames: down x3, up x3, left x3, right x3. Side frames start at 6 and 9.
-    sequence = []
-    for base in (down, up, left, right):
-        sequence.append(shift(base, -1, 0))
-        sequence.append(base)
-        sequence.append(shift(base, 1, -1))
-    for index, frame in enumerate(sequence):
-        walk3.paste(frame, (index * 16, 0), frame)
-    return idle, walk, walk3
+    named = {
+        "starter-planta.jpg": (1, 3),
+        "starter-fuego.jpg": (4, 6),
+        "starter-agua.jpg": (7, 9),
+    }
+    for filename, (start, end) in named.items():
+        cover(CONCEPT / filename, start, end)
+    for path in sorted(CONCEPT.glob("*.jpg")):
+        if path.name in SKIP or path.name in named:
+            continue
+        span = re.match(r"(\d+)-(\d+)-", path.name)
+        single = re.match(r"(\d+)-single", path.name)
+        if span:
+            cover(path, int(span.group(1)), int(span.group(2)))
+        elif single:
+            cover(path, int(single.group(1)), int(single.group(1)))
+    return found
 
 
 def save(im: Image.Image, path: Path) -> None:
@@ -276,22 +204,30 @@ def save(im: Image.Image, path: Path) -> None:
 
 
 def main() -> None:
-    for filename, ids, numbers in LINES:
-        sheet = knock_out_background(Image.open(CONCEPT / filename))
-        pieces = split_three(sheet)
-        print(filename, [piece.size for piece in pieces])
-        for creature_id, number, piece in zip(ids, numbers, pieces):
-            front = fit(piece, 96, 4)
-            back = front.transpose(Image.FLIP_LEFT_RIGHT)
-            save(front, ROOT / "assets" / "sprites" / "battle" / "front" / f"{creature_id}.png")
-            save(back, ROOT / "assets" / "sprites" / "battle" / "back" / f"{creature_id}.png")
-            save(front, ROOT / "assets" / "battle" / f"{number:03d}.png")
-            idle, walk, walk3 = overworld_sheets(piece)
-            base = ROOT / "assets" / "sprites" / "overworld"
-            save(idle, base / f"{creature_id}.png")
-            save(walk, base / f"{creature_id}_walk.png")
-            save(walk3, base / f"{creature_id}_walk3.png")
-    print("starter sprites written")
+    creatures = json.loads((ROOT / "data" / "creatures.json").read_text(encoding="utf-8"))["creatures"]
+    english = json.loads((ROOT / "reference" / "names.json").read_text(encoding="utf-8"))["EN"]
+    by_name = {creature["name_en"]: creature for creature in creatures}
+    sheets = sheet_map(english)
+    cache: dict[Path, list[Image.Image]] = {}
+    written = 0
+    for name, creature in by_name.items():
+        if name not in sheets:
+            print("no sheet", creature["id"])
+            continue
+        path, index, count = sheets[name]
+        if path not in cache:
+            print("sheet", path.name, "x", count)
+            opened = knock_out_background(Image.open(path))
+            cache[path] = split_creatures(opened, count)
+        piece = cache[path][index]
+        front = fit(piece)
+        creature_id = creature["id"]
+        number = int(creature["number"])
+        save(front, ROOT / "assets" / "sprites" / "battle" / "front" / f"{creature_id}.png")
+        save(front.transpose(Image.FLIP_LEFT_RIGHT), ROOT / "assets" / "sprites" / "battle" / "back" / f"{creature_id}.png")
+        save(front, ROOT / "assets" / "battle" / f"{number:03d}.png")
+        written += 1
+    print("battle sprites", written)
 
 
 if __name__ == "__main__":

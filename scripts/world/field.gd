@@ -891,6 +891,18 @@ func _lines_for(name: String) -> Array:
 	return _stored_lines(name, ["The jade ruin, the cave, and Route 1 are all anyone talks about."])
 
 
+func _spoken(raw: Array) -> Array:
+	var out: Array = []
+	for line in raw:
+		var text := str(line)
+		if text.find(" ") < 0 and text.find(".") >= 0:
+			var translated := tr(text)
+			out.append(translated if translated != "" else text)
+		else:
+			out.append(text)
+	return out
+
+
 func _move_actor(node: Sprite2D, spot: Vector2i, tex_h: int) -> void:
 	var feet := float(spot.y * 16 + 16)
 	node.position = Vector2(spot.x * 16, feet)
@@ -1353,13 +1365,13 @@ func _interact() -> void:
 		return
 	for record in creatures:
 		if record.tile == ahead and str(record.get("interact", "")) != "":
-			await Ui.lines([str(record.interact)])
+			await Ui.lines(_spoken([record.interact]))
 			return
 	for record in npcs:
 		if record.tile == ahead:
 			record.facing = _opposite(facing)
 			_set_frame(record.node, str(record.facing), false)
-			await Ui.lines(record.lines)
+			await Ui.lines(_spoken(record.lines))
 			await _give_gift(record)
 			if bool(record.get("heals", false)):
 				_set_respawn()
@@ -1373,7 +1385,7 @@ func _interact() -> void:
 	for entry in signs:
 		var at: Array = entry.get("tile", [-1, -1])
 		if int(floor(float(at[0]))) == ahead.x and int(floor(float(at[1]))) == ahead.y:
-			await Ui.lines([str(entry.get("text", ""))])
+			await Ui.lines(_spoken([entry.get("text", "")]))
 			return
 	if await _pickup_at(tile, true):
 		return

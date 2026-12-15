@@ -18,8 +18,8 @@ func _ready() -> void:
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sprite.position = Vector2(192, 48)
-	_sprite.size = Vector2(96, 96)
+	_sprite.position = Vector2(160, 24)
+	_sprite.size = Vector2(160, 150)
 	add_child(_sprite)
 	var bits := CPUParticles2D.new()
 	bits.texture = load("res://assets/fx/spark.png")

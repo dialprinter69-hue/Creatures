@@ -152,29 +152,29 @@
   "Doña Carmen": {
     "behavior": "stand",
     "lines": [
-      "Rest here. The shrine asks nothing, and your partners will be whole again.",
-      "Route 1 gets wilder north of the meadow. The town is back south."
+      "dlg.carmen.1",
+      "dlg.carmen.2"
     ]
   },
   "Fisher Ramón": {
     "behavior": "stand",
     "lines": [
-      "This dock needs an old rod and a patient hand. I don't lend mine yet.",
-      "The stream talks about the cave. I pretend it's only water."
+      "dlg.fisher.1",
+      "dlg.fisher.2"
     ]
   },
   "Gate guard": {
     "behavior": "stand",
     "lines": [
-      "Route 2 stays shut. Professor Solano still has an errand on this road.",
-      "Turn around if the ruin is what you're after. It isn't through this gate."
+      "dlg.guard.1",
+      "dlg.guard.2"
     ]
   },
   "Berry kid": {
     "behavior": "wander",
     "lines": [
-      "The berry bed likes the shrine's shade. One sunberry a day, if they ripen.",
-      "Trainers keep stomping the grass. The meadow grows them meaner."
+      "dlg.berry.1",
+      "dlg.berry.2"
     ]
   }
 }

@@ -251,11 +251,17 @@ func _read_json(path: String) -> Dictionary:
 
 
 func _install_translations() -> void:
+	# The CSV importer turns locale/ui.csv into an OptimizedTranslation and
+	# drops the source file from the Android PCK. OptimizedTranslation cannot
+	# accept the move, item, and place names added here. Read the plain copy
+	# instead. It is not an imported resource, so the export keeps it.
 	var en := Translation.new()
 	en.locale = "en"
 	var es := Translation.new()
 	es.locale = "es"
-	_load_csv("res://locale/ui.csv", en, es)
+	_load_csv("res://locale/ui_source.txt", en, es)
+	if en.get_message_count() < 20:
+		_load_csv("res://locale/ui.csv", en, es)
 	for entry in creature_list:
 		var id := str(entry.id)
 		var english_name := str(entry.name_en)
@@ -278,6 +284,9 @@ func _install_translations() -> void:
 		es.add_message("map." + id, str(maps[id].name_es))
 	TranslationServer.add_translation(en)
 	TranslationServer.add_translation(es)
+	# Re-apply after the catalogs exist. A phone locale such as en_US must
+	# fall back to English until the player picks Spanish in Options.
+	apply_language()
 
 
 func _load_csv(path: String, en: Translation, es: Translation) -> void:
