@@ -1,0 +1,110 @@
+[
+ {
+  "file": "starter-planta",
+  "sheet": "mosslet",
+  "nums": [
+   1,
+   2,
+   3
+  ],
+  "names": [
+   "Musgolín",
+   "Perezeiba",
+   "Ceibatitán"
+  ],
+  "en": [
+   "Mosslet",
+   "Slothbloom",
+   "Canopoth"
+  ],
+  "types": [
+   "Planta",
+   "Planta",
+   "Planta/Tierra"
+  ],
+  "es_desc": [
+   "Cría de perezoso redonda de musgo esponjoso, máscara crema con rayas café, ojos enormes y brillantes, brote de dos hojas en la cabeza; abraza una semilla de jade tallada con un glifo en espiral que brilla",
+   "Perezoso joven a cuatro patas con melena de musgo y lianas, antebrazos de corteza con discos de jade incrustados y glifos mayas verdes brillantes, garras curvas color crema y un arbolito de ceiba con orquídea rosa en el lomo; sonrisa confiada",
+   "Perezoso gigante colosal (tipo megaterio) a cuatro patas, guardián de templo de la selva: copa de ceiba florecida y lianas en el lomo, armadura de corteza con losas de jade tallado y glifos que brillan, placa-corona de jade en la frente, garras enormes de cristal de jade, raíces colgando; ceño fruncido y ojos de jade feroces"
+  ],
+  "en_desc": [
+   "Tiny round baby sloth of fluffy moss, cream mask with brown eye stripes, huge sparkly eyes and a two-leaf sprout; hugs a carved jade seed with a softly glowing spiral glyph",
+   "Adolescent sloth on all fours with a moss-and-vine mane, bark forearms inlaid with jade discs bearing glowing Maya-style glyphs, hooked cream claws and a ceiba sapling with a pink orchid on its back; confident smirk",
+   "Colossal Megatherium-like ground sloth, a jungle temple guardian: flowering ceiba canopy and lianas on its back, bark armor set with carved glowing jade glyph slabs, a jade crown plate on its brow, huge jade-crystal claws and trailing roots; furrowed brow, fierce jade eyes"
+  ],
+  "motif": "Living moss + carved Mesoamerican jade with glowing glyphs (ceiba temple guardian)",
+  "kind": "starter"
+ },
+ {
+  "file": "starter-fuego",
+  "sheet": "xolspark",
+  "nums": [
+   4,
+   5,
+   6
+  ],
+  "names": [
+   "Xolchispa",
+   "Xolcán",
+   "Xolcatl"
+  ],
+  "en": [
+   "Xolspark",
+   "Xolblaze",
+   "Xolwraith"
+  ],
+  "types": [
+   "Fuego",
+   "Fuego",
+   "Fuego/Fantasma"
+  ],
+  "es_desc": [
+   "Cachorro de xoloitzcuintle negro carbón sin pelo, orejas de murciélago enormes con brillo naranja, una flor de cempasúchil creciendo en la cabeza, collar de cempasúchiles, grecas escalonadas naranjas, brasa en la cola y lengua de fuera",
+   "Xolo joven y atlético corriendo, melena de llamas en forma de pétalos de cempasúchil, máscara de calaverita de azúcar pintada alrededor de los ojos ámbar, grecas naranjas brillantes en el cuerpo y cola en llamas",
+   "Sabueso espiritual gigante de Mictlán a cuatro patas: cráneo-máscara de calavera de azúcar blanca con ojos cian, colmillos, gran melena de cempasúchil que se vuelve fuego fantasma naranja y azul, vértebras de hueso en el lomo, grietas de glifos ardientes y patas envueltas en llama azul; pétalos girando a su alrededor"
+  ],
+  "en_desc": [
+   "Hairless charcoal Xolo puppy with huge bat ears glowing orange, a marigold (cempasúchil) flower growing on its head, a marigold collar, orange step-fret glyphs, ember tail and tongue out",
+   "Lean adolescent Xolo mid-run with a mane of marigold-petal flames, a sugar-skull calavera mask painted around amber eyes, glowing orange step-fret lines and a flaming tail",
+   "Giant four-legged spirit hound of Mictlán: white sugar-skull calavera mask with cyan eyes and fangs, a huge marigold mane turning into orange-and-blue ghost fire, bone vertebra spikes along its back, burning glyph cracks and paws wreathed in blue spirit flame; marigold petals swirl around it"
+  ],
+  "motif": "Day of the Dead: cempasúchil marigolds, sugar-skull calavera, spirit fire of Mictlán",
+  "kind": "starter"
+ },
+ {
+  "file": "starter-agua",
+  "sheet": "capybub",
+  "nums": [
+   7,
+   8,
+   9
+  ],
+  "names": [
+   "Capichapo",
+   "Capirrío",
+   "Capiguazú"
+  ],
+  "en": [
+   "Capybub",
+   "Capyrill",
+   "Capycascade"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Roca"
+  ],
+  "es_desc": [
+   "Cría de capibara regordeta azul verdosa con panza crema y hocico cuadrado, un nenúfar con flor rosa como sombrerito, sonrisa dormilona con ojos cerrados y burbujas flotando",
+   "Capibara joven vadeando el río, pelaje turquesa con espirales de corriente celeste, una cresta de agua que fluye por el lomo con una pequeña victoria regia y espadañas encima",
+   "Titán del humedal: capibara colosal de cuerpo de barril, con placas de piedra de río musgosas y una victoria regia gigante de borde rojo con flor en el lomo, espadañas, una cascada que cae de su frente y hombros, incisivos enormes de cincel, marcas de corriente azul brillante y ojos azules severos; ruge con agua salpicando"
+  ],
+  "en_desc": [
+   "Chubby teal baby capybara with a cream belly and square muzzle, wearing a lily pad with a pink water lily like a hat; sleepy closed-eye smile and floating bubbles",
+   "Adolescent capybara wading a river, teal fur with light-blue current swirls, a crest of flowing water along its back topped by a small giant water lily (Victoria) and cattails",
+   "Wetland titan: colossal barrel-bodied capybara with mossy river-stone plates and a giant red-rimmed Victoria water lily in bloom on its back, cattails, a waterfall pouring from its brow and shoulders, huge chisel incisors, glowing blue current markings and stern blue eyes; roars in splashing water"
+  ],
+  "motif": "Amazon/Pantanal wetland: giant Victoria water lily, cattails, river stones, waterfall currents",
+  "kind": "starter"
+ }
+]
