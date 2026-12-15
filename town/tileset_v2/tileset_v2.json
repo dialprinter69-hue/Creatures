@@ -1,0 +1,9 @@
+{
+ "image": "tileset_v2.png",
+ "tile_size": 16,
+ "columns": 32,
+ "count": 1333,
+ "extends": "assets/tiles/tileset.json",
+ "note": "Deduplicated ground atlas (grass variants, flower grass, dirt, cobble, plaza ring, water + foam shores, sandstone cliff faces in 2 heights with grass lips, waterfall, stone stairs, dirt ramp, tall grass, soil). Every path/water/cliff edge and corner that appears in Dawn Town is a baked tile, so no hard edges. Index = row*columns+col. Props/buildings are y-sorted sprites in props_v2.png.",
+ "palette": "data/palette.json (64 colors, unchanged)"
+}

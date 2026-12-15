@@ -1,0 +1,9 @@
+{
+ "image": "tileset_r1.png",
+ "tile_size": 16,
+ "columns": 32,
+ "count": 1025,
+ "extends": "town/tileset_v2/tileset_v2.json",
+ "note": "Deduplicated Route 1 ground atlas, same generator as Dawn Town v2 (grass, flower grass, dirt, cobble, rest-stop plaza ring, stream/pond shores, waterfalls, 2-height cliffs, low one-way ledges, stairs, milpa soil, 3 tall-grass types). grass_types.png = common/dark/4x orchid tall grass + fringe overlay. Props are y-sorted sprites in props_r1.png.",
+ "palette": "data/palette.json (64 colors, unchanged)"
+}

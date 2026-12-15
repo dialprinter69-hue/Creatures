@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cm0fmjrvftsnx"
+path="res://.godot/imported/creatures.fnt-fe6c26bb882b9b421c75ca473e609fde.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/creatures.fnt"
+dest_files=["res://.godot/imported/creatures.fnt-fe6c26bb882b9b421c75ca473e609fde.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

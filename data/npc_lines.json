@@ -1,0 +1,180 @@
+{
+  "Mom": {
+    "behavior": "stand",
+    "lines": [
+      "The garden is restless this morning. Even the soil feels awake.",
+      "If you head north you'll find Route 1. Stay out of the tall grass until you're ready.",
+      "Elder Xochi keeps talking about the jade ruin. I wish she wouldn't."
+    ]
+  },
+  "Neighbor Sol": {
+    "behavior": "stand",
+    "lines": [
+      "Race you to Route 1? My partner is already itching for a battle.",
+      "Don't poke around the cave until the professor says so."
+    ]
+  },
+  "Kid Tomás": {
+    "behavior": "wander",
+    "lines": [
+      "The laundry smells like rain. Mom says the cave breathes like that.",
+      "I'm not allowed on Route 1. The grass bites."
+    ]
+  },
+  "Fisher Rosa": {
+    "behavior": "stand",
+    "lines": [
+      "The pond's quiet. Fish won't rise until someone brings a rod.",
+      "A hiker told me Route 1's stream is better, if you can stand the grass."
+    ]
+  },
+  "Gardener": {
+    "behavior": "wander",
+    "lines": [
+      "These trees drop fruit toward the ruin, like they're pointing.",
+      "Mind the ledges if you wander north. You can jump down, not up."
+    ]
+  },
+  "Farmer": {
+    "behavior": "stand",
+    "lines": [
+      "The cart's for market day. Talk of the jade ruin spoils the fruit.",
+      "Route 1's shrine will patch you up. Doña Carmen never charges."
+    ]
+  },
+  "Vendor Lupe": {
+    "behavior": "stand",
+    "lines": [
+      "Sweet fruit, sour stories. The cave north of the chapel is sealed again.",
+      "Buy nothing, just don't step in the grass on your way to Route 1."
+    ]
+  },
+  "Vendor Chuy": {
+    "behavior": "stand",
+    "lines": [
+      "Teal cloth, best dye in town. A traveler traded it on Route 1.",
+      "They say the ruin hums at dusk. I sell cloth, not courage."
+    ]
+  },
+  "Vendor Ana": {
+    "behavior": "stand",
+    "lines": [
+      "Gold thread for the chapel banners. The bell-ringer swears the cave answers the bell.",
+      "Route 1 starts past the north street. You can't miss the dirt."
+    ]
+  },
+  "Kid": {
+    "behavior": "wander",
+    "lines": [
+      "The fountain bird isn't a bird. It's a creature, and it's winning.",
+      "My brother saw lights in the jade ruin. Mom says he dreams too loud."
+    ]
+  },
+  "Bell-ringer": {
+    "behavior": "turn",
+    "lines": [
+      "The bell is for dawn, and for keeping the cave quiet.",
+      "If you leave town, leave north. Route 1 is the only road that still holds."
+    ]
+  },
+  "Cantina owner": {
+    "behavior": "patrol",
+    "lines": [
+      "Sweep, sweep. Travelers from Route 1 track grass all over my terrace.",
+      "Nobody sober goes looking for the ruin. Have some water and stay in town."
+    ]
+  },
+  "Café regular": {
+    "behavior": "stand",
+    "lines": [
+      "I come here so I don't have to hear about the cave.",
+      "The coffee's fine. The stories about Route 1's trainers are better."
+    ]
+  },
+  "Nurse": {
+    "behavior": "stand",
+    "lines": [
+      "The clinic is open. Step inside if a Route 1 battle leaves you shaky.",
+      "We don't treat curses from the ruin. Try the professor for those."
+    ]
+  },
+  "Shopkeeper": {
+    "behavior": "patrol",
+    "lines": [
+      "Crates go here. The good supplies went north with a hiker.",
+      "People keep asking for a charm to clear brush. I don't stock fairy tales."
+    ]
+  },
+  "Elder Xochi": {
+    "behavior": "turn",
+    "lines": [
+      "The jade ruin remembers every name spoken inside it. Don't offer yours.",
+      "Before the ruin, there is the cave, and before the cave, Route 1. Walk in that order, or not at all."
+    ]
+  },
+  "Scientist": {
+    "behavior": "stand",
+    "lines": [
+      "The telescope won't show the cave. The cave is under us, not above.",
+      "Route 1's night grass reflects more light than it should. Write that down."
+    ]
+  },
+  "Prof. Ceiba": {
+    "behavior": "stand",
+    "lines": [
+      "Ah, a new partner. The creatures along Route 1 have been leaving the tall grass.",
+      "The cave stays shut until we understand the ruin. Look, don't pry.",
+      "Come inside the lab if you want the long version."
+    ]
+  },
+  "Hiker": {
+    "behavior": "turn",
+    "lines": [
+      "Route 1 looks gentle and isn't. Five trainers watch the path.",
+      "I turned back at a wall of brush. Something in the ruin can wait.",
+      "Jump the ledges south if you need the town in a hurry. You can't climb them."
+    ]
+  },
+  "Old man": {
+    "behavior": "stand",
+    "lines": [
+      "The pond used to reach the cave mouth. Now it just reflects the chapel.",
+      "North is Route 1. I walked it before the grass grew teeth."
+    ]
+  },
+  "Painter": {
+    "behavior": "wander",
+    "lines": [
+      "The mural loses a scale every night. I paint it back by morning.",
+      "I copied the ruin's jade from memory. The cave I left dark on purpose."
+    ]
+  },
+  "Doña Carmen": {
+    "behavior": "stand",
+    "lines": [
+      "dlg.carmen.1",
+      "dlg.carmen.2"
+    ]
+  },
+  "Fisher Ramón": {
+    "behavior": "stand",
+    "lines": [
+      "dlg.fisher.1",
+      "dlg.fisher.2"
+    ]
+  },
+  "Gate guard": {
+    "behavior": "stand",
+    "lines": [
+      "dlg.guard.1",
+      "dlg.guard.2"
+    ]
+  },
+  "Berry kid": {
+    "behavior": "wander",
+    "lines": [
+      "dlg.berry.1",
+      "dlg.berry.2"
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+keys,en,es
+ui.title,Creatures,Criaturas
+ui.tagline,Dawn breaks over a new journey.,Amanece un viaje nuevo.
+ui.new_game,New Game,Nueva partida
+ui.continue,Continue,Continuar
+ui.language,Language,Idioma
+ui.lang_en,English,English
+ui.lang_es,Español,Español
+ui.confirm_new,Start over? The saved journey will be replaced.,¿Empezar de nuevo? La partida guardada se reemplazará.
+ui.yes,Yes,Sí
+ui.no,No,No
+ui.no_save,No saved journey yet.,Todavía no hay partida.
+ui.controls,Arrows move   A confirm   B menu,Flechas mueven   A confirma   B menú
+ui.press_start,Press Start,Pulsa Start
+ui.options,Options,Opciones
+intro.prof1,Hello there! Glad to meet you.,¡Hola! Me alegra conocerte.
+intro.prof2,Welcome to the world of creatures! My name is Professor Solano.,¡Bienvenido al mundo de las criaturas! Me llamo profesor Solano.
+intro.prof3,"This world is inhabited by creatures. They live in the tall grass, the quiet water, and the old ruins.","Este mundo está habitado por criaturas. Viven en la hierba alta, el agua quieta y las ruinas antiguas."
+intro.prof4,People and creatures share this land. Some take them as partners. I study that bond.,Las personas y las criaturas comparten esta tierra. Algunos las toman como compañeras. Yo estudio ese vínculo.
+intro.prof5,Lately the creatures around Dawn Town have been restless. Route 1 has been especially loud.,Últimamente las criaturas de Pueblo Alba están inquietas. En la Ruta 1 se las oye más que nunca.
+intro.prof6,But first I need your name. What should I call you?,Pero antes necesito tu nombre. ¿Cómo debo llamarte?
+intro.name,Your name?,¿Tu nombre?
+intro.name_hint,Alex,Alex
+intro.confirm,So your name is %s?,¿Entonces te llamas %s?
+intro.ready,"%s! Your very own story is about to begin. Three partners are waiting. Choose with care.","¡%s! Tu propia historia está por empezar. Tres compañeros esperan. Elige con cuidado."
+intro.skip,B skips the introduction.,B salta la presentación.
+battle.what,What will %s do?,¿Qué hará %s?
+starter.title,Choose a partner,Elige un compañero
+starter.ask,Take %s?,¿Te llevas a %s?
+starter.back,Back,Volver
+starter.take,Take,Elegir
+starter.mosslet,Mossy sloth cub. Calm and stubborn.,Cría musgosa. Tranquila y terca.
+starter.xolspark,Hairless pup with a flame on its brow.,Cachorro sin pelo y llama en la frente.
+starter.capybub,Round pup, happiest beside the water.,Cachorro redondo, feliz junto al agua.
+starter.joined,%s joined you.,%s se unió a ti.
+dlg.elder.1,"Welcome to Dawn Town. I'm Alma. The tall grass past the south gate has been rustling all week.","Te doy la bienvenida a Pueblo Alba. Soy Alma. La hierba alta, pasado el portón sur, lleva días susurrando."
+dlg.elder.2,"If your partners grow tired, step into the spring and press A. The water mends them.","Si tus compañeros se cansan, entra al manantial y pulsa A. El agua los repone."
+dlg.elder.3,Take care of the one you chose. Everything out here is still growing.,Cuida al que elegiste. Todo lo que hay aquí sigue creciendo.
+dlg.kid.1,I saw a caterpillar with eyespots down its back. That's an Eyegrub.,Vi una oruga con ojos en el lomo. Es un Eyegrub.
+dlg.kid.2,"Wild creatures only jump out of the deep grass, not the short lawn.","Las criaturas salvajes solo salen de la hierba alta, no del césped corto."
+dlg.gardener.1,Short grass is for walking. The deep grass is where the small ones hide.,El césped corto es para caminar. En la hierba alta se esconden los pequeños.
+dlg.sol.1,I'm Sol. I watch the Alba Path. Weaken a creature before you offer a Lurepod.,Soy Sol. Cuido el Camino del Alba. Debilita a una criatura antes de ofrecerle una Vaina señuelo.
+dlg.sol.gift,"Here, take three Lurepods.","Toma, tres Vainas señuelo."
+dlg.hiker.1,"Eyegrub becomes Owlcoon if it sticks with the journey. Yours might change sooner than you think.","Eyegrub se vuelve Owlcoon si sigue el camino. El tuyo también puede cambiar antes de lo que crees."
+dlg.sign.town,Dawn Town. South gate: Alba Path.,Pueblo Alba. Portón sur: Camino del Alba.
+dlg.sign.route,Alba Path. Deep grass hides wild creatures.,Camino del Alba. La hierba alta esconde criaturas salvajes.
+dlg.sign.fog,The path sinks into fog. Turn back for now.,El camino se hunde en la niebla. Por ahora da la vuelta.
+dlg.spring,The spring is warm. Your party is restored.,El manantial está tibio. Tu equipo se ha recuperado.
+dlg.too_tired,Your partners are too tired to meet anyone. Rest at the spring.,Tus compañeros están demasiado cansados. Descansa en el manantial.
+menu.title,Menu,Menú
+menu.party,Party,Equipo
+menu.bag,Bag,Mochila
+menu.meadow,Meadow,Prado
+menu.save,Save,Guardar
+menu.close,Close,Cerrar
+menu.saved,Journey saved.,Partida guardada.
+menu.empty,There's nothing here.,Aquí no hay nada.
+menu.hp,HP,PS
+menu.lv,Lv,Nv
+menu.use,Use,Usar
+menu.withdraw,Withdraw,Sacar
+menu.party_full,The party is full.,El equipo está completo.
+menu.no_effect,It won't have any effect.,No tendrá ningún efecto.
+menu.which,Use it on whom?,¿A quién se lo das?
+menu.back,Back,Volver
+menu.x,x,×
+battle.wild,A wild %s appeared!,¡Un %s salvaje apareció!
+battle.fight,Fight,Luchar
+battle.bag,Bag,Mochila
+battle.party,Party,Equipo
+battle.run,Run,Huir
+battle.used,%s used %s!,¡%s usó %s!
+battle.super,It's super effective!,¡Es muy eficaz!
+battle.weak,It's not very effective...,No es muy eficaz...
+battle.immune,It doesn't affect %s...,No afecta a %s...
+battle.miss,It missed!,¡Falló!
+battle.crit,A critical hit!,¡Un golpe crítico!
+battle.fainted,%s fainted!,¡%s se debilitó!
+battle.xp,%s gained %d XP.,%s ganó %d PE.
+battle.levelup,%s grew to level %d!,¡%s subió al nivel %d!
+battle.caught,Gotcha! %s was caught!,¡Ya está! ¡Atrapaste a %s!
+battle.broke,Oh no! The creature broke free!,¡Oh, no! ¡La criatura se liberó!
+battle.throw,You used a Lurepod!,¡Usaste una Vaina señuelo!
+battle.fled,Got away safely!,¡Escapaste sin problemas!
+battle.no_flee,Can't escape!,¡No se puede huir!
+battle.sent_meadow,%s was sent to the Meadow.,%s fue al Prado.
+battle.blackout,You blacked out and were rushed to the spring in Dawn Town...,Te debilitaste y te llevaron a toda prisa al manantial de Pueblo Alba...
+battle.atk_up,%s's attack rose!,¡El ataque de %s subió!
+battle.def_up,%s's defense rose!,¡La defensa de %s subió!
+battle.spe_up,%s's speed rose!,¡La velocidad de %s subió!
+battle.stat_fail,It won't go any higher!,¡No puede subir más!
+battle.switch,Switch,Cambiar
+battle.come_back,"%s, that's enough! Come back!","¡%s, ya basta! ¡Regresa!"
+battle.go,Go! %s!,¡Adelante, %s!
+battle.learn,%s wants to learn %s.,%s quiere aprender %s.
+battle.learned,%s learned %s!,%s aprendió %s!
+battle.give_up,Keep old moves,Conservar los de antes
+battle.which_move,Which move should be forgotten?,¿Qué movimiento olvida?
+battle.no_pp,There's no PP left for this move!,¡No quedan PP para ese movimiento!
+battle.pick_move,Which move?,¿Qué movimiento?
+evo.what,What? %s is changing!,¿Qué? ¡%s está cambiando!
+evo.became,%s became %s!,¡%s se convirtió en %s!
+type.line,Type,Tipo
+menu.box,Box,Caja
+menu.store,Store,Guardar
+menu.deposit,Deposit,Dejar
+menu.relearn,Relearn,Reaprender
+menu.summary,Summary,Resumen
+menu.learned,Relearned %s.,Reaprendiste %s.
+menu.which_move,Replace which move?,¿Qué movimiento reemplazas?
+opt.text,Text,Texto
+opt.battle,Battle,Combate
+opt.run,Auto-run,Auto-correr
+opt.exp,EXP share,Reparto EXP
+opt.pad,Pad,Cruz
+opt.size,Pad size,Tamaño
+opt.opacity,Opacity,Opacidad
+opt.on,On,Sí
+opt.off,Off,No
+opt.fixed,Fixed,Fija
+opt.float,Floating,Flotante
+opt.left,Left,Izquierda
+opt.right,Right,Derecha
+opt.speed_slow,Slow,Lenta
+opt.speed_mid,Normal,Normal
+opt.speed_fast,Fast,Rápida
+opt.speed_instant,Instant,Instantáneo
+battle.no_run,No running from this battle.,No puedes huir de este combate.
+battle.trainer,%s wants to battle!,¡%s quiere combatir!
+battle.sent,%s sent out %s.,%s envió a %s.
+battle.defeated,You defeated %s.,Derrotaste a %s.
+field.locked,It's locked.,Está cerrado.
+field.gate,A thicket blocks the way. A Machete Charm could clear it.,Un matorral bloquea el paso. Un amuleto machete podría abrirlo.
+field.surf,The water is deep and blue. A Surf Charm is needed to cross.,El agua es profunda y azul. Hace falta un amuleto surf para cruzarla.
+field.rod,An Old Rod would work in this spot.,Una caña vieja serviría en este lugar.
+field.got,You found %s.,Encontraste %s.
+field.heal,Your party was healed.,Tu equipo se recuperó.
+field.tip_grass,Tall grass can hide a wild creature.,La hierba alta puede esconder una criatura.
+field.tip_ledge,You can jump down a ledge. You can't climb back up.,Puedes saltar una cornisa hacia abajo. No se puede trepar de vuelta.
+field.tip_door,Stand in a doorway and step forward to go inside.,Ponte en una puerta y da un paso para entrar.
+field.boulder,A boulder blocks the cave.,Una roca bloquea la cueva.
+field.ruin,The jade ruin is sealed.,La ruina de jade está sellada.
+field.dawn_door,The charm stirs, but the jade door only opens at dawn.,El amuleto vibra, pero la puerta de jade solo se abre al alba.
+field.route2,The road north is closed for now.,El camino al norte sigue cerrado.
+obj.route,North to Route 1,Al norte: Ruta 1
+obj.trainers,Trainers on Route 1,Entrenadores en la Ruta 1
+obj.north,The north gate is shut,El portón norte está cerrado
+dlg.mom.1,"Good morning! Professor Solano called. He's waiting at the lab, up on the lookout.","¡Buenos días! Llamó el profesor Solano. Te espera en el laboratorio, arriba del mirador."
+dlg.mom.2,Take the stone stairs past the plaza. You can't miss the dome.,"Sube las escaleras de piedra, más allá de la plaza. El domo no tiene pérdida."
+dlg.rival.1,There you are! I'm claiming my partner first.,¡Ahí estás! Yo voy a elegir a mi compañero primero.
+dlg.rival.2,Race you to Route 1. The loser buys the churros.,¡A ver quién llega antes a la Ruta 1! El que pierda paga los churros.
+dlg.tomas.1,Shh! I'm hiding from my sister behind the laundry.,¡Shhh! Me escondo de mi hermana detrás de la ropa tendida.
+dlg.tomas.2,There's a path behind the houses. Grown-ups never go back there.,Hay un camino detrás de las casas. Los grandes nunca pasan por ahí.
+dlg.rosa.1,The pond is calm today. Capybub like to hide in the reeds.,Hoy el estanque está en calma. A los Capybub les gusta esconderse entre los juncos.
+dlg.rosa.2,Come back after Route 1. I'll teach you an old fisher's knot.,Vuelve después de la Ruta 1. Te enseñaré un nudo de pescador.
+dlg.beto.1,These oranges are sweetest at dawn.,Estas naranjas están más dulces al amanecer.
+dlg.beto.2,"Mind the ledge. You can hop down, but you can't climb back up.","Cuidado con la cornisa. Puedes saltar hacia abajo, pero no trepar de vuelta."
+dlg.nico.1,Creatures nap under my trees all afternoon. I let them. They keep the pests away.,Las criaturas duermen bajo mis árboles toda la tarde. Las dejo. Así no entran las plagas.
+dlg.lupe.1,"Mango! Papaya! Prickly pear! Fruit for you, and fruit for your partner!",¡Mango! ¡Papaya! ¡Tuna! Fruta para ti y fruta para tu compañero.
+dlg.lupe.2,My grandmother swears the old stones to the west hum at night.,Mi abuela jura que las piedras viejas del oeste cantan de noche.
+dlg.chuy.1,"Chili-lime corn! ...All right, it's fruit today. Corn is on Sundays.","¡Elote con chile y limón! ...Bueno, hoy hay fruta. El elote es los domingos."
+dlg.chuy.2,That cave behind the clinic is plugged by a boulder. You'd need a strong partner to shove it.,La cueva detrás de la clínica está tapada por una roca. Haría falta un compañero muy fuerte para moverla.
+dlg.ana.1,The papel picado is up for the Festival of First Light!,¡Ya colgamos el papel picado para la Fiesta de la Primera Luz!
+dlg.ana.2,"Every flag is cut by hand. Look, but don't touch.","Cada bandera está cortada a mano. Se mira, no se toca."
+dlg.paloma.1,A Mockling keeps stealing my bread!,¡Un Mockling no deja de robarme el pan!
+dlg.paloma.2,Toss a coin in the fountain and Sunquetzal hears your wish. That's what Grandma says.,Echa una moneda a la fuente y Sunquetzal escucha tu deseo. Eso dice la abuela.
+dlg.bell.1,"I ring the bell at first light, as my father did, and his father before him.","Toco la campana al primer rayo, como mi padre, y el padre de mi padre."
+dlg.bell.2,"The best view in town is the bell tower. Well... after the lab, I suppose.","La mejor vista del pueblo es el campanario. Bueno... después del laboratorio, supongo."
+dlg.marta.1,"Welcome to La Aurora! Hot chocolate, café de olla, and pan dulce.","¡Bienvenido a La Aurora! Chocolate caliente, café de olla y pan dulce."
+dlg.marta.2,Trainers come back from Route 1 half starved. Bring your appetite.,Los entrenadores vuelven de la Ruta 1 con un hambre de lobos. Ven con apetito.
+dlg.lalo.1,"Ay, ay, ay... Oh! Would you like a song for luck?","Ay, ay, ay... ¡Ah! ¿Quieres una canción para la suerte?"
+dlg.lalo.2,The old songs tell of a golden serpent-bird. Funny... the ruins say the same thing.,Las canciones viejas hablan de un ave-serpiente de oro. Qué curioso... las ruinas dicen lo mismo.
+dlg.ines.1,"The clinic never closes. We'll heal your team, free of charge.","La clínica nunca cierra. Curamos a tu equipo, y no cobramos."
+dlg.ines.2,Please bring them back from Route 1 before they faint.,"Tráelos de la Ruta 1 antes de que se debiliten, por favor."
+dlg.pepe.1,"Capture orbs arrive on Thursday. Today is Monday, so... Potions!","Las vainas de captura llegan el jueves. Hoy es lunes, así que... ¡Pociones!"
+dlg.pepe.2,The tall grass to the north is full of wild creatures. Stock up before you go.,La hierba alta del norte está llena de criaturas salvajes. Abastécete antes de ir.
+dlg.xochi.1,That jade door was sealed before this town even had a name.,Esa puerta de jade ya estaba sellada antes de que el pueblo tuviera nombre.
+dlg.xochi.2,They say it opens for someone who carries the light of dawn. Bah. Legends.,Dicen que se abre para quien lleve la luz del alba. Bah. Leyendas.
+dlg.xochi.3,"...Still, I bring marigolds every morning. Just in case.","...Aun así, traigo cempasúchil cada mañana. Por si acaso."
+dlg.vero.1,Clear skies tonight! The professor wants readings on the stars.,¡Cielo despejado esta noche! El profesor quiere datos de las estrellas.
+dlg.vero.2,From up here you can see the tall grass on Route 1. That's where the wild ones roam.,Desde aquí se ve la hierba alta de la Ruta 1. Ahí andan las salvajes.
+dlg.ceiba.1,"Ah, there you are! Come inside. Your first partner is waiting.","¡Ah, ahí estás! Pasa. Tu primer compañero te está esperando."
+dlg.bruno.1,Heading onto Route 1? Wild creatures leap out of the tall grass!,¿Vas a la Ruta 1? ¡Las criaturas salvajes saltan de la hierba alta!
+dlg.bruno.2,"No partner, no passage. Those are the rules, kid.","Sin compañero no hay paso. Son las reglas, chico."
+dlg.abuela.1,Sit with me a while. The pond remembers everything.,Siéntate un rato conmigo. El estanque lo recuerda todo.
+dlg.abuela.2,"When I was a girl, a golden light flew over the ruins at every dawn.","Cuando yo era niña, una luz dorada cruzaba las ruinas cada amanecer."
+dlg.frida.1,Hold still! ...Oh. You're not my model.,¡Quieto! ...Ah. Tú no eres mi modelo.
+dlg.frida.2,I'm painting the legend of Sunquetzal on this wall. It needs more gold.,Estoy pintando la leyenda de Sunquetzal en este muro. Le falta oro.
+dlg.pablo,Hey! My Cavylet has been training all morning. Let's battle!,¡Oye! Mi Cavylet lleva toda la mañana entrenando. ¡A combatir!
+dlg.marisol,"Watch your step! Battle me, not my flowers.","¡Mira dónde pisas! Combate conmigo, no con mis flores."
+dlg.diego,Eyegrubs love this meadow. Want to meet mine?,A los Eyegrub les encanta este prado. ¿Quieres conocer al mío?
+dlg.teodoro,These hills built my legs and my Embossum. Ready?,"Estas lomas me hicieron las piernas, y a mi Embossum también. ¿Listo?"
+dlg.twins,Two of us. Think you can keep up?,Somos dos. ¿Crees que puedes seguirnos el paso?
+dlg.carmen.1,"Rest here. The shrine asks for nothing, and your partners will be whole again.","Descansa aquí. El santuario no pide nada, y tus compañeros quedarán como nuevos."
+dlg.carmen.2,Route 1 grows wilder north of the meadow. Town is back to the south.,La Ruta 1 se pone más brava al norte del prado. El pueblo queda al sur.
+dlg.fisher.1,This dock wants an old rod and a patient hand. I don't lend mine yet.,Este muelle pide una caña vieja y mano paciente. La mía todavía no la presto.
+dlg.fisher.2,The stream keeps talking about the cave. I pretend it's only water.,El arroyo no deja de hablar de la cueva. Yo hago como que solo es agua.
+dlg.guard.1,Route 2 stays shut. Professor Solano still has an errand on this road.,La Ruta 2 sigue cerrada. El profesor Solano aún tiene un encargo en este camino.
+dlg.guard.2,"If the ruin is what you're after, it isn't through this gate.","Si buscas la ruina, no es por esta puerta."
+dlg.berry.1,"The berry bed likes the shrine's shade. One sunberry a day, if they ripen.","El huerto de bayas quiere la sombra del santuario. Una baya de sol al día, si maduran."
+dlg.berry.2,Trainers keep stomping the grass. The meadow grows them meaner.,Los entrenadores no dejan de pisar la hierba. El prado los pone más bravos.

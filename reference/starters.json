@@ -1,0 +1,110 @@
+[
+ {
+  "file": "starter-planta",
+  "sheet": "mosslet",
+  "nums": [
+   1,
+   2,
+   3
+  ],
+  "names": [
+   "Musgolín",
+   "Perezeiba",
+   "Ceibatitán"
+  ],
+  "en": [
+   "Mosslet",
+   "Slothbloom",
+   "Canopoth"
+  ],
+  "types": [
+   "Planta",
+   "Planta",
+   "Planta/Tierra"
+  ],
+  "es_desc": [
+   "Cría de perezoso redonda de musgo esponjoso, máscara crema con rayas café, ojos enormes y brillantes, brote de dos hojas en la cabeza; abraza una semilla de jade tallada con un glifo en espiral que brilla",
+   "Perezoso joven a cuatro patas con melena de musgo y lianas, antebrazos de corteza con discos de jade incrustados y glifos mayas verdes brillantes, garras curvas color crema y un arbolito de ceiba con orquídea rosa en el lomo; sonrisa confiada",
+   "Perezoso gigante colosal (tipo megaterio) a cuatro patas, guardián de templo de la selva: copa de ceiba florecida y lianas en el lomo, armadura de corteza con losas de jade tallado y glifos que brillan, placa-corona de jade en la frente, garras enormes de cristal de jade, raíces colgando; ceño fruncido y ojos de jade feroces"
+  ],
+  "en_desc": [
+   "Tiny round baby sloth of fluffy moss, cream mask with brown eye stripes, huge sparkly eyes and a two-leaf sprout; hugs a carved jade seed with a softly glowing spiral glyph",
+   "Adolescent sloth on all fours with a moss-and-vine mane, bark forearms inlaid with jade discs bearing glowing Maya-style glyphs, hooked cream claws and a ceiba sapling with a pink orchid on its back; confident smirk",
+   "Colossal Megatherium-like ground sloth, a jungle temple guardian: flowering ceiba canopy and lianas on its back, bark armor set with carved glowing jade glyph slabs, a jade crown plate on its brow, huge jade-crystal claws and trailing roots; furrowed brow, fierce jade eyes"
+  ],
+  "motif": "Living moss + carved Mesoamerican jade with glowing glyphs (ceiba temple guardian)",
+  "kind": "starter"
+ },
+ {
+  "file": "starter-fuego",
+  "sheet": "xolspark",
+  "nums": [
+   4,
+   5,
+   6
+  ],
+  "names": [
+   "Xolchispa",
+   "Xolcán",
+   "Xolcatl"
+  ],
+  "en": [
+   "Xolspark",
+   "Xolblaze",
+   "Xolwraith"
+  ],
+  "types": [
+   "Fuego",
+   "Fuego",
+   "Fuego/Fantasma"
+  ],
+  "es_desc": [
+   "Cachorro de xoloitzcuintle gris pizarra sin pelo, orejas enormes, penacho de llama en la frente y brasa en la cola; en pose de salto juguetón",
+   "Perro alto y esbelto con melena de fuego naranja ondeando y líneas rituales incandescentes por todo el cuerpo; corre y salta",
+   "Perro imponente con máscara de calavera blanca, placas de hueso en el lomo, llamas turquesa y naranja, ojos huecos brillantes; aúlla"
+  ],
+  "en_desc": [
+   "Slate-gray hairless Xolo puppy with huge ears, a flame tuft on its forehead and an ember tail; playful leaping pose",
+   "Tall, lean dog with a waving orange fire mane and glowing ritual lines all over its body; running and leaping",
+   "Imposing hound with a white skull mask, bone plates on its back, turquoise and orange flames and hollow glowing eyes; howling"
+  ],
+  "motif": "Xoloitzcuintli soul-guide: glowing ritual lines, ember mane, bone skull mask and turquoise spirit fire (pre-premium design, restored by owner choice)",
+  "kind": "starter"
+ },
+ {
+  "file": "starter-agua",
+  "sheet": "capybub",
+  "nums": [
+   7,
+   8,
+   9
+  ],
+  "names": [
+   "Capichapo",
+   "Capirrío",
+   "Capiguazú"
+  ],
+  "en": [
+   "Capybub",
+   "Capyrill",
+   "Capycascade"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Roca"
+  ],
+  "es_desc": [
+   "Cría de capibara regordeta azul verdosa con hocico y panza crema, penacho de juncos verdes con gotas de rocío en la cabeza, mejillas rosadas, ojos brillantes y burbujas iridiscentes flotando, una sobre la nariz",
+   "Capibara ágil azul verdoso con grandes orejas-aleta azules translúcidas, melena azul, tatuajes de espirales de corriente que brillan en cian y una cinta de agua que lo rodea salpicando gotas",
+   "Bestia capibara masiva con el lomo acorazado de grandes piedras de río gastadas con musgo en las grietas, patas con placas de piedra y garras oscuras, una melena de cascada rugiente con espuma, largos colmillos de marfil como de morsa, cicatrices de batalla y un ojo azul feroz; pisa y salpica agua"
+  ],
+  "en_desc": [
+   "Chubby teal baby capybara with a cream muzzle and belly, a tuft of green reeds with dewdrops on its head, rosy cheeks, shiny eyes and iridescent bubbles floating around it, one on its nose",
+   "Agile teal capybara with large translucent blue fin-ears, a blue mane, faintly glowing cyan spiral current tattoos and a ribbon of water circling it, flicking droplets",
+   "Massive capybara beast with its back armored in big weathered river-stone plates with moss in the cracks, stone-plated legs with dark claws, a roaring foaming waterfall mane, long walrus-like ivory tusks, battle scars and a fierce blue eye; stomps in splashing water"
+  ],
+  "motif": "Original Capybub design, premium pass: river capybara with reed tuft and bubbles, fin-ears and spiral current tattoos, and a river-stone-armored waterfall-maned titan",
+  "kind": "starter"
+ }
+]

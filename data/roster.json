@@ -1,0 +1,6 @@
+{
+  "design_count": 211,
+  "design_source": "reference/names.json",
+  "stages": "Every non-legendary has 3 stages. Legendaries are a single stage.",
+  "playable_stats": "data/creatures.json is the implemented subset that already has battle stats (100 species, including the vertical slice). The concept sheets in concept-art/ cover the full 211 design roster, including three-stage lines 173-211. Dribbit, Squallop, and Tlalodon are wild concept line 209-211 and are not in the playable encounters. New species do not need stats until they appear in a playable encounter."
+}

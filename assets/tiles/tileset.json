@@ -1,0 +1,23 @@
+{
+  "file": "tileset.png",
+  "tile_size": 16,
+  "columns": 16,
+  "index": {
+    "meadow": 0,
+    "path": 1,
+    "tall_grass": 2,
+    "water": 3,
+    "tree": 4,
+    "flower": 5,
+    "roof": 6,
+    "wall": 7,
+    "door": 8,
+    "fence": 9,
+    "cliff": 10,
+    "spring": 11,
+    "sign": 12,
+    "fountain_rim": 13,
+    "tall_grass_alt": 14,
+    "path_alt": 15
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "image": "tileset_v3.png",
+ "tile_size": 16,
+ "columns": 32,
+ "count": 2351,
+ "extends": "assets/tiles/tileset.json",
+ "note": "Baked frame-0 ground: grass, flower grass, dirt, cobble, plaza ring, water+foam shores, Worley-boulder sandstone cliffs (24px mid / 32px top) with overhanging grass lips and foot rubble, waterfalls, stone stairs, dirt ramps, tall grass, soil, and baked drop shadows of props. Every edge/corner used is its own tile. Animated tiles override water/waterfall cells at runtime (see anim/). Index = row*columns+col.",
+ "palette": "data/palette.json (64 colors, unchanged)"
+}

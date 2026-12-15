@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "lurepod",
+      "name_en": "Lurepod",
+      "name_es": "Vaina señuelo",
+      "kind": "catch",
+      "desc_en": "A pod that befriends a weakened creature.",
+      "desc_es": "Una vaina que se hace amiga de una criatura debilitada."
+    },
+    {
+      "id": "tonic",
+      "name_en": "Berry Tonic",
+      "name_es": "Tónico de baya",
+      "kind": "heal",
+      "amount": 20,
+      "desc_en": "Restores 20 HP to one partner.",
+      "desc_es": "Restaura 20 PS a un compañero."
+    }
+  ]
+}

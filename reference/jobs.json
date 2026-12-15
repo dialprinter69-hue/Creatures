@@ -1,0 +1,2173 @@
+[
+ {
+  "file": "010-012-line-orugin",
+  "sheet": "orugin",
+  "art": 4,
+  "nums": [
+   10,
+   11,
+   12
+  ],
+  "names": [
+   "Orugín",
+   "Capullón",
+   "Lechuzalas"
+  ],
+  "en": [
+   "Eyegrub",
+   "Owlcoon",
+   "Strixmoth"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho",
+   "Bicho/Volador"
+  ],
+  "es_desc": [
+   "Oruga regordeta verde oliva con manchas en forma de ojo en el lomo y ojos grandes; saluda con las patitas delanteras",
+   "Crisálida de corteza agrietada que cuelga de una rama; dos ojos azules brillantes se abren y asoman antenitas",
+   "Gran polilla peluda de antenas plumosas, alas anchas con enormes ojos azules y amarillos, polvillo brillante; alas abiertas con dramatismo"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "013-015-line-cuernin",
+  "sheet": "cuernin",
+  "art": 5,
+  "nums": [
+   13,
+   14,
+   15
+  ],
+  "names": [
+   "Cuernín",
+   "Cuernazo",
+   "Hércoruz"
+  ],
+  "en": [
+   "Grubhorn",
+   "Rhinoshell",
+   "Herculord"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho",
+   "Bicho/Lucha"
+  ],
+  "es_desc": [
+   "Larva blanca regordeta en forma de C con cabeza café, un cuernito diminuto y ojos grandes; rueda dormilona",
+   "Escarabajo rinoceronte verde oscuro brillante, con un cuerno al frente y rayas doradas en el caparazón; embiste con seis patas",
+   "Escarabajo Hércules gigante de coraza negra con vetas rojas brillantes, dos enormes cuernos dorados que se cierran como tenazas y ojos rojos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "016-018-line-cucuglow",
+  "sheet": "cucuglow",
+  "art": 6,
+  "nums": [
+   16,
+   17,
+   18
+  ],
+  "names": [
+   "Cocuyín",
+   "Cocuhaz",
+   "Cocuyante"
+  ],
+  "en": [
+   "Cucuglow",
+   "Cucubeam",
+   "Cucuvolt"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho",
+   "Bicho/Eléctrico"
+  ],
+  "es_desc": [
+   "Escarabajo diminuto, redondo y negro con dos faroles verdes brillantes en el tórax y ojos curiosos",
+   "Escarabajo mediano negro con faroles verdes en el tórax, antenas rizadas que chisporrotean y patas de insecto firmes; apunta un haz de luz con los ojos",
+   "Gran escarabajo acorazado con bandas de luz verde azulada, antenas en espiral, arcos eléctricos entre los cuernos y alas abiertas que brillan"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "019-021-line-hopsprout",
+  "sheet": "hopsprout",
+  "art": 7,
+  "nums": [
+   19,
+   20,
+   21
+  ],
+  "names": [
+   "Chapulete",
+   "Chapusalto",
+   "Chapuleón"
+  ],
+  "en": [
+   "Hopsprout",
+   "Cornhopper",
+   "Cornleaper"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho",
+   "Bicho/Planta"
+  ],
+  "es_desc": [
+   "Saltamontes joven rojizo a medio brinco, con patas traseras enormes, ojos brillantes y un brotecito verde en la cabeza",
+   "Saltamontes color maíz con alas de hoja de milpa, patas traseras fuertes de resorte y mandíbulas afiladas; listo para dar un gran salto",
+   "Gigantesco chapulín de cuerpo horizontal con alas como hojas de maíz, patas traseras dentadas como guadañas y ojos amarillos brillantes; salta"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "022-024-line-sandsting",
+  "sheet": "sandsting",
+  "art": 8,
+  "nums": [
+   22,
+   23,
+   24
+  ],
+  "names": [
+   "Alacrín",
+   "Alacrarena",
+   "Alacrayo"
+  ],
+  "en": [
+   "Sandsting",
+   "Dunesting",
+   "Boltsting"
+  ],
+  "types": [
+   "Bicho/Veneno",
+   "Bicho/Veneno",
+   "Bicho/Veneno"
+  ],
+  "es_desc": [
+   "Cría de alacrán color arena con la punta del aguijón rosa enroscada, ojos grandes y pinzas en alto",
+   "Alacrán mediano de caparazón violeta y ámbar con pinzas anchas y aguijón curvo que gotea veneno; avanza con la cola en alto",
+   "Enorme alacrán acorazado negro violáceo con pinzas gigantes y aguijón en forma de rayo que chisporrotea, veneno goteando y ojos violeta"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "025-027-line-orchilet",
+  "sheet": "orchilet",
+  "art": 9,
+  "nums": [
+   25,
+   26,
+   27
+  ],
+  "names": [
+   "Orquidín",
+   "Orquimantis",
+   "Orquirreina"
+  ],
+  "en": [
+   "Orchilet",
+   "Orchimantis",
+   "Orchiregal"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho/Planta",
+   "Bicho/Planta"
+  ],
+  "es_desc": [
+   "Ninfa de mantis rosa y blanca con patas en forma de pétalo, ojos enormes y brillantes y garras de hoz pequeñas",
+   "Mantis magenta y blanca con patas de pétalo, patas delanteras de hoz levantadas y una flor en la cabeza; espera inmóvil",
+   "Mantis regia, alta y feroz, de alas de pétalo morado y blanco como capa, corona de estambres dorados y garras de hoz afiladas; ojos esmeralda"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "028-030-line-mockling",
+  "sheet": "mockling",
+  "art": 10,
+  "nums": [
+   28,
+   29,
+   30
+  ],
+  "names": [
+   "Cenzonito",
+   "Cenzontle",
+   "Cenzonlira"
+  ],
+  "en": [
+   "Mockling",
+   "Warblefan",
+   "Mocklyre"
+  ],
+  "types": [
+   "Normal/Volador",
+   "Normal/Volador",
+   "Normal/Volador"
+  ],
+  "es_desc": [
+   "Pajarito sinsonte redondo gris y crema con ojos grandes; canta con el pico abierto",
+   "Sinsonte esbelto con cresta de abanico abierta y cola alzada; canta con orgullo",
+   "Ave imponente con cola que forma claramente una lira: dos plumas curvas como brazos de lira y cuerdas plateadas; pecho inflado sobre una roca"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "031-033-line-hummlet",
+  "sheet": "hummlet",
+  "art": 11,
+  "nums": [
+   31,
+   32,
+   33
+  ],
+  "names": [
+   "Chupín",
+   "Chupaflor",
+   "Chuparrosa"
+  ],
+  "en": [
+   "Hummlet",
+   "Buzzbloom",
+   "Petalhum"
+  ],
+  "types": [
+   "Volador",
+   "Volador",
+   "Volador/Planta"
+  ],
+  "es_desc": [
+   "Colibrí diminuto, redondo y verde esmeralda con garganta fucsia, alas borrosas y ojos grandes; flota en el aire",
+   "Colibrí esmeralda de pecho magenta y cola de pétalos rojos que zumba en pleno vuelo con el pico largo apuntando al frente",
+   "Gran colibrí en picada con pico largo y afilado, cola de pétalos rojos de hibisco con espinas, plumaje iridiscente y garras"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "034-036-line-hootlet",
+  "sheet": "hootlet",
+  "art": 12,
+  "nums": [
+   34,
+   35,
+   36
+  ],
+  "names": [
+   "Tecolín",
+   "Tecoluna",
+   "Tecolote"
+  ],
+  "en": [
+   "Hootlet",
+   "Duskhoot",
+   "Omenowl"
+  ],
+  "types": [
+   "Normal/Volador",
+   "Normal/Volador",
+   "Volador/Siniestro"
+  ],
+  "es_desc": [
+   "Búho pequeño y esponjoso color café con cejas blancas, ojos enormes y la cabeza ladeada",
+   "Búho pardo oscuro de ojos amarillos penetrantes, alas moradas abiertas y marcas en forma de cruz en el plumaje; acecha al anochecer",
+   "Gran búho gris morado con cuernos de plumas, alas abiertas, ojos amarillos brillantes y fijos, marcas pálidas en las plumas y garras afiladas"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "037-039-line-cavylet",
+  "sheet": "cavylet",
+  "art": 13,
+  "nums": [
+   37,
+   38,
+   39
+  ],
+  "names": [
+   "Cuyín",
+   "Cuyardo",
+   "Cuyorán"
+  ],
+  "en": [
+   "Cavylet",
+   "Cavybrawl",
+   "Cavymane"
+  ],
+  "types": [
+   "Normal",
+   "Normal",
+   "Normal"
+  ],
+  "es_desc": [
+   "Cuyo redondo naranja y crema con remolinos de pelo, ojos brillantes y una sonrisa traviesa; levanta una patita",
+   "Cuy robusto y naranja con púas de metal en un hombro, cicatrices y bigotes tiesos; sale a pelear con los dientes por delante",
+   "Cuyo feroz con melena de pelo largo ondulado naranja, placas óseas en los hombros, cicatrices y rugido"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "040-042-line-gophlet",
+  "sheet": "gophlet",
+  "art": 14,
+  "nums": [
+   40,
+   41,
+   42
+  ],
+  "names": [
+   "Tuzín",
+   "Tuzacavo",
+   "Tuzatera"
+  ],
+  "en": [
+   "Gophlet",
+   "Pitgoph",
+   "Quarrygoph"
+  ],
+  "types": [
+   "Tierra",
+   "Tierra",
+   "Tierra"
+  ],
+  "es_desc": [
+   "Tuza pequeña asomándose de un montículo de tierra, con dientes de conejo, garras enormes y mejillas manchadas",
+   "Tuza con casco de piedra, garras de excavar y un montón de tierra tras ella; muerde con ganas y cava a toda prisa",
+   "Tuza gigante que embiste con garras de pala, casco de roca dentado, placas de piedra en el lomo, cicatrices y ojos rojos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "043-045-line-embossum",
+  "sheet": "embossum",
+  "art": 15,
+  "nums": [
+   43,
+   44,
+   45
+  ],
+  "names": [
+   "Tlacuachín",
+   "Tlacuabrasa",
+   "Tlacuafuego"
+  ],
+  "en": [
+   "Embossum",
+   "Cinderossum",
+   "Pyrossum"
+  ],
+  "types": [
+   "Normal",
+   "Normal/Fuego",
+   "Normal/Fuego"
+  ],
+  "es_desc": [
+   "Zarigüeya rosada y gris, pequeña, asomándose de pie con la cola enroscada y la punta encendida como brasa",
+   "Tlacuache pardo erizado con la cola pelada al rojo vivo y brasas saltando de sus pelos; enseña los dientes en pose de amenaza",
+   "Zarigüeya acorazada gris ceniza con placas, cola envuelta en llamas, fuego en el lomo, colmillos y mirada naranja"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "046-048-line-zapchi",
+  "sheet": "zapchi",
+  "art": 16,
+  "nums": [
+   46,
+   47,
+   48
+  ],
+  "names": [
+   "Chinchín",
+   "Chinchispa",
+   "Chinchirayo"
+  ],
+  "en": [
+   "Zapchi",
+   "Zapchilla",
+   "Stormchilla"
+  ],
+  "types": [
+   "Eléctrico",
+   "Eléctrico",
+   "Eléctrico"
+  ],
+  "es_desc": [
+   "Chinchilla bebé redonda gris plateado con tinte lavanda, mejillas celestes, ojos enormes y una chispa en la cola",
+   "Chinchilla saltarina gris con mejillas azul eléctrico, orejas redondas y cola en zigzag que lanza chispas",
+   "Gran chinchilla feroz de pelaje plateado y cresta de rayos azules, cola gigante en forma de rayo, aura de tormenta y ojos azul eléctrico"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "049-050-line-coatling",
+  "sheet": "coatA",
+  "art": 17,
+  "nums": [
+   49,
+   50
+  ],
+  "names": [
+   "Coatín",
+   "Coatirrante"
+  ],
+  "en": [
+   "Coatling",
+   "Coatrover"
+  ],
+  "types": [
+   "Normal",
+   "Normal"
+  ],
+  "es_desc": [
+   "Coatí café con cola anillada, hocico largo y flexible, ojos curiosos; forma base de todas las ramas",
+   "Coatí robusto de pelaje pardo, cola larga anillada, hocico largo y flexible y garras fuertes para escarbar; olfatea el terreno"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "051-053-line-coatiflame",
+  "sheet": "coatB",
+  "art": 18,
+  "nums": [
+   51,
+   52,
+   53
+  ],
+  "names": [
+   "Coatibrasa",
+   "Coatirrío",
+   "Coatiflor"
+  ],
+  "en": [
+   "Coatiflame",
+   "Coatiwave",
+   "Coatibloom"
+  ],
+  "types": [
+   "Fuego",
+   "Agua",
+   "Planta"
+  ],
+  "es_desc": [
+   "Coatí rojo y musculoso con la cola anillada en llamas, brasas saltando del pelaje, garras largas y colmillos a la vista",
+   "Coatí azul ágil con la cola alzada como una ola con espuma, aletas en la cola y garras largas; el pelaje brilla mojado",
+   "Coatí verde con espinas de hoja en el lomo, una gran flor violeta abierta en la punta de la cola y zarcillos como látigos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "054-055-line-coatifrost",
+  "sheet": "coatC",
+  "art": 19,
+  "nums": [
+   54,
+   55
+  ],
+  "names": [
+   "Coatiescarcha",
+   "Coatiluna"
+  ],
+  "en": [
+   "Coatifrost",
+   "Coatimoon"
+  ],
+  "types": [
+   "Hielo",
+   "Siniestro"
+  ],
+  "es_desc": [
+   "Coatí blanco azulado con cresta de cristales de hielo en el lomo, cola anillada de hielo y colmillos de escarcha; exhala vaho helado",
+   "Coatí morado oscuro con estrellas y una luna creciente en el pelaje, anillos de la cola amarillo lunar y ojos plateados; acecha en las sombras"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "056-058-line-alpafluff",
+  "sheet": "alpafluff",
+  "art": 20,
+  "nums": [
+   56,
+   57,
+   58
+  ],
+  "names": [
+   "Alpaquín",
+   "Alpanieve",
+   "Alpacumbre"
+  ],
+  "en": [
+   "Alpafluff",
+   "Alpasleet",
+   "Alpafrost"
+  ],
+  "types": [
+   "Normal/Hielo",
+   "Hielo",
+   "Hielo"
+  ],
+  "es_desc": [
+   "Cría de alpaca blanca y esponjosa con un pequeño gorrito de lana azul natural y ojos enormes",
+   "Alpaca de lana blanca azulada con cresta de cristales de hielo y vaho helado que sale de la boca; se planta firme en la nieve",
+   "Alpaca grande de lana gruesa cubierta de escarcha, bufanda de nieve, cresta de carámbanos y aliento helado; mirada imponente"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "059-061-line-agoulet",
+  "sheet": "agoulet",
+  "art": 21,
+  "nums": [
+   59,
+   60,
+   61
+  ],
+  "names": [
+   "Agutín",
+   "Agutrueno",
+   "Agutormenta"
+  ],
+  "en": [
+   "Agoulet",
+   "Agouvolt",
+   "Agoustorm"
+  ],
+  "types": [
+   "Eléctrico",
+   "Eléctrico",
+   "Eléctrico/Volador"
+  ],
+  "es_desc": [
+   "Agutí dorado de patas largas con una marca crema en forma de rayo en el pecho y chispas en las orejas; mira con ojos enormes",
+   "Agutí esbelto de pelaje amarillo y pardo con franjas de rayo y chispas en las patas; corre a toda velocidad",
+   "Agutí enorme con melena de nubarrones gris tormenta que chisporrotea con rayos blanquiazules, cola en zigzag y ojos amarillos; corre rodeado de truenos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "062-064-line-kinklet",
+  "sheet": "kinklet",
+  "art": 22,
+  "nums": [
+   62,
+   63,
+   64
+  ],
+  "names": [
+   "Kinkajín",
+   "Kinkasabio",
+   "Kinkaoráculo"
+  ],
+  "en": [
+   "Kinklet",
+   "Kinkasage",
+   "Kinkamystic"
+  ],
+  "types": [
+   "Psíquico",
+   "Psíquico",
+   "Psíquico/Roca"
+  ],
+  "es_desc": [
+   "Kinkajú esponjoso y dorado con ojos negros enormes, un cristal rosa en la frente y la cola enrollada",
+   "Kinkajú de pelaje dorado luminoso con un cristal grande en la frente y dos cristales que orbitan; la cola en espiral y la mirada calmada",
+   "Kinkajú imponente de pelaje dorado y sombras violetas, con un cristal-tercer ojo, un anillo de cristales flotantes, aura psíquica y cola en espiral marcada con puntos de luz"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "065-067-line-trilobit",
+  "sheet": "trilobit",
+  "art": 23,
+  "nums": [
+   65,
+   66,
+   67
+  ],
+  "names": [
+   "Trilobín",
+   "Trilocota",
+   "Trilorrey"
+  ],
+  "en": [
+   "Trilobit",
+   "Trilomail",
+   "Trilocrown"
+  ],
+  "types": [
+   "Roca/Agua",
+   "Roca/Agua",
+   "Roca/Acero"
+  ],
+  "es_desc": [
+   "Trilobite azul grisáceo y redondo de tres lóbulos, con ojos saltones y patitas bajo el borde del caparazón",
+   "Trilobite plateado de coraza segmentada con puntas laterales y ojos azules brillantes que flota sobre la roca",
+   "Gran trilobite plateado con armadura de acero, corona de espinas, cola con púa y ojos azul hielo; domina el fondo marino"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "068-070-line-glyptling",
+  "sheet": "glyptling",
+  "art": 24,
+  "nums": [
+   68,
+   69,
+   70
+  ],
+  "names": [
+   "Gliptín",
+   "Gliptocoraza",
+   "Gliptodón"
+  ],
+  "en": [
+   "Glyptling",
+   "Glyptoram",
+   "Glyptomace"
+  ],
+  "types": [
+   "Roca/Tierra",
+   "Roca/Tierra",
+   "Roca/Tierra"
+  ],
+  "es_desc": [
+   "Gliptodonte pequeño con caparazón abovedado de hexágonos ocre, patas gruesas y hocico chato",
+   "Gliptodonte de coraza de losas hexagonales pardas, cola con bola de púas y paso pesado; carga con el hombro por delante",
+   "Gliptodonte colosal con caparazón de hexágonos agrietado y lleno de púas, y una cola de maza con pinchos; grietas naranjas brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "071-073-line-phorusrex",
+  "sheet": "phorusrex",
+  "art": 25,
+  "nums": [
+   71,
+   72,
+   73
+  ],
+  "names": [
+   "Forulín",
+   "Forucorre",
+   "Forusrex"
+  ],
+  "en": [
+   "Phorulet",
+   "Phorustalk",
+   "Phorusrex"
+  ],
+  "types": [
+   "Roca/Siniestro",
+   "Roca/Siniestro",
+   "Roca/Siniestro"
+  ],
+  "es_desc": [
+   "Polluelo negro de cresta roja, patas largas y pico curvo y fuerte; corre torpe con las alitas abiertas",
+   "Ave corredora negra y roja de cresta erizada y pico ganchudo que ya asusta; patas largas y zancada de cazadora",
+   "Gigantesca ave del terror prehistórica de plumaje negro y carmesí, con un pico ganchudo enorme y aserrado de hueso, cresta de plumas como melena de guerra, cicatrices, garras gigantes y ojos rojos; carga a toda velocidad"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "074-076-line-smilet",
+  "sheet": "smilet",
+  "art": 26,
+  "nums": [
+   74,
+   75,
+   76
+  ],
+  "names": [
+   "Esmilín",
+   "Esmilazo",
+   "Esmilodón"
+  ],
+  "en": [
+   "Smilet",
+   "Smilash",
+   "Smilodrex"
+  ],
+  "types": [
+   "Roca",
+   "Roca",
+   "Roca/Lucha"
+  ],
+  "es_desc": [
+   "Gatito de roca gris revivido de un fósil, con manchas de hueso, ojos ámbar y colmillitos de sable que asoman",
+   "Felino pardo ceniza con placas de hueso en los hombros, colmillos de sable largos y garras afiladas; acecha agachado",
+   "Felino colosal y musculoso con melena y hombreras de roca fósil, colmillos de sable como cimitarras de marfil y ojos ámbar; ruge con cicatrices de mil batallas"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "077-079-line-toxlet",
+  "sheet": "toxlet",
+  "art": 27,
+  "nums": [
+   77,
+   78,
+   79
+  ],
+  "names": [
+   "Toxolín",
+   "Toxoaríete",
+   "Toxodón"
+  ],
+  "en": [
+   "Toxlet",
+   "Toxaram",
+   "Toxodoom"
+  ],
+  "types": [
+   "Tierra",
+   "Tierra/Roca",
+   "Tierra/Roca"
+  ],
+  "es_desc": [
+   "Cría regordeta de color pardo con hocico chato, orejitas y manchas de hueso fósil; trota con las patas cortas",
+   "Bestia parda de cabeza acorazada con placas, cuernitos de roca y patas fuertes; embiste con la cabeza baja",
+   "Coloso de roca oscura con cráneo de ariete cubierto de cuernos, hombros de losa y grietas de lava brillante; pisa con furia"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "080-082-line-wisplet",
+  "sheet": "wisplet",
+  "art": 28,
+  "nums": [
+   80,
+   81,
+   82
+  ],
+  "names": [
+   "Lumín",
+   "Luzmala",
+   "Luzmaldita"
+  ],
+  "en": [
+   "Wisplet",
+   "Fatuwisp",
+   "Lanternwraith"
+  ],
+  "types": [
+   "Fantasma",
+   "Fantasma/Fuego",
+   "Fantasma/Fuego"
+  ],
+  "es_desc": [
+   "Llamita fantasma azul pálido flotando, sin cuerpo, con ojos enormes y tiernos y una colita de humo",
+   "Llama verde más grande que flota con dos manos de humo; sonrisa traviesa y ojos brillantes",
+   "Antiguo farol de hierro colgante con llama verde en su interior, grietas en el vidrio, cadenas, brazos de humo y una sonrisa de fuego; muy siniestro"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "083-085-line-sugarskull",
+  "sheet": "sugarskull",
+  "art": 29,
+  "nums": [
+   83,
+   84,
+   85
+  ],
+  "names": [
+   "Calaverín",
+   "Catrinesca",
+   "Altarón"
+  ],
+  "en": [
+   "Sugarskull",
+   "Marigeist",
+   "Altarith"
+  ],
+  "types": [
+   "Fantasma",
+   "Fantasma/Planta",
+   "Fantasma/Fuego"
+  ],
+  "es_desc": [
+   "Pequeña calavera de azúcar blanca flotando, con adornos coloridos de betún, una cempasúchil y ojos grandes y tiernos",
+   "Espectro de humo y pétalos de cempasúchil naranja con rostro de calavera de ojos brillantes y un gran collar de pétalos; sin cuerpo humano",
+   "Gran ofrenda flotante de humo y flores de cempasúchil con peldaños de papel picado, velas encendidas y un rostro de calavera brillante en el centro; sin extremidades"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "086-088-line-pinalet",
+  "sheet": "pinalet",
+  "art": 30,
+  "nums": [
+   86,
+   87,
+   88
+  ],
+  "names": [
+   "Piñatín",
+   "Piñatazo",
+   "Piñatormenta"
+  ],
+  "en": [
+   "Pinalet",
+   "Pinabash",
+   "Pinadread"
+  ],
+  "types": [
+   "Fantasma",
+   "Fantasma/Lucha",
+   "Fantasma/Lucha"
+  ],
+  "es_desc": [
+   "Potrillo de piñata de papel rosa, turquesa y amarillo con una estela fantasma morada, ojos brillantes y unos dulces que caen a su paso",
+   "Burro de piñata con crines y cola de papel de fleco, cuernos de palo, grietas que sueltan luz fantasmal morada y dulces; sonríe con malicia",
+   "Bestia espectral de piñata de papel morado, naranja y turquesa rasgado, con una abertura que escupe fuego fantasma, dulces y huesos, y cuernos largos de palo roto"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "089-091-line-sabrelet",
+  "sheet": "sabrelet",
+  "art": 31,
+  "nums": [
+   89,
+   90,
+   91
+  ],
+  "names": [
+   "Sablín",
+   "Alfanjón",
+   "Hundidor"
+  ],
+  "en": [
+   "Sabrelet",
+   "Cutlassfin",
+   "Wreckblade"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Acero",
+   "Acero/Fantasma"
+  ],
+  "es_desc": [
+   "Alevín plateado de pico como una espada diminuta, con un brillo azul fantasmal, ojos enormes y burbujas",
+   "Pez espada azul acero con un pico curvo como alfanje con guarda, placas de metal en el flanco y llamas turquesa fantasmales en las aletas",
+   "Pez espada acorazado fantasma con un enorme pico dentado como hoja de galeón corroída, percebes y monedas de oro en las escamas, fuego turquesa en las aletas y ojos huecos; salta del mar"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "092-094-line-jadeserp",
+  "sheet": "jadeserp",
+  "art": 32,
+  "nums": [
+   92,
+   93,
+   94
+  ],
+  "names": [
+   "Amarín",
+   "Amarón",
+   "Quetzamaru"
+  ],
+  "en": [
+   "Jadeserp",
+   "Plumeserp",
+   "Quetzaldrake"
+  ],
+  "types": [
+   "Dragón",
+   "Dragón",
+   "Dragón/Volador"
+  ],
+  "es_desc": [
+   "Serpiente jade delgada con una pequeña pluma roja en la cabeza y ojos curiosos",
+   "Serpiente jade más larga con collar de plumas turquesa, largos bigotes y colmillos",
+   "Enorme serpiente emplumada alada con escamas de jade y oro, plumas turquesa y doradas, cresta carmesí encendida y colmillos; enroscada en el aire"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "095-097-line-axolit",
+  "sheet": "axolit",
+  "art": 33,
+  "nums": [
+   95,
+   96,
+   97
+  ],
+  "names": [
+   "Ajolín",
+   "Ajodraque",
+   "Ajolotitán"
+  ],
+  "en": [
+   "Axolit",
+   "Axodrake",
+   "Axodread"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Dragón",
+   "Dragón/Agua"
+  ],
+  "es_desc": [
+   "Ajolote regordete rosa y crema con tres pares de branquias plumosas color coral, grandes ojos brillantes y una sonrisa pequeña",
+   "Ajolote-dragón rosa intenso y violeta con branquias que se abren como alas de membrana, cuernitos, cola con aleta espinosa y ojos dorados",
+   "Ajolote-dragón colosal de escamas violeta medianoche y magenta, branquias-alas inmensas con filamentos de coral brillantes, cresta acorazada y ojos dorados; ruge a cuatro patas"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "098-100-line-pampalet",
+  "sheet": "pampalet",
+  "art": 34,
+  "nums": [
+   98,
+   99,
+   100
+  ],
+  "names": [
+   "Ñandulín",
+   "Ñandupatada",
+   "Ñandutrueno"
+  ],
+  "en": [
+   "Pampalet",
+   "Pampakick",
+   "Pampastomp"
+  ],
+  "types": [
+   "Lucha",
+   "Lucha",
+   "Lucha/Volador"
+  ],
+  "es_desc": [
+   "Polluelo de ñandú gris café esponjoso con patas enormes, cabeza blanca y antifaz negro alrededor de los ojos",
+   "Ñandú joven de cuerpo horizontal emplumado, cuello largo, dos alas desgreñadas, patas fuertes, antifaz blanco y negro y una pata en alto para patear",
+   "Ñandú adulto gigante de cuerpo horizontal desgreñado, cuello con cicatrices, alas con plumas afiladas, patas enormemente musculosas con garras, ojos brillantes; patada devastadora"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "101-103-line-pebblit",
+  "sheet": "pebblit",
+  "art": 35,
+  "nums": [
+   101,
+   102,
+   103
+  ],
+  "names": [
+   "Guijarín",
+   "Guijarrón",
+   "Peñón"
+  ],
+  "en": [
+   "Pebblit",
+   "Cairnoid",
+   "Magmalith"
+  ],
+  "types": [
+   "Roca/Tierra",
+   "Roca/Tierra",
+   "Roca/Fuego"
+  ],
+  "es_desc": [
+   "Canto rodado redondo y gris con musgo, bracitos cortos de piedra y ojos pequeños y simpáticos",
+   "Montón bajo de rocas apiladas como un mojón que repta con cuatro patas de piedra y ojos naranja brillantes; ancho y pesado",
+   "Colosal monolito de piedra tallada con rostro severo, corona de picos de roca, venas de lava naranja y puños de roca flotando a los lados"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "104-106-line-anteling",
+  "sheet": "anteling",
+  "art": 36,
+  "nums": [
+   104,
+   105,
+   106
+  ],
+  "names": [
+   "Hormiguín",
+   "Tamanduro",
+   "Tamandurazo"
+  ],
+  "en": [
+   "Anteling",
+   "Tamanclaw",
+   "Tamancrusher"
+  ],
+  "types": [
+   "Lucha",
+   "Lucha",
+   "Lucha/Tierra"
+  ],
+  "es_desc": [
+   "Cría gris con la franja negra y blanca del hombro, hocico corto y garritas diminutas; camina pegada a sus hermanos",
+   "Oso hormiguero gris con antebrazos gruesos, garras largas y ganchudas, y una cola que se eriza; hocico largo y mirada decidida",
+   "Luchador colosal con antebrazos enormes, garras de hoz de color rojo hierro, lomo con placas de hueso y la franja del hombro como faja de guerra; gruñe listo para aplastar"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "107-109-line-rattlet",
+  "sheet": "rattlet",
+  "art": 37,
+  "nums": [
+   107,
+   108,
+   109
+  ],
+  "names": [
+   "Cascabelín",
+   "Cascabrava",
+   "Cascabelón"
+  ],
+  "en": [
+   "Rattlet",
+   "Rattlefang",
+   "Rattlord"
+  ],
+  "types": [
+   "Veneno",
+   "Veneno",
+   "Veneno/Tierra"
+  ],
+  "es_desc": [
+   "Serpiente de cascabel pequeña, café con rombos ocre y un cascabel diminuto; ojos grandes y tiernos",
+   "Serpiente de cascabel enroscada con rombos dorados, colmillos goteando veneno verde y cascabel vibrando; levanta la cabeza para atacar",
+   "Enorme víbora de cascabel de rombos ocre con capucha ancha, colmillos con veneno y un cascabel gigante; enroscada lista para atacar"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "110-112-line-batlet",
+  "sheet": "batlet",
+  "art": 38,
+  "nums": [
+   110,
+   111,
+   112
+  ],
+  "names": [
+   "Murcín",
+   "Murcilago",
+   "Murcimago"
+  ],
+  "en": [
+   "Batlet",
+   "Fangwing",
+   "Nightfang"
+  ],
+  "types": [
+   "Siniestro/Volador",
+   "Siniestro/Volador",
+   "Siniestro/Veneno"
+  ],
+  "es_desc": [
+   "Murciélago vampiro café pequeño con orejas enormes y ojos grandes y tiernos",
+   "Murciélago vampiro de alas anchas en posición agazapada, colmillos curvos, garras en las alas y ojos brillantes",
+   "Murciélago gigante de alas moradas con púas, colgado en postura de murciélago, cuatro colmillos con veneno, membranas con cicatrices y ojos brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "113-115-line-minnowee",
+  "sheet": "minnowee",
+  "art": 39,
+  "nums": [
+   113,
+   114,
+   115
+  ],
+  "names": [
+   "Charalín",
+   "Doradito",
+   "Dorafiero"
+  ],
+  "en": [
+   "Minnowee",
+   "Gleamfin",
+   "Goldfury"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Siniestro"
+  ],
+  "es_desc": [
+   "Pececito plateado diminuto con cara dormilona y ojos grandes; parece débil pero es tierno",
+   "Pez plateado con aletas naranjas y dientes de piraña que salta del agua en una lluvia de gotas; la mirada ya es de pelea",
+   "Feroz dorado de escamas de oro con aletas como llamas y mandíbulas abiertas con dientes; salta con poder"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "116-118-line-whiskit",
+  "sheet": "whiskit",
+  "art": 40,
+  "nums": [
+   116,
+   117,
+   118
+  ],
+  "names": [
+   "Bagrín",
+   "Bagrillo",
+   "Bagrón"
+  ],
+  "en": [
+   "Whiskit",
+   "Whiskhorn",
+   "Mudwhisker"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Tierra"
+  ],
+  "es_desc": [
+   "Bagre gris pequeño con bigotes largos, ojos pequeños y cara regordeta",
+   "Bagre verde oscuro alargado con espinas en las aletas y barbillas largas; avanza rápido con la boca ancha entreabierta",
+   "Bagre gigante cubierto de lodo con barbillas largas, espinas, boca enorme y ojos amarillos; emerge del pantano"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "119-121-line-jellit",
+  "sheet": "jellit",
+  "art": 41,
+  "nums": [
+   119,
+   120,
+   121
+  ],
+  "names": [
+   "Medusín",
+   "Medusilla",
+   "Medusón"
+  ],
+  "en": [
+   "Jellit",
+   "Lashbell",
+   "Stingbloom"
+  ],
+  "types": [
+   "Agua/Veneno",
+   "Agua/Veneno",
+   "Agua/Veneno"
+  ],
+  "es_desc": [
+   "Medusa celeste translúcida con campana redonda, tentáculos cortos, mejillas rosadas y ojos grandes y tiernos",
+   "Medusa de campana azul y tentáculos violeta que flota en las profundidades con ojos rosados brillantes",
+   "Medusa violeta más grande con campana luminosa en forma de flor, muchos tentáculos largos con descargas y una mirada amenazante"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "122-124-line-tidelet",
+  "sheet": "tidelet",
+  "art": 42,
+  "nums": [
+   122,
+   123,
+   124
+  ],
+  "names": [
+   "Marejín",
+   "Marejilla",
+   "Marejón"
+  ],
+  "en": [
+   "Tidelet",
+   "Brinefin",
+   "Tidedrake"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Dragón"
+  ],
+  "es_desc": [
+   "Caballito de mar turquesa con cola en espiral, hocico tierno y ojos enormes",
+   "Caballito de mar turquesa con aletas de alas, cresta dorada y cola enroscada, salpicando agua al saltar",
+   "Caballito de mar grande con aletas como alas, espinas doradas y cuerpo de dragón marino, cola enroscada y mirada feroz"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "125-127-line-crablet",
+  "sheet": "crablet",
+  "art": 43,
+  "nums": [
+   125,
+   126,
+   127
+  ],
+  "names": [
+   "Cangrejín",
+   "Cangrejuelo",
+   "Cangrejón"
+  ],
+  "en": [
+   "Crablet",
+   "Cobblepinch",
+   "Stonehermit"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Roca"
+  ],
+  "es_desc": [
+   "Cangrejo rojo pequeño con una pinza más grande que la otra, ojos saltones y actitud valiente",
+   "Cangrejo rojo oscuro con una pinza enorme cubierta de piedras, ojos sobre tallos y patas con garras; en guardia",
+   "Cangrejo ermitaño gigante con concha de roca con cristales brillantes, pinzas anchas y agrietadas y ojos furiosos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "128-130-line-oarlet",
+  "sheet": "oarlet",
+  "art": 44,
+  "nums": [
+   128,
+   129,
+   130
+  ],
+  "names": [
+   "Remín",
+   "Remiserpe",
+   "Remileviatán"
+  ],
+  "en": [
+   "Oarlet",
+   "Oarwyrm",
+   "Oarleviath"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Dragón",
+   "Agua/Dragón"
+  ],
+  "es_desc": [
+   "Cintita plateada enroscada con una pequeña cresta roja, ojos grandes y burbujas",
+   "Serpiente marina de cuerpo plateado con anillos oscuros, cresta roja como llamas y aletas abiertas; sale del agua enroscada",
+   "Serpiente marina colosal plateada y azul profundo con una melena carmesí como un penacho en llamas, mandíbulas de dragón con colmillos y bigotes largos; emerge entre olas"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "131-133-line-skymanta",
+  "sheet": "skymanta",
+  "art": 45,
+  "nums": [
+   131,
+   132,
+   133
+  ],
+  "names": [
+   "Mantarrín",
+   "Mantanube",
+   "Mantarrayo"
+  ],
+  "en": [
+   "Mantalet",
+   "Cloudmanta",
+   "Skymanta"
+  ],
+  "types": [
+   "Agua/Volador",
+   "Agua/Volador",
+   "Agua/Volador"
+  ],
+  "es_desc": [
+   "Cría de manta azul con manchas blancas y ojos grandes que nada en pequeños círculos",
+   "Manta azul con cuernos cefálicos, mirada amarilla y cola larga; planea entre las nubes de espuma con las alas abiertas",
+   "Mantarraya azul oscuro con vientre blanco y manchas como estrellas; planea por el cielo con elegancia"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "134-136-line-zapeel",
+  "sheet": "zapeel",
+  "art": 46,
+  "nums": [
+   134,
+   135,
+   136
+  ],
+  "names": [
+   "Anguilín",
+   "Anguichispa",
+   "Temblador"
+  ],
+  "en": [
+   "Elverlet",
+   "Zapelver",
+   "Zapeel"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Eléctrico",
+   "Agua/Eléctrico"
+  ],
+  "es_desc": [
+   "Anguilita verde de vientre naranja con una chispa dorada junto a la cabeza y mirada tierna",
+   "Anguila verde con vientre naranja y descargas azules que le recorren el cuerpo mientras se enrosca y enseña los dientes",
+   "Anguila eléctrica larga verde olivo con vientre naranja y chispas crepitando por todo el cuerpo"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "137-139-line-piranhex",
+  "sheet": "piranhex",
+  "art": 47,
+  "nums": [
+   137,
+   138,
+   139
+  ],
+  "names": [
+   "Pirañín",
+   "Pirañazo",
+   "Pirañón"
+  ],
+  "en": [
+   "Piranlet",
+   "Snapiran",
+   "Piranhex"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Siniestro",
+   "Agua/Siniestro"
+  ],
+  "es_desc": [
+   "Pececito plateado de vientre rojo con cara de pocos amigos y dientitos al aire",
+   "Piraña plateada de vientre rojo con aleta dorsal de púas y dientes triangulares afilados; salta con la boca abierta",
+   "Piraña plateada de vientre rojo con dientes de sierra y mirada despiadada"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "140-142-line-caimlet",
+  "sheet": "caimlet",
+  "art": 48,
+  "nums": [
+   140,
+   141,
+   142
+  ],
+  "names": [
+   "Caimancito",
+   "Caimanejo",
+   "Caimán"
+  ],
+  "en": [
+   "Caimlet",
+   "Bogcaiman",
+   "Mosscaiman"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Siniestro"
+  ],
+  "es_desc": [
+   "Caimán negro recién nacido con un cascarón roto en la cabeza, un jacinto de agua morado floreciendo en el lomo, rayas amarillas en el hocico y ojos dorados curiosos",
+   "Caimán negro con franjas amarillas y plantas del pantano creciendo en el lomo; se desliza sin ruido con los ojos asomando",
+   "Caimán negro antiguo y enorme con el lomo convertido en un pantano vivo: musgo, tules, nenúfares, una bromelia y hongos luciérnaga; mandíbulas abiertas con dientes como raíces de mangle y ojos dorados"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "143-145-line-curupyre",
+  "sheet": "curupyre",
+  "art": 49,
+  "nums": [
+   143,
+   144,
+   145
+  ],
+  "names": [
+   "Curupín",
+   "Curuacecho",
+   "Curupira"
+  ],
+  "en": [
+   "Curucub",
+   "Curuprowl",
+   "Curupyre"
+  ],
+  "types": [
+   "Planta/Fuego",
+   "Planta/Fuego",
+   "Planta/Fuego"
+  ],
+  "es_desc": [
+   "Cría verde de pelo flamígero naranja, orejas puntiagudas y pies girados hacia atrás; juguetona con una brasa en la cola",
+   "Fiera verde con melena de fuego y corteza en los costados, pisadas invertidas que confunden a los cazadores; avanza con las garras listas",
+   "Bestia del bosque del tamaño de una pantera con lomo de corteza, melena de fuego vivo naranja y rojo que no quema las hojas, colas de liana con flores de fuego, cuernos de orquídea y pezuñas al revés; ojos ámbar"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "146-148-line-chanelet",
+  "sheet": "chanelet",
+  "art": 50,
+  "nums": [
+   146,
+   147,
+   148
+  ],
+  "names": [
+   "Chanequín",
+   "Chanequillo",
+   "Chaneque"
+  ],
+  "en": [
+   "Chanelet",
+   "Briarchane",
+   "Rootchane"
+  ],
+  "types": [
+   "Planta",
+   "Planta",
+   "Planta/Siniestro"
+  ],
+  "es_desc": [
+   "Criatura traviesa diminuta en forma de semilla de calabaza con orejas de hoja puntiagudas, patitas de raíz, ojos verdes brillantes, un brotecito arriba y una gran sonrisa",
+   "Criatura redonda de corteza y zarzas con hongos en el lomo, enredaderas que se enroscan en las patas y ojos verdes brillantes",
+   "Enorme bestia de tronco viviente de cuerpo largo y horizontal sobre cuatro patas de raíz, cara hueca de corteza con dientes de espina, hongos naranja brillantes en el lomo, enredaderas y un fruto-farol colgando"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "149-151-line-lurkhand",
+  "sheet": "lurkhand",
+  "art": 51,
+  "nums": [
+   149,
+   150,
+   151
+  ],
+  "names": [
+   "Ahuizotín",
+   "Ahuizarra",
+   "Ahuizote"
+  ],
+  "en": [
+   "Lurklet",
+   "Lurkpaw",
+   "Lurkhand"
+  ],
+  "types": [
+   "Agua/Siniestro",
+   "Agua/Siniestro",
+   "Agua/Siniestro"
+  ],
+  "es_desc": [
+   "Cachorro gris de cresta rosa con una mano pequeña al final de la cola; arrastra la cola con curiosidad",
+   "Bestia gris oscura de lomo con espinas moradas y cola larga con una mano de garras; babea y espera junto al agua",
+   "Bestia del pantano negra y esbelta, de cuatro patas, con cresta de tules en el lomo, manchas azul turquesa bioluminiscentes y una cola larga que termina en una mano rosa pálido con un ojo brillante en la palma como señuelo"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "152-155-line-cadejos",
+  "sheet": "cadejos",
+  "art": 52,
+  "nums": [
+   152,
+   153,
+   154,
+   155
+  ],
+  "names": [
+   "Cadejín",
+   "Cadejón",
+   "Cadejo Luz",
+   "Cadejo Sombra"
+  ],
+  "en": [
+   "Cadepup",
+   "Cadehound",
+   "Cadelight",
+   "Cadeshade"
+  ],
+  "types": [
+   "Fantasma",
+   "Fantasma",
+   "Psíquico",
+   "Siniestro"
+  ],
+  "es_desc": [
+   "Cachorro blanco de pelo humeante con una cadena fina al cuello y ojos grandes; sigue a los viajeros de noche",
+   "Perro lobuno gris humeante con cadenas colgando y ojos blancos; ya ladra para proteger y su pelaje empieza a cambiar de luz o sombra",
+   "Perro espectral de luz: sabueso blanco luminoso de cuerpo largo con melena de rayos de sol, cuernos de cristal de luz, cadena de eslabones dorados flotando y cola translúcida",
+   "Perro espectral de sombra: reflejo exacto, sabueso negro con melena de humo púrpura, cuernos curvos, cadena rota de obsidiana y ojos rojos brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "156-158-line-chupaclaw",
+  "sheet": "chupaclaw",
+  "art": 53,
+  "nums": [
+   156,
+   157,
+   158
+  ],
+  "names": [
+   "Chupalito",
+   "Chupacolmillo",
+   "Chupacabrón"
+  ],
+  "en": [
+   "Chupalet",
+   "Chupafang",
+   "Chupaclaw"
+  ],
+  "types": [
+   "Siniestro",
+   "Siniestro",
+   "Siniestro"
+  ],
+  "es_desc": [
+   "Cría gris verdosa con lomo de púas moradas y una lengua rosa larga que le cuelga; juguetón y travieso",
+   "Fiera gris con lomo de púas moradas y lengua tubular con colmillo que gotea; camina agachada y acecha",
+   "Bestia esbelta sin pelo, gris verdosa, mezcla de canino y lagarto, con espinas magenta como de cactus en el lomo, colmillos curvos enormes, ojos rojos rasgados y una lengua tubular con púas que gotea ácido verde"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "159-161-line-alebrix",
+  "sheet": "alebrix",
+  "art": 54,
+  "nums": [
+   159,
+   160,
+   161
+  ],
+  "names": [
+   "Alebritín",
+   "Alebrijillo",
+   "Alebrín"
+  ],
+  "en": [
+   "Alebrit",
+   "Alebrash",
+   "Alebrix"
+  ],
+  "types": [
+   "Normal/Psíquico",
+   "Normal/Psíquico",
+   "Normal/Psíquico"
+  ],
+  "es_desc": [
+   "Lagartija con alitas de mariposa de colores, cuernitos y patrones en espiral; sonríe sin miedo",
+   "Dragoncillo verde con alas de mariposa, cuernos en ramas con flores y cola de plumas de colores; ruge enseñando los dientes",
+   "Alebrije salvaje quimera: cuerpo de iguana, cola de gallo, alas de mariposa, cuernos de venado con florecitas, escamas de pez y cabeza de dragón, todo cubierto de patrones de puntos y líneas oaxaqueños en magenta, turquesa, naranja, amarillo y verde"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "162-164-line-nahuacub",
+  "sheet": "nahuacub",
+  "art": 55,
+  "nums": [
+   162,
+   163,
+   164
+  ],
+  "names": [
+   "Nahualín",
+   "Nahualito",
+   "Nahualtigre"
+  ],
+  "en": [
+   "Nahuacub",
+   "Nahuaprowl",
+   "Nahuajag"
+  ],
+  "types": [
+   "Siniestro",
+   "Siniestro",
+   "Siniestro/Psíquico"
+  ],
+  "es_desc": [
+   "Cachorro de jaguar de pelaje índigo con rosetas que brillan como pequeñas constelaciones, plumas turquesa tras cada oreja, collar de cuentas de jade y cola que se desvanece en humo",
+   "Jaguar joven de pelaje azul noche salpicado de estrellas, melena de humo morado y collar de piedras; acecha agazapado",
+   "Gran jaguar de pelaje índigo de cielo nocturno con rosetas de estrella brillantes, aura de jaguar sombra, esquirlas de obsidiana flotando, alas de humo violeta como de águila, cola partida mitad humo y ojos violeta"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "165-167-line-whistlebone",
+  "sheet": "whistlebone",
+  "art": 56,
+  "nums": [
+   165,
+   166,
+   167
+  ],
+  "names": [
+   "Silbito",
+   "Silbante",
+   "Silbón"
+  ],
+  "en": [
+   "Bonepip",
+   "Bonepiper",
+   "Whistlebone"
+  ],
+  "types": [
+   "Fantasma",
+   "Fantasma/Siniestro",
+   "Fantasma/Siniestro"
+  ],
+  "es_desc": [
+   "Pichón de huesos blancos con ojo azul brillante, pico de flauta y un plumón de humo; silba bajito",
+   "Ave esquelética con llamas azules en las costillas y alas de hueso; silba un tono agudo que eriza la piel",
+   "Espectro alto parecido a una garza hecho de vértebras y costillas de marfil con el pecho ardiendo en llama azul, pico en forma de flauta de hueso, un saco de huesos en la espalda y anillos de silbido cian"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "168-single-sunquetzal",
+  "sheet": "sunquetzal",
+  "art": 57,
+  "nums": [
+   168
+  ],
+  "names": [
+   "Solquetzal"
+  ],
+  "en": [
+   "Sunquetzal"
+  ],
+  "types": [
+   "Psíquico/Volador"
+  ],
+  "es_desc": [
+   "Quetzal legendario solar de tamaño imponente: cuerpo esmeralda y turquesa, pecho que degrada de carmesí a naranja como un atardecer, un disco solar dorado tallado en la frente, collar de plumas como rayos de sol y dos larguísimas plumas de cinta que terminan en rosetas de rayos; sin fuego, aterriza con las alas abiertas"
+  ],
+  "kind": "single"
+ },
+ {
+  "file": "169-single-dawncondor",
+  "sheet": "dawncondor",
+  "art": 58,
+  "nums": [
+   169
+  ],
+  "names": [
+   "Cóndoralba"
+  ],
+  "en": [
+   "Dawncondor"
+  ],
+  "types": [
+   "Roca/Volador"
+  ],
+  "es_desc": [
+   "Cóndor andino legendario de plumaje negro grisáceo con gola de plumas blancas y alas de losas de piedra agrietadas por las que se cuela la luz dorada del amanecer; cabeza calva con barbas, garras enormes y mirada implacable"
+  ],
+  "kind": "single"
+ },
+ {
+  "file": "170-single-macawrath",
+  "sheet": "macawrath",
+  "art": 59,
+  "nums": [
+   170
+  ],
+  "names": [
+   "Guacafuria"
+  ],
+  "en": [
+   "Macawrath"
+  ],
+  "types": [
+   "Fuego/Volador"
+  ],
+  "es_desc": [
+   "Guacamaya legendaria de plumaje rojo escarlata, azul cobalto y amarillo dorado, con un pico blindado de roca volcánica agrietada con vetas de lava, cresta de plumas brasa como penacho de guerra y mirada naranja; grita furiosa agazapada sobre una roca"
+  ],
+  "kind": "single"
+ },
+ {
+  "file": "171-single-obsidax",
+  "sheet": "obsidax",
+  "art": 60,
+  "nums": [
+   171
+  ],
+  "names": [
+   "Nagualux"
+  ],
+  "en": [
+   "Obsidax"
+  ],
+  "types": [
+   "Psíquico/Siniestro"
+  ],
+  "es_desc": [
+   "Jaguar legendario de obsidiana negra y vítrea con manchas como espejos, facetas pulidas que reflejan luz violeta, ojos dorados, aura psíquica y esquirlas de espejo flotando a su alrededor; acecha agazapado"
+  ],
+  "kind": "single"
+ },
+ {
+  "file": "172-single-aluxling",
+  "sheet": "aluxling",
+  "art": 61,
+  "nums": [
+   172
+  ],
+  "names": [
+   "Aluxín"
+  ],
+  "en": [
+   "Aluxling"
+  ],
+  "types": [
+   "Psíquico/Planta"
+  ],
+  "es_desc": [
+   "Espíritu legendario: una olla de barro terracota flotante con un rostro tallado feroz, ojos jade brillantes, grietas luminosas, espirales grabadas y anillos de piedra que orbitan a su alrededor; sin brazos ni piernas"
+  ],
+  "kind": "single"
+ },
+ {
+  "file": "173-175-line-pudulet",
+  "sheet": "pudulet",
+  "art": 62,
+  "nums": [
+   173,
+   174,
+   175
+  ],
+  "names": [
+   "Pudulín",
+   "Ciervoluz",
+   "Cervisilva"
+  ],
+  "en": [
+   "Pudulet",
+   "Gleamhart",
+   "Sylvantler"
+  ],
+  "types": [
+   "Hada",
+   "Hada/Psíquico",
+   "Hada/Psíquico"
+  ],
+  "es_desc": [
+   "Cervatillo pudú color canela con lunares crema, cuernitos en brote con un botón de flor rosa y mirada tímida y brillante",
+   "Ciervo joven de pelaje lila y turquesa bajo la luna, cuernos ramificados que florecen en pétalos rosados y motas de luz de hada flotando",
+   "Alce-ciervo colosal y ancestral con coraza de corteza y pelaje perla, cuernos enormes como un bosque encantado de cristales y enredaderas, colmillos largos y ojos violeta; bramando erguido"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "176-178-line-rimadillo",
+  "sheet": "rimadillo",
+  "art": 63,
+  "nums": [
+   176,
+   177,
+   178
+  ],
+  "names": [
+   "Rimadín",
+   "Escarchaplaca",
+   "Glaciarmón"
+  ],
+  "en": [
+   "Rimadillo",
+   "Frostplate",
+   "Glaciarmor"
+  ],
+  "types": [
+   "Hielo",
+   "Hielo/Acero",
+   "Hielo/Acero"
+  ],
+  "es_desc": [
+   "Armadillo bebé redondo de bandas azul hielo cubiertas de escarcha, nariz rosa y ojos grandes y brillantes",
+   "Armadillo de bandas de placas de acero azul pulido con cristales de hielo afilados, un cuerno de hielo en el hocico y garras fuertes",
+   "Bestia armadillo gigantesca y bajita como una fortaleza, caparazón de placas de acero remachado cubiertas de picos de glaciar, cola de maza de hielo y acero, garras gruesas y ojos cian"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "179-181-line-calderling",
+  "sheet": "calderling",
+  "art": 64,
+  "nums": [
+   179,
+   180,
+   181
+  ],
+  "names": [
+   "Cráterín",
+   "Cráterdrago",
+   "Cratergón"
+  ],
+  "en": [
+   "Calderling",
+   "Calderwyrm",
+   "Calderoth"
+  ],
+  "types": [
+   "Fuego",
+   "Dragón/Fuego",
+   "Dragón/Fuego"
+  ],
+  "es_desc": [
+   "Basilisco bebé regordete naranja y carbón con una cresta de brasa en la cabeza y una voluta de humo en la nariz",
+   "Dragón esbelto de escamas de obsidiana con grietas de lava, cuernos curvos y alas de cuero pequeñas; lomo humeante",
+   "Dragón apex gigantesco y macizo de escamas negras de obsidiana con lava brillando en las grietas, grandes alas, cuernos curvos y un cráter de volcán en llamas sobre el lomo, fauces con brillo de magma"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "182-184-line-voltcalf",
+  "sheet": "voltcalf",
+  "art": 65,
+  "nums": [
+   182,
+   183,
+   184
+  ],
+  "names": [
+   "Voltorín",
+   "Dinamotoro",
+   "Voltauro"
+  ],
+  "en": [
+   "Voltcalf",
+   "Dynabull",
+   "Voltaurus"
+  ],
+  "types": [
+   "Eléctrico/Acero",
+   "Eléctrico/Acero",
+   "Eléctrico/Acero"
+  ],
+  "es_desc": [
+   "Becerro mecánico cuadradito de placas de acero con cuernitos de bobina de cobre, ojos amarillos brillantes y una chispa entre los cuernos",
+   "Toro de acero con cuernos envueltos en bobinas de cobre que chisporrotean electricidad azul, engranes en los hombros y mirada amarilla",
+   "Toro coloso de blindaje de acero oscuro con pistones de cobre y latón, enormes cuernos con bobinas gigantes y rayos entre ellos, núcleo de energía brillante en el costado, vapor por las narices y cola con púa; embiste con la cabeza baja"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "185-187-line-caralet",
+  "sheet": "caralet",
+  "art": 66,
+  "nums": [
+   185,
+   186,
+   187
+  ],
+  "names": [
+   "Caracarín",
+   "Quebrantazo",
+   "Quebrantirano"
+  ],
+  "en": [
+   "Caralet",
+   "Carabrawl",
+   "Caratyrant"
+  ],
+  "types": [
+   "Volador",
+   "Volador/Lucha",
+   "Volador/Lucha"
+  ],
+  "es_desc": [
+   "Polluelo de caracara esponjoso café y crema con la cara naranja y una cresta diminuta; valiente",
+   "Caracara joven de cresta oscura, cara naranja y pecho barrado, alas abiertas y garras con espolones",
+   "Rapaz enorme y pesada en picada, plumaje barrado negro y blanco, cresta alta de púas, cuchillas de acero gris en el borde de las alas y garras gigantes con cicatrices, pico ganchudo abierto en un chillido"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "188-190-line-gemquill",
+  "sheet": "gemquill",
+  "art": 67,
+  "nums": [
+   188,
+   189,
+   190
+  ],
+  "names": [
+   "Gemerín",
+   "Prismerizo",
+   "Espectrerizo"
+  ],
+  "en": [
+   "Gemquill",
+   "Prismquill",
+   "Spectraquill"
+  ],
+  "types": [
+   "Roca/Hada",
+   "Roca/Hada",
+   "Roca/Hada"
+  ],
+  "es_desc": [
+   "Puercoespín arborícola bebé, esponjoso y lila, con diminutas púas de cristal pastel y ojos enormes y brillantes",
+   "Puercoespín de púas de cuarzo que reflejan arcoíris, cola con punta de cristal y gemas en la frente; púas levantadas",
+   "Bestia puercoespín masiva de cuatro patas con enormes púas de cristal de amatista, cuarzo rosa y aguamarina, hombros de roca como una cueva de cristales, colmillos largos y ojos rosa brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "191-193-line-centilet",
+  "sheet": "centilet",
+  "art": 68,
+  "nums": [
+   191,
+   192,
+   193
+  ],
+  "names": [
+   "Ciempín",
+   "Remachiempiés",
+   "Acorazaciempiés"
+  ],
+  "en": [
+   "Centilet",
+   "Rivetipede",
+   "Dreadnipede"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho/Acero",
+   "Bicho/Acero"
+  ],
+  "es_desc": [
+   "Ciempiés bebé regordete naranja con placas de acero gris, patitas cortas, tenazas diminutas y ojos grandes",
+   "Ciempiés largo enroscado con una armadura de placas de acero remachadas por segmento, tenazas de acero y ojos rojos",
+   "Ciempiés gigantesco erguido con blindaje oscuro de acorazado, púas y remaches, enormes tenazas dentadas de acero, antenas largas y patas naranjas con cuchillas; ojos rojos brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "194-196-line-pitchlet",
+  "sheet": "pitchlet",
+  "art": 69,
+  "nums": [
+   194,
+   195,
+   196
+  ],
+  "names": [
+   "Jarrín",
+   "Tragajarra",
+   "Nepentrón"
+  ],
+  "en": [
+   "Pitchlet",
+   "Gulpitcher",
+   "Nepenthrash"
+  ],
+  "types": [
+   "Planta",
+   "Planta/Veneno",
+   "Planta/Veneno"
+  ],
+  "es_desc": [
+   "Brotecito redondo en forma de jarra verde con tapa de gorrito, orejas de hoja, patitas de raíz y una gota de néctar",
+   "Planta carnívora de jarra verde con venas rojas, tapa entreabierta con dientes afilados, zarcillos enroscados y ácido burbujeante",
+   "Planta carnívora colosal de varias jarras moradas y carmesí en lianas como látigos, armadura de hojas espinosas, hileras de colmillos goteando ácido verde y flores venenosas; ojos amarillos"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "197-199-line-botolet",
+  "sheet": "botolet",
+  "art": 70,
+  "nums": [
+   197,
+   198,
+   199
+  ],
+  "names": [
+   "Bufeíto",
+   "Bufeolas",
+   "Bufeotán"
+  ],
+  "en": [
+   "Botolet",
+   "Botoswirl",
+   "Botodread"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Psíquico",
+   "Agua/Psíquico"
+  ],
+  "es_desc": [
+   "Delfín de río bebé rosa pastel y regordete, con piquito largo, frente redonda, ojos alegres y anillos de puntos turquesa brillantes; flota dentro de una burbuja de agua que gotea",
+   "Delfín de río rosado y esbelto que salta desde una ola con una cinta de agua en espiral, pico largo con dientes y anillos turquesa brillantes en los costados; sonrisa confiada",
+   "Leviatán de río colosal rosa magenta con cicatrices, coraza de placas de piedra de río pizarra y espinas dorsales dentadas, pico enorme lleno de dientes como de cocodrilo, ojos y anillos turquesa brillantes; emerge de una gran ola"
+  ],
+  "en_desc": [
+   "Chubby pastel-pink baby river dolphin with a little long beak, round forehead, happy eyes and glowing teal dot rings; floats inside a dripping water bubble",
+   "Sleek pink river dolphin leaping from a wave with a spiralling water ribbon, a long toothy beak and glowing teal rings along its sides; confident grin",
+   "Colossal scarred magenta river leviathan armored with slate river-stone plates and jagged dorsal spines, a huge crocodile-like toothed beak, glowing teal eyes and rings; erupts from a giant wave"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "200-202-line-pebbotter",
+  "sheet": "pebbotter",
+  "art": 71,
+  "nums": [
+   200,
+   201,
+   202
+  ],
+  "names": [
+   "Nutrín",
+   "Nutriola",
+   "Loborrío"
+  ],
+  "en": [
+   "Pebbotter",
+   "Currentail",
+   "Lupotide"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Lucha"
+  ],
+  "es_desc": [
+   "Cría de nutria gigante café chocolate y esponjosa, con mancha crema en la garganta y ojos grandes; abraza una piedra de río lisa y tiene un rizo de agua en la cola",
+   "Nutria gigante joven, ágil y lustrosa a cuatro patas, con vetas de corriente azul en el pelaje, mancha crema y una cola larga envuelta en agua; sonrisa pícara",
+   "'Lobo de río' colosal y musculoso a cuatro patas, pelaje café con relámpagos de corriente azul, máscara crema, colmillos al descubierto, ojos azules feroces y una cresta de olas rompientes del lomo a la cola"
+  ],
+  "en_desc": [
+   "Fluffy chocolate-brown giant otter pup with a cream throat patch and big eyes; hugs a smooth river pebble, with a curl of water on its tail",
+   "Sleek, agile young giant otter on all fours, blue current streaks in its fur, a cream blaze and a long tail wrapped in water; cheeky grin",
+   "Colossal, heavily muscled 'river wolf' on all fours, brown fur with blue current streaks, cream mask, bared fangs, fierce blue eyes and a crest of breaking waves from back to tail"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "203-205-line-manalet",
+  "sheet": "manalet",
+  "art": 72,
+  "nums": [
+   203,
+   204,
+   205
+  ],
+  "names": [
+   "Manatín",
+   "Manalga",
+   "Manarrecife"
+  ],
+  "en": [
+   "Manalet",
+   "Kelpatee",
+   "Reefalith"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Planta",
+   "Agua/Planta"
+  ],
+  "es_desc": [
+   "Manatí bebé redondo gris azulado, hocico bigotudo y sonriente, aletitas y un mechón de pasto marino en la cabeza; flota entre burbujas",
+   "Manatí joven y robusto con melena de algas y pasto marino y corales morados creciendo en el lomo; nada con decisión entre olas",
+   "Titán manatí colosal con un arrecife vivo en el lomo: rocas, corales morados y raíces de manglar, colmillos de marfil, ojos cian brillantes, aletas enormes y olas a su alrededor"
+  ],
+  "en_desc": [
+   "Round gray-blue baby manatee with a whiskery smiling snout, tiny flippers and a tuft of seagrass on its head; floats among bubbles",
+   "Sturdy young manatee with a mane of kelp and seagrass and purple corals growing on its back; swims determinedly through waves",
+   "Colossal sea-cow titan carrying a living reef on its back (rocks, purple corals and mangrove roots), ivory tusks, glowing cyan eyes, huge flippers and surging waves"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "206-208-line-snorklet",
+  "sheet": "snorklet",
+  "art": 73,
+  "nums": [
+   206,
+   207,
+   208
+  ],
+  "names": [
+   "Matamatín",
+   "Matacresta",
+   "Matamontaña"
+  ],
+  "en": [
+   "Snorklet",
+   "Mataridge",
+   "Matamassif"
+  ],
+  "types": [
+   "Agua",
+   "Agua/Roca",
+   "Agua/Roca"
+  ],
+  "es_desc": [
+   "Tortuguita matamata verde y redonda con nariz de esnórquel, flecos como hojitas en las mejillas, caparazón liso y ojos curiosos",
+   "Tortuga matamata con caparazón nudoso de crestas y plantitas acuáticas, cabeza plana y triangular, flecos y un chorro de agua por el esnórquel",
+   "Tortuga matamata colosal como una fortaleza: caparazón de montaña con grandes crestas dentadas, cascadas que caen de él, cabeza triangular enorme con fauces abiertas, flecos de musgo y patas con garras gruesas"
+  ],
+  "en_desc": [
+   "Round little green matamata turtle with a snorkel nose, leaf-like cheek fringes, a smooth shell and curious eyes",
+   "Matamata turtle with a knobby ridged shell sprouting water plants, a flat triangular head, fringes and a jet of water from its snorkel",
+   "Colossal fortress matamata turtle: a mountain shell with huge jagged ridges and waterfalls pouring off it, an enormous triangular head with gaping jaws, mossy fringes and thick clawed legs"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "209-211-line-dribbit",
+  "sheet": "dribbit",
+  "art": 74,
+  "nums": [
+   209,
+   210,
+   211
+  ],
+  "names": [
+   "Llovizín",
+   "Chubascapo",
+   "Tlalosapo"
+  ],
+  "en": [
+   "Dribbit",
+   "Squallop",
+   "Tlalodon"
+  ],
+  "types": [
+   "Agua",
+   "Agua",
+   "Agua/Tierra"
+  ],
+  "es_desc": [
+   "Ranita bebé redonda y sencilla color turquesa cubierta de franjas en zigzag azul marino, ojos grandes con anteojeras de jade ribeteadas en oro, mejillas rosadas y dos colmillitos curvos en una sonrisa alegre; agazapada y lista para saltar",
+   "Sapo joven más grande y rudo a cuatro patas, con las mismas franjas en zigzag y anteojeras, sus primeras placas de jade tallado ribeteadas en oro en hombros y lomo, colmillos curvos cortos, una ceja pesada que empieza a parecer la máscara de Tláloc y una pequeña nube de tormenta con rayos y lluvia sobre la cabeza",
+   "Sapo de tormenta masivo en postura baja, ancha y achaparrada a cuatro patas, con la panza casi en el suelo: su cara es la máscara de Tláloc con grandes anteojeras de jade y oro, largos colmillos curvos de marfil y fauces rugientes; armadura de jade tallado con grecas de lluvia ribeteadas en oro por todo el cuerpo verrugoso y una corona de nubarrones negros con rayos que descarga lluvia sobre él"
+  ],
+  "en_desc": [
+   "Simple round baby frog in turquoise covered with navy zigzag stripes, big eyes behind gold-trimmed jade goggle rings, rosy cheeks and two tiny curled fangs in a happy smile; crouched and ready to hop",
+   "Bigger, tougher young toad on four legs with the same zigzag stripes and goggles, its first gold-trimmed carved jade plates on shoulders and back, short curled tusks, a heavy brow starting to resemble Tláloc's mask and a small storm cloud with lightning and rain over its head",
+   "Massive storm toad in a low, wide, squat four-legged stance with its belly near the ground: its face is Tláloc's mask with large gold-and-jade goggle rings, long curling ivory tusks and a roaring maw; gold-trimmed carved jade armor with rain frets covers its warty body, and a crown of black thunderclouds with lightning pours rain on it"
+  ],
+  "kind": "line"
+ }
+]
