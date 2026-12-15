@@ -4,7 +4,7 @@ A small, playable slice of an original monster-collecting game. It is built with
 
 You pick a starter in Dawn Town (Pueblo Alba), walk a short route, and battle, catch, and raise the creatures in the tall grass. One evolution is close enough to see: the starter's first change happens at level 6.
 
-The design roster is 172 creatures (`reference/names.json`). Painted sheets in `concept-art/` are reference only. In-game pixel art, the Dawn Town and Route 1 maps, and the UI font ship in the repo. The UI font is [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by the Press Start 2P Project Authors, licensed under the SIL Open Font License. The license is `assets/ui/font_OFL_LICENSE.txt`.
+The design roster is 196 creatures (`reference/names.json`). Painted sheets in `concept-art/` are reference only. In-game pixel art, the Dawn Town and Route 1 maps, and the UI font ship in the repo. The UI font is [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by the Press Start 2P Project Authors, licensed under the SIL Open Font License. The license is `assets/ui/font_OFL_LICENSE.txt`.
 
 ## Play
 
@@ -107,7 +107,7 @@ See `AGENTS.md` for the folder layout, the data formats, the palette and resolut
 
 This build is the first vertical slice, not the full game.
 
-- Dawn Town and Route 1 use the pixel-art pack. The other 172 design creatures are concept sheets, not all of them have battle stats.
+- Dawn Town and Route 1 use the pixel-art pack. The other design creatures (196 in the concept roster) are concept sheets, not all of them have battle stats.
 - Route 2, the cave, the jade ruin, and the field gate stay closed. Surf and fishing spots explain the key item they need; those items are not awarded yet.
 - Trainer battles are one creature at a time, including the twins.
 - Level-up evolution only. Stones, friendship, and trading are stored in the data and not executed. Starter first-evolutions are pulled down to level 6 so the scene can be tested; the canonical level is still in `data/creatures.json`.

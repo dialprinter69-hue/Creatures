@@ -54,7 +54,7 @@ python3 tools/generate_content.py
 
 That overwrites `data/`, `assets/battle/`, tiles, the font, and placeholder sprites. It does **not** overwrite `locale/ui.csv`. Edit map geometry in `build_maps()` inside the generator (or edit `data/maps/*.json` and do not regenerate maps).
 
-The design roster is 172 creatures in `reference/names.json` (English and Spanish). Every non-legendary has 3 stages; legendaries are a single stage. Painted lines live in `concept-art/`. `data/creatures.json` is the implemented subset that already has battle stats. Only those species can be sent into battle. `data/roster.json` points at the design list. Important fields:
+The design roster is 196 creatures in `reference/names.json` (English and Spanish). Every non-legendary has 3 stages; the five legendaries are a single stage. Lines 173–196 are the newest three-stage lines. Painted lines live in `concept-art/`. `data/creatures.json` is the implemented subset that already has battle stats. Only those species can be sent into battle. `data/roster.json` points at the design list. Important fields:
 
 - `id`, `number`, `name_en`, `name_es`, `types`
 - `stats` (`hp`, `atk`, `def`, `spa`, `spd`, `spe`) — generated, not from the design doc

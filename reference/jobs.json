@@ -1741,5 +1741,253 @@
    "Espíritu legendario: una olla de barro terracota flotante con un rostro tallado feroz, ojos jade brillantes, grietas luminosas, espirales grabadas y anillos de piedra que orbitan a su alrededor; sin brazos ni piernas"
   ],
   "kind": "single"
+ },
+ {
+  "file": "173-175-line-pudulet",
+  "sheet": "pudulet",
+  "art": 62,
+  "nums": [
+   173,
+   174,
+   175
+  ],
+  "names": [
+   "Pudulín",
+   "Ciervoluz",
+   "Cervisilva"
+  ],
+  "en": [
+   "Pudulet",
+   "Gleamhart",
+   "Sylvantler"
+  ],
+  "types": [
+   "Hada",
+   "Hada/Psíquico",
+   "Hada/Psíquico"
+  ],
+  "es_desc": [
+   "Cervatillo pudú color canela con lunares crema, cuernitos en brote con un botón de flor rosa y mirada tímida y brillante",
+   "Ciervo joven de pelaje lila y turquesa bajo la luna, cuernos ramificados que florecen en pétalos rosados y motas de luz de hada flotando",
+   "Alce-ciervo colosal y ancestral con coraza de corteza y pelaje perla, cuernos enormes como un bosque encantado de cristales y enredaderas, colmillos largos y ojos violeta; bramando erguido"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "176-178-line-rimadillo",
+  "sheet": "rimadillo",
+  "art": 63,
+  "nums": [
+   176,
+   177,
+   178
+  ],
+  "names": [
+   "Rimadín",
+   "Escarchaplaca",
+   "Glaciarmón"
+  ],
+  "en": [
+   "Rimadillo",
+   "Frostplate",
+   "Glaciarmor"
+  ],
+  "types": [
+   "Hielo",
+   "Hielo/Acero",
+   "Hielo/Acero"
+  ],
+  "es_desc": [
+   "Armadillo bebé redondo de bandas azul hielo cubiertas de escarcha, nariz rosa y ojos grandes y brillantes",
+   "Armadillo de bandas de placas de acero azul pulido con cristales de hielo afilados, un cuerno de hielo en el hocico y garras fuertes",
+   "Bestia armadillo gigantesca y bajita como una fortaleza, caparazón de placas de acero remachado cubiertas de picos de glaciar, cola de maza de hielo y acero, garras gruesas y ojos cian"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "179-181-line-calderling",
+  "sheet": "calderling",
+  "art": 64,
+  "nums": [
+   179,
+   180,
+   181
+  ],
+  "names": [
+   "Cráterín",
+   "Cráterdrago",
+   "Cratergón"
+  ],
+  "en": [
+   "Calderling",
+   "Calderwyrm",
+   "Calderoth"
+  ],
+  "types": [
+   "Fuego",
+   "Dragón/Fuego",
+   "Dragón/Fuego"
+  ],
+  "es_desc": [
+   "Basilisco bebé regordete naranja y carbón con una cresta de brasa en la cabeza y una voluta de humo en la nariz",
+   "Dragón esbelto de escamas de obsidiana con grietas de lava, cuernos curvos y alas de cuero pequeñas; lomo humeante",
+   "Dragón apex gigantesco y macizo de escamas negras de obsidiana con lava brillando en las grietas, grandes alas, cuernos curvos y un cráter de volcán en llamas sobre el lomo, fauces con brillo de magma"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "182-184-line-voltcalf",
+  "sheet": "voltcalf",
+  "art": 65,
+  "nums": [
+   182,
+   183,
+   184
+  ],
+  "names": [
+   "Voltorín",
+   "Dinamotoro",
+   "Voltauro"
+  ],
+  "en": [
+   "Voltcalf",
+   "Dynabull",
+   "Voltaurus"
+  ],
+  "types": [
+   "Eléctrico/Acero",
+   "Eléctrico/Acero",
+   "Eléctrico/Acero"
+  ],
+  "es_desc": [
+   "Becerro mecánico cuadradito de placas de acero con cuernitos de bobina de cobre, ojos amarillos brillantes y una chispa entre los cuernos",
+   "Toro de acero con cuernos envueltos en bobinas de cobre que chisporrotean electricidad azul, engranes en los hombros y mirada amarilla",
+   "Toro coloso de blindaje de acero oscuro con pistones de cobre y latón, enormes cuernos con bobinas gigantes y rayos entre ellos, núcleo de energía brillante en el costado, vapor por las narices y cola con púa; embiste con la cabeza baja"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "185-187-line-caralet",
+  "sheet": "caralet",
+  "art": 66,
+  "nums": [
+   185,
+   186,
+   187
+  ],
+  "names": [
+   "Caracarín",
+   "Quebrantazo",
+   "Quebrantirano"
+  ],
+  "en": [
+   "Caralet",
+   "Carabrawl",
+   "Caratyrant"
+  ],
+  "types": [
+   "Volador",
+   "Volador/Lucha",
+   "Volador/Lucha"
+  ],
+  "es_desc": [
+   "Polluelo de caracara esponjoso café y crema con la cara naranja y una cresta diminuta; valiente",
+   "Caracara joven de cresta oscura, cara naranja y pecho barrado, alas abiertas y garras con espolones",
+   "Rapaz enorme y pesada en picada, plumaje barrado negro y blanco, cresta alta de púas, cuchillas de acero gris en el borde de las alas y garras gigantes con cicatrices, pico ganchudo abierto en un chillido"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "188-190-line-gemquill",
+  "sheet": "gemquill",
+  "art": 67,
+  "nums": [
+   188,
+   189,
+   190
+  ],
+  "names": [
+   "Gemerín",
+   "Prismerizo",
+   "Espectrerizo"
+  ],
+  "en": [
+   "Gemquill",
+   "Prismquill",
+   "Spectraquill"
+  ],
+  "types": [
+   "Roca/Hada",
+   "Roca/Hada",
+   "Roca/Hada"
+  ],
+  "es_desc": [
+   "Puercoespín arborícola bebé, esponjoso y lila, con diminutas púas de cristal pastel y ojos enormes y brillantes",
+   "Puercoespín de púas de cuarzo que reflejan arcoíris, cola con punta de cristal y gemas en la frente; púas levantadas",
+   "Bestia puercoespín masiva de cuatro patas con enormes púas de cristal de amatista, cuarzo rosa y aguamarina, hombros de roca como una cueva de cristales, colmillos largos y ojos rosa brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "191-193-line-centilet",
+  "sheet": "centilet",
+  "art": 68,
+  "nums": [
+   191,
+   192,
+   193
+  ],
+  "names": [
+   "Ciempín",
+   "Remachiempiés",
+   "Acorazaciempiés"
+  ],
+  "en": [
+   "Centilet",
+   "Rivetipede",
+   "Dreadnipede"
+  ],
+  "types": [
+   "Bicho",
+   "Bicho/Acero",
+   "Bicho/Acero"
+  ],
+  "es_desc": [
+   "Ciempiés bebé regordete naranja con placas de acero gris, patitas cortas, tenazas diminutas y ojos grandes",
+   "Ciempiés largo enroscado con una armadura de placas de acero remachadas por segmento, tenazas de acero y ojos rojos",
+   "Ciempiés gigantesco erguido con blindaje oscuro de acorazado, púas y remaches, enormes tenazas dentadas de acero, antenas largas y patas naranjas con cuchillas; ojos rojos brillantes"
+  ],
+  "kind": "line"
+ },
+ {
+  "file": "194-196-line-pitchlet",
+  "sheet": "pitchlet",
+  "art": 69,
+  "nums": [
+   194,
+   195,
+   196
+  ],
+  "names": [
+   "Jarrín",
+   "Tragajarra",
+   "Nepentrón"
+  ],
+  "en": [
+   "Pitchlet",
+   "Gulpitcher",
+   "Nepenthrash"
+  ],
+  "types": [
+   "Planta",
+   "Planta/Veneno",
+   "Planta/Veneno"
+  ],
+  "es_desc": [
+   "Brotecito redondo en forma de jarra verde con tapa de gorrito, orejas de hoja, patitas de raíz y una gota de néctar",
+   "Planta carnívora de jarra verde con venas rojas, tapa entreabierta con dientes afilados, zarcillos enroscados y ácido burbujeante",
+   "Planta carnívora colosal de varias jarras moradas y carmesí en lianas como látigos, armadura de hojas espinosas, hileras de colmillos goteando ácido verde y flores venenosas; ojos amarillos"
+  ],
+  "kind": "line"
  }
 ]
