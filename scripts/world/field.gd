@@ -497,38 +497,9 @@ func _spawn_npcs(rows: Array) -> void:
 		npcs.append(record)
 
 
-func _spawn_creatures(rows: Array) -> void:
-	for entry in rows:
-		var at: Array = entry.get("tile", [0, 0])
-		var spot := Vector2i(int(floor(float(at[0]))), int(floor(float(at[1]))))
-		var species := str(entry.get("species", "eyegrub"))
-		var node := _actor_sprite(null)
-		var sheets := _bind_sheets(node, entry)
-		if sheets.ud == null and sheets.lr == null:
-			node.texture = _creature_texture(species)
-		var spec := _behavior_spec(entry)
-		_move_actor(node, spot, 24)
-		_pose(node, sheets.ud, sheets.lr, "down", 0.0, false)
-		actors.add_child(node)
-		creatures.append({
-			"species": species,
-			"tile": spot,
-			"home": spot,
-			"facing": "down",
-			"node": node,
-			"timer": randf_range(0.3, 1.4),
-			"behavior": _behavior_name(entry),
-			"interact": str(entry.get("interact_text", "")),
-			"radius": int(spec.get("radius", 4)),
-			"speed": float(spec.get("speed", 1.0)),
-			"path": spec.get("path", []),
-			"surface": str(spec.get("surface", "")),
-			"flees": bool(spec.get("flees", false)),
-			"patrol": 0,
-			"ud": sheets.ud,
-			"lr": sheets.lr,
-			"sliding": false,
-		})
+func _spawn_creatures(_rows: Array) -> void:
+	# Wild creatures stay in the tall grass. They are not standing on the map.
+	return
 
 
 func _spawn_pickups(rows: Array, hidden: bool) -> void:
@@ -821,13 +792,18 @@ func _npc_texture(sprite_id: String) -> Texture2D:
 
 
 func _creature_texture(species: String) -> Texture2D:
+	# Battle art is 128px. The map only accepts a small overworld sheet.
 	var walk := "res://assets/sprites/overworld/%s_walk.png" % species
 	if FileAccess.file_exists(walk):
-		return load(walk)
+		var walked := load(walk) as Texture2D
+		if walked != null and walked.get_height() <= 32:
+			return walked
 	var still := "res://assets/sprites/overworld/%s.png" % species
 	if FileAccess.file_exists(still):
-		return load(still)
-	return Paths.battle_sprite(species, false)
+		var face := load(still) as Texture2D
+		if face != null and face.get_height() <= 32:
+			return face
+	return null
 
 
 func _actor_sprite(texture: Texture2D) -> Sprite2D:
