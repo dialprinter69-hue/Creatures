@@ -67,7 +67,7 @@ func new_game(starter_id: String) -> void:
 	meadow = []
 	item_box = {}
 	money = 0
-	flags = {"world": 2, "respawn": {"map": "dawn_town", "x": 7, "y": 43, "facing": "up"}}
+	flags = {"world": 3, "respawn": {"map": "dawn_town", "x": 7, "y": 43, "facing": "up"}}
 	map_id = "dawn_town"
 	tile_x = 7
 	tile_y = 43

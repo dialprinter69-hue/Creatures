@@ -56,6 +56,8 @@ static func can_step(map: Dictionary, from: Vector2i, dir: String, gates_open: b
 		return false
 	var ch_to := cell(map, to.x, to.y)
 	var ch_from := cell(map, from.x, from.y)
+	if collision_at(map, to.x, to.y) == 2:
+		return false
 	if ch_to == "v" and dir == "up":
 		return false
 	if ch_to == "C":
@@ -74,6 +76,27 @@ static func can_step(map: Dictionary, from: Vector2i, dir: String, gates_open: b
 	if jump and absi(h0 - h1) <= 1:
 		return true
 	return false
+
+
+static func landing(map: Dictionary, from: Vector2i, dir: String, gates_open: bool) -> Vector2i:
+	if not DELTA.has(dir):
+		return Vector2i(-1, -1)
+	var delta: Vector2i = DELTA[dir]
+	var to := from + delta
+	if not in_bounds(map, to.x, to.y):
+		return Vector2i(-1, -1)
+	if collision_at(map, to.x, to.y) == 2:
+		if dir != "down":
+			return Vector2i(-1, -1)
+		var land := to + Vector2i(0, 1)
+		if not in_bounds(map, land.x, land.y):
+			return Vector2i(-1, -1)
+		if collision_at(map, land.x, land.y) == 1:
+			return Vector2i(-1, -1)
+		return land
+	if not can_step(map, from, dir, gates_open):
+		return Vector2i(-1, -1)
+	return to
 
 
 static func grass_table(ch: String) -> String:
@@ -105,7 +128,7 @@ static func day_part(hour: int) -> String:
 		return "dawn"
 	if hour >= 8 and hour < 17:
 		return "day"
-	if hour >= 17 and hour < 20:
+	if hour >= 18 and hour < 20:
 		return "dusk"
 	return "night"
 

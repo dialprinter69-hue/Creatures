@@ -134,6 +134,7 @@ field.tip_ledge,You can jump a ledge going south. You can't climb back.,Puedes s
 field.tip_door,Stand in a doorway and step through.,Ponte en una puerta y entra.
 field.boulder,A boulder blocks the cave.,Una roca bloquea la cueva.
 field.ruin,The jade ruin is sealed.,La ruina de jade está sellada.
+field.dawn_door,The charm stirs, but the jade door only opens at dawn.,El amuleto vibra, pero la puerta de jade solo se abre al alba.
 field.route2,The road north is closed for now.,El camino al norte sigue cerrado.
 obj.route,North to Route 1,Al norte: Ruta 1
 obj.trainers,Trainers on Route 1,Entrenadores en la Ruta 1

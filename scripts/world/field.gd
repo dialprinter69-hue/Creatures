@@ -20,6 +20,9 @@ var step_frame := 0
 var npcs: Array = []
 var creatures: Array = []
 var warps := {}
+var interact_spots := {}
+var strips: Array = []
+var critters: Array = []
 var pickups: Array = []
 var signs: Array = []
 var trainers: Array = []
@@ -105,7 +108,7 @@ func _load_map() -> void:
 	var id := str(Game.map_id)
 	if id == "dawn_town":
 		kind = "town"
-		map = _read_json("res://town/dawn_town_v2.json")
+		map = _read_json("res://town/dawn_town_v3.json")
 		Sfx.play_music("town")
 	elif id == "route_1":
 		kind = "route"
@@ -115,12 +118,12 @@ func _load_map() -> void:
 		kind = "interior"
 		map = _interior_map(id)
 		Sfx.play_music("town")
-	if int(Game.flags.get("world", 0)) != 2 and kind == "town":
+	if int(Game.flags.get("world", 0)) != 3 and kind == "town":
 		var start: Array = map.get("player_start", [TOWN_START.x, TOWN_START.y])
 		Game.tile_x = int(floor(float(start[0])))
 		Game.tile_y = int(floor(float(start[1])))
 		Game.facing = "up"
-		Game.flags["world"] = 2
+		Game.flags["world"] = 3
 		Game.flags["respawn"] = {"map": "dawn_town", "x": Game.tile_x, "y": Game.tile_y, "facing": "up"}
 	tile = Vector2i(Game.tile_x, Game.tile_y)
 	facing = str(Game.facing)
@@ -265,8 +268,8 @@ func _ground_texture() -> Texture2D:
 				if Rules.cell(map, x, y) == "X" or Rules.cell(map, x, y) == "D":
 					image.fill_rect(Rect2i(x * 16, y * 16, 16, 16), Color("5c4033") if Rules.cell(map, x, y) == "X" else Color("8a5a32"))
 		return ImageTexture.create_from_image(image)
-	var tileset_path := "res://town/tileset_v2/tileset_v2.png" if kind == "town" else "res://route1/tileset_r1/tileset_r1.png"
-	var spec_path := "res://town/tileset_v2/tileset_v2.json" if kind == "town" else "res://route1/tileset_r1/tileset_r1.json"
+	var tileset_path := "res://town/tileset_v3/tileset_v3.png" if kind == "town" else "res://route1/tileset_r1/tileset_r1.png"
+	var spec_path := "res://town/tileset_v3/tileset_v3.json" if kind == "town" else "res://route1/tileset_r1/tileset_r1.json"
 	var spec := _read_json(spec_path)
 	var columns := int(spec.get("columns", 32))
 	var atlas_tex := load(tileset_path) as Texture2D
@@ -302,6 +305,7 @@ func _spawn_contents() -> void:
 		return
 	_index_warps()
 	_spawn_props()
+	_spawn_overlays()
 	_spawn_npcs(map.get("npcs", []))
 	_spawn_creatures(map.get("creatures", []))
 	_spawn_pickups(map.get("items", []), false)
@@ -311,8 +315,11 @@ func _spawn_contents() -> void:
 	for entry in map.get("trainers", []):
 		trainers.append(entry)
 		_spawn_trainer_sprite(entry)
-	_spawn_bunting()
-	_spawn_smoke()
+	if not map.has("animated"):
+		_spawn_bunting()
+		_spawn_smoke()
+	_spawn_lights()
+	_spawn_ambient()
 
 
 func _spawn_interior() -> void:
@@ -337,51 +344,76 @@ func _spawn_interior() -> void:
 
 func _index_warps() -> void:
 	for entry in map.get("warps", []):
-		var at: Array = entry.get("tile", [0, 0])
-		var key := "%d,%d" % [int(floor(float(at[0]))), int(floor(float(at[1])))]
-		warps[key] = entry
+		if bool(entry.get("locked", false)) and entry.has("interact_from"):
+			var face: Array = entry.interact_from
+			interact_spots["%d,%d" % [int(face[0]), int(face[1])]] = entry
+		var spots: Array = []
+		if entry.has("tiles"):
+			spots = entry.tiles
+		elif entry.has("tile"):
+			spots = [entry.tile]
+		for spot in spots:
+			var sx := int(floor(float(spot[0])))
+			var sy := int(floor(float(spot[1])))
+			var copy: Dictionary = entry.duplicate()
+			copy["step_x"] = sx
+			warps["%d,%d" % [sx, sy]] = copy
+	if kind == "route":
+		for x in range(11, 25):
+			if Rules.collision_at(map, x, 99) != 0:
+				continue
+			warps["%d,99" % x] = {"to": "Dawn Town", "step_x": x, "locked": false}
 
 
 func _spawn_props() -> void:
-	var props_path := "res://town/tileset_v2/props_v2.json" if kind == "town" else "res://route1/tileset_r1/props_r1.json"
-	var image_path := "res://town/tileset_v2/props_v2.png" if kind == "town" else "res://route1/tileset_r1/props_r1.png"
+	var props_path := "res://town/tileset_v3/props_v3.json" if kind == "town" else "res://route1/tileset_r1/props_r1.json"
+	var image_path := "res://town/tileset_v3/props_v3.png" if kind == "town" else "res://route1/tileset_r1/props_r1.png"
 	var spec := _read_json(props_path)
 	var sprites: Dictionary = spec.get("sprites", {})
 	var atlas := load(image_path) as Texture2D
 	if atlas == null:
 		return
-	for entry in map.get("objects", []):
+	var ordered: Array = map.get("objects", [])
+	ordered = ordered.duplicate()
+	ordered.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a.get("draw_order", 0)) < int(b.get("draw_order", 0))
+	)
+	for entry in ordered:
 		var name := str(entry.get("sprite", ""))
-		if not sprites.has(name):
-			continue
-		var rect: Dictionary = sprites[name]
-		var region := AtlasTexture.new()
-		region.atlas = atlas
-		region.region = Rect2(float(rect.x), float(rect.y), float(rect.w), float(rect.h))
 		var node := Sprite2D.new()
-		node.texture = region
 		node.centered = false
 		node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var anim_name := str(entry.get("anim", ""))
+		if anim_name != "" and _play_strip(node, anim_name):
+			pass
+		elif sprites.has(name):
+			var rect: Dictionary = sprites[name]
+			var region := AtlasTexture.new()
+			region.atlas = atlas
+			region.region = Rect2(float(rect.x), float(rect.y), float(rect.w), float(rect.h))
+			node.texture = region
+		else:
+			continue
 		var feet := float(entry.get("sort_y", float(entry.get("y", 0)) + float(entry.get("h", 0))))
 		node.position = Vector2(float(entry.get("x", 0)), feet)
 		node.offset = Vector2(0, float(entry.get("y", 0)) - feet)
 		actors.add_child(node)
-		var lower := name.to_lower()
-		if "fountain" in lower or "smoke" in lower or "fall" in lower:
-			anim_props.append({"node": node, "base": node.position.y, "phase": float(anim_props.size())})
-		if "lamp" in lower or "candle" in lower:
-			_add_light(node.position + Vector2(float(rect.w) * 0.5, float(rect.h) * 0.4), 1.3)
 
 
 func _spawn_npcs(rows: Array) -> void:
 	for entry in rows:
 		var at: Array = entry.get("tile", [0, 0])
 		var spot := Vector2i(int(floor(float(at[0]))), int(floor(float(at[1]))))
-		var node := _actor_sprite(_npc_texture(str(entry.get("sprite", "elder"))))
-		var face := str(entry.get("facing", "down"))
+		var node := _actor_sprite(_sheet_texture(entry))
+		var spec := _behavior_spec(entry)
+		var behavior := _behavior_name(entry)
+		var face := str(spec.get("dir", entry.get("facing", "down")))
 		_move_actor(node, spot, 24)
 		_set_frame(node, face, false)
 		actors.add_child(node)
+		var spoken: Array = entry.get("dialogue", [])
+		if spoken.is_empty():
+			spoken = _lines_for(str(entry.get("name", "")))
 		var record := {
 			"name": str(entry.get("name", "Someone")),
 			"role": str(entry.get("role", "")),
@@ -389,11 +421,18 @@ func _spawn_npcs(rows: Array) -> void:
 			"home": spot,
 			"facing": face,
 			"node": node,
-			"behavior": _behavior(entry),
-			"lines": _lines_for(str(entry.get("name", ""))),
+			"behavior": behavior,
+			"lines": spoken,
 			"heals": "heal" in str(entry.get("role", "")).to_lower(),
-			"timer": randf_range(0.4, 1.6),
+			"timer": randf_range(0.4, 1.2),
 			"patrol": 0,
+			"radius": int(spec.get("radius", 3)),
+			"speed": float(spec.get("speed", 1.0)),
+			"path": spec.get("path", []),
+			"dirs": spec.get("dirs", []),
+			"interval": float(spec.get("interval", 2.5)),
+			"blocks": str(spec.get("blocks_until", "")),
+			"gift": entry.get("gift", {}),
 		}
 		npcs.append(record)
 
@@ -403,8 +442,15 @@ func _spawn_creatures(rows: Array) -> void:
 		var at: Array = entry.get("tile", [0, 0])
 		var spot := Vector2i(int(floor(float(at[0]))), int(floor(float(at[1]))))
 		var species := str(entry.get("species", "eyegrub"))
-		var node := _actor_sprite(_creature_texture(species))
+		var tex := _load_tex(str(entry.get("walk_sprite", "")))
+		if tex == null or tex.get_width() != 128:
+			tex = _load_tex(str(entry.get("sprite", "")))
+		if tex == null:
+			tex = _creature_texture(species)
+		var node := _actor_sprite(tex)
+		var spec := _behavior_spec(entry)
 		_move_actor(node, spot, 24)
+		_set_frame(node, "down", false)
 		actors.add_child(node)
 		creatures.append({
 			"species": species,
@@ -413,6 +459,14 @@ func _spawn_creatures(rows: Array) -> void:
 			"facing": "down",
 			"node": node,
 			"timer": randf_range(0.3, 1.4),
+			"behavior": _behavior_name(entry),
+			"interact": str(entry.get("interact_text", "")),
+			"radius": int(spec.get("radius", 4)),
+			"speed": float(spec.get("speed", 1.0)),
+			"path": spec.get("path", []),
+			"surface": str(spec.get("surface", "")),
+			"flees": bool(spec.get("flees", false)),
+			"patrol": 0,
 		})
 
 
@@ -488,17 +542,208 @@ func _spawn_smoke() -> void:
 		_add_light(puff.position, 0.8)
 
 
-func _add_light(at: Vector2, energy: float) -> void:
+func _anim_def(anim_name: String) -> Dictionary:
+	var block: Dictionary = map.get("animated", {})
+	if block.has(anim_name) and typeof(block[anim_name]) == TYPE_DICTIONARY:
+		return block[anim_name]
+	return {}
+
+
+func _play_strip(node: Sprite2D, anim_name: String) -> bool:
+	var spec := _anim_def(anim_name)
+	if spec.is_empty():
+		return false
+	var tex := load("res://town/tileset_v3/" + str(spec.get("file", ""))) as Texture2D
+	if tex == null:
+		return false
+	node.texture = tex
+	node.hframes = maxi(1, int(spec.get("frames", 1)))
+	node.vframes = 1
+	strips.append({"node": node, "fps": float(spec.get("fps", 6))})
+	return true
+
+
+func _spawn_overlays() -> void:
+	if not map.has("animated"):
+		return
+	var fx := Node2D.new()
+	fx.name = "Water"
+	add_child(fx)
+	move_child(fx, 1)
+	var size: Array = map.get("size", [0, 0])
+	for y in int(size[1]):
+		for x in int(size[0]):
+			if Rules.cell(map, x, y) != "~":
+				continue
+			var dx := (float(x) + 0.5 - 46.5) / 6.3
+			var dy := (float(y) + 0.5 - 37.2) / 4.4
+			var which := "pond_8f" if dx * dx + dy * dy <= 1.0 else "stream_8f"
+			var node := Sprite2D.new()
+			node.centered = false
+			node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			node.position = Vector2(x * 16, y * 16)
+			if _play_strip(node, which):
+				fx.add_child(node)
+	var fall := _anim_def("waterfall_8f")
+	for place in fall.get("placements", []):
+		var node := Sprite2D.new()
+		node.centered = false
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if not _play_strip(node, "waterfall_8f"):
+			continue
+		var height := float(fall.get("frame_h", 44))
+		node.position = Vector2(float(place[0]), float(place[1]) + height)
+		node.offset = Vector2(0, -height)
+		actors.add_child(node)
+	_spawn_banners()
+	for entry in map.get("air", []):
+		if str(entry.get("anim", "")) == "papel_picado_4f":
+			continue
+		var node := Sprite2D.new()
+		node.centered = false
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if not _play_strip(node, str(entry.get("anim", ""))):
+			continue
+		node.position = Vector2(float(entry.get("x", 0)), float(entry.get("y", 0)))
+		air.add_child(node)
+
+
+func _spawn_banners() -> void:
+	var spec := _anim_def("papel_picado_4f")
+	for place in spec.get("placements", []):
+		if typeof(place) != TYPE_ARRAY or place.size() < 4:
+			continue
+		var x0 := float(place[0]) * 16.0
+		var y0 := float(place[1]) * 16.0
+		var x1 := float(place[2]) * 16.0
+		var y1 := float(place[3]) * 16.0
+		var count := maxi(1, int(maxf(1.0, x1 - x0) / 64.0))
+		for i in count:
+			var node := Sprite2D.new()
+			node.centered = false
+			node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			if not _play_strip(node, "papel_picado_4f"):
+				continue
+			var t := float(i) / float(count)
+			node.position = Vector2(lerpf(x0, x1, t), lerpf(y0, y1, t))
+			air.add_child(node)
+
+
+func _spawn_lights() -> void:
+	var cycle: Dictionary = map.get("day_night", {})
+	for entry in cycle.get("lights", []):
+		var kind_name := str(entry.get("type", "lamp"))
+		var radius := float(entry.get("radius_px", 44))
+		var at := Vector2.ZERO
+		if kind_name == "window":
+			var rect: Array = entry.get("rect", [0, 0, 4, 4])
+			at = Vector2(float(rect[0]) + float(rect[2]) * 0.5, float(rect[1]) + float(rect[3]) * 0.5)
+		else:
+			var pos: Array = entry.get("pos", [0, 0])
+			at = Vector2(float(pos[0]), float(pos[1]))
+		_add_light(at, float(entry.get("energy", 0.8)), Color.html(str(entry.get("color", "#f2b35a"))), radius, kind_name)
+
+
+func _spawn_ambient() -> void:
+	for entry in map.get("ambient_spawners", []):
+		var kind_name := str(entry.get("type", ""))
+		var times: Array = entry.get("time", [])
+		if kind_name == "butterfly":
+			var zones: Array = entry.get("zones", [])
+			var count := mini(6, int(entry.get("max_alive", 4)))
+			for i in count:
+				if zones.is_empty():
+					break
+				var zone: Array = zones[i % zones.size()]
+				var node := Sprite2D.new()
+				node.centered = false
+				node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				if not _play_strip(node, "butterfly_2f"):
+					continue
+				var base := Vector2(randf_range(float(zone[0]), float(zone[2])) * 16.0, randf_range(float(zone[1]), float(zone[3])) * 16.0)
+				node.position = base
+				actors.add_child(node)
+				critters.append({"node": node, "kind": "butterfly", "base": base, "phase": float(i), "times": times})
+		elif kind_name == "bird_flyover":
+			var node := Sprite2D.new()
+			node.centered = false
+			node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			if not _play_strip(node, "bird_3f"):
+				continue
+			node.position = Vector2(-20, float(entry.get("altitude_px", 46)))
+			air.add_child(node)
+			critters.append({"node": node, "kind": "bird", "phase": 0.0, "times": times, "altitude": float(entry.get("altitude_px", 46))})
+		elif kind_name == "firefly":
+			var zones: Array = entry.get("zones", [])
+			var count := mini(10, int(entry.get("max_alive", 6)))
+			for i in count:
+				if zones.is_empty():
+					break
+				var zone: Array = zones[i % zones.size()]
+				var glow := Polygon2D.new()
+				glow.polygon = PackedVector2Array([Vector2(-1, -1), Vector2(2, -1), Vector2(2, 2), Vector2(-1, 2)])
+				glow.color = Color("ffe56a")
+				glow.position = Vector2(randf_range(float(zone[0]), float(zone[2])) * 16.0, randf_range(float(zone[1]), float(zone[3])) * 16.0)
+				air.add_child(glow)
+				critters.append({"node": glow, "kind": "firefly", "phase": float(i), "times": times, "blink": randf_range(2.0, 5.0)})
+
+
+func _tick_critters() -> void:
+	var part := _clock_part()
+	var width := float(map.get("size", [72, 48])[0]) * 16.0
+	for bit in critters:
+		var node: CanvasItem = bit.node
+		var times: Array = bit.get("times", [])
+		var show := times.is_empty() or times.has(part)
+		node.visible = show
+		if not show:
+			continue
+		var kind_name := str(bit.get("kind", ""))
+		if kind_name == "butterfly":
+			var base: Vector2 = bit.base
+			var sprite := node as Sprite2D
+			sprite.position = base + Vector2(sin(clock * 1.1 + float(bit.phase)) * 22.0, sin(clock * 2.2 + float(bit.phase)) * 7.0)
+		elif kind_name == "bird":
+			var sprite := node as Sprite2D
+			var x := fmod(clock * 28.0, width + 40.0) - 20.0
+			sprite.position = Vector2(x, float(bit.get("altitude", 46)))
+		elif kind_name == "firefly":
+			node.modulate.a = 0.25 + 0.75 * absf(sin(clock * float(bit.get("blink", 3.0)) + float(bit.phase)))
+
+
+func _add_light(at: Vector2, energy: float, color: Color = Color(1.0, 0.78, 0.42), radius: float = 48.0, kind_name: String = "any") -> void:
 	var lamp := PointLight2D.new()
 	var tex := load("res://assets/fx/glow.png") as Texture2D
 	lamp.texture = tex
-	lamp.texture_scale = 3.0
-	lamp.color = Color(1.0, 0.78, 0.42)
+	lamp.texture_scale = maxf(0.35, (radius * 2.0) / 64.0)
+	lamp.color = color
 	lamp.energy = energy
 	lamp.position = at
 	lamp.enabled = false
+	lamp.set_meta("kind", kind_name)
 	add_child(lamp)
 	lights.append(lamp)
+
+
+func _load_tex(path: String) -> Texture2D:
+	if path == "":
+		return null
+	var full := path if path.begins_with("res://") else "res://" + path
+	if path.ends_with("walk3.png"):
+		return null
+	if not FileAccess.file_exists(full):
+		return null
+	return load(full) as Texture2D
+
+
+func _sheet_texture(entry: Dictionary) -> Texture2D:
+	var walked := _load_tex(str(entry.get("walk_sprite", "")))
+	if walked != null and walked.get_width() == 128:
+		return walked
+	var face := _load_tex(str(entry.get("sprite", "")))
+	if face != null:
+		return face
+	return _npc_texture(str(entry.get("sprite", "elder")))
 
 
 func _npc_texture(sprite_id: String) -> Texture2D:
@@ -526,9 +771,31 @@ func _actor_sprite(texture: Texture2D) -> Sprite2D:
 	node.texture = texture
 	node.centered = false
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if texture != null and texture.get_width() >= 128 and texture.get_height() <= 32:
-		node.hframes = 8
+	if texture != null and texture.get_height() <= 32:
+		if texture.get_width() >= 192:
+			node.hframes = 1
+		elif texture.get_width() >= 128:
+			node.hframes = 8
+		elif texture.get_width() >= 64:
+			node.hframes = 4
 	return node
+
+
+func _behavior_spec(entry: Dictionary) -> Dictionary:
+	var raw: Variant = entry.get("behavior", {})
+	if typeof(raw) == TYPE_DICTIONARY:
+		return raw
+	return {}
+
+
+func _behavior_name(entry: Dictionary) -> String:
+	var spec := _behavior_spec(entry)
+	if not spec.is_empty():
+		var kind_name := str(spec.get("type", "stand"))
+		if kind_name == "face":
+			return "turn"
+		return kind_name
+	return _behavior(entry)
 
 
 func _behavior(entry: Dictionary) -> String:
@@ -567,14 +834,21 @@ func _move_actor(node: Sprite2D, spot: Vector2i, tex_h: int) -> void:
 
 
 func _set_frame(node: Sprite2D, dir: String, stepping: bool) -> void:
-	if node.hframes < 8:
+	var index := int(DIR_FRAME.get(dir, 0))
+	if node.hframes >= 8:
+		node.frame = index * 2 + (1 if stepping and step_frame == 1 else 0)
+	elif node.hframes >= 4:
+		node.frame = index
+	else:
 		node.frame = 0
-		return
-	var base := int(DIR_FRAME.get(dir, 0)) * 2
-	node.frame = base + (1 if stepping and step_frame == 1 else 0)
 
 
 func _tick_motion(delta: float) -> void:
+	for bit in strips:
+		var clip: Sprite2D = bit.node
+		if clip.hframes > 1:
+			clip.frame = posmod(int(clock * float(bit.fps)), clip.hframes)
+	_tick_critters()
 	for bit in bunting:
 		var node: Polygon2D = bit.node
 		node.position.y = float(bit.base) + sin(clock * 2.2 + float(bit.phase)) * 2.0
@@ -593,69 +867,113 @@ func _tick_motion(delta: float) -> void:
 		record.timer = float(record.timer) - delta
 		if float(record.timer) > 0.0:
 			continue
-		record.timer = randf_range(0.8, 1.6)
 		_npc_act(record)
 	for record in creatures:
 		record.timer = float(record.timer) - delta
 		if float(record.timer) > 0.0:
 			continue
-		record.timer = randf_range(0.7, 1.5)
 		_creature_act(record)
 
 
 func _npc_act(record: Dictionary) -> void:
 	var behavior := str(record.behavior)
 	if behavior == "turn":
-		var order := ["down", "left", "up", "right"]
+		var order: Array = record.get("dirs", [])
+		if order.is_empty():
+			order = ["down", "left", "up", "right"]
 		var index := order.find(str(record.facing))
-		record.facing = order[posmod(index + 1, order.size())]
+		record.facing = str(order[posmod(index + 1, order.size())])
+		record.timer = float(record.get("interval", 2.5))
 		_set_frame(record.node, str(record.facing), false)
 		return
 	if behavior == "stand":
+		record.timer = 4.0
 		return
 	var dir := ""
+	var reach := int(record.get("radius", 3))
 	if behavior == "patrol":
-		var path := ["right", "right", "left", "left"]
-		dir = path[int(record.patrol) % path.size()]
-		record.patrol = int(record.patrol) + 1
+		var path: Array = record.get("path", [])
+		if path.is_empty():
+			var loop := ["right", "right", "left", "left"]
+			dir = str(loop[int(record.patrol) % loop.size()])
+			record.patrol = int(record.patrol) + 1
+		else:
+			var index := int(record.patrol) % path.size()
+			var point: Array = path[index]
+			var target := Vector2i(int(round(float(point[0]))), int(round(float(point[1]))))
+			if record.tile == target:
+				record.patrol = index + 1
+				record.timer = 0.25
+				return
+			dir = _dir_toward(record.tile, target)
+			reach = 64
+		record.timer = 1.0 / maxf(0.25, float(record.get("speed", 1.0)))
 	else:
 		var choices := ["up", "down", "left", "right"]
-		dir = choices[randi() % choices.size()]
+		dir = str(choices[randi() % choices.size()])
+		record.timer = randf_range(0.6, 1.4)
+	_step_record(record, dir, reach, false)
+
+
+func _creature_act(record: Dictionary) -> void:
+	var behavior := str(record.get("behavior", "wander"))
+	var dir := ""
+	var reach := int(record.get("radius", 4))
+	if bool(record.get("flees", false)) and absi(record.tile.x - tile.x) + absi(record.tile.y - tile.y) <= 3:
+		dir = _dir_toward(tile, record.tile)
+	elif behavior == "patrol":
+		var path: Array = record.get("path", [])
+		if not path.is_empty():
+			var index := int(record.get("patrol", 0)) % path.size()
+			var point: Array = path[index]
+			var target := Vector2i(int(round(float(point[0]))), int(round(float(point[1]))))
+			if record.tile == target:
+				record.patrol = index + 1
+				record.timer = 0.3
+				return
+			dir = _dir_toward(record.tile, target)
+			reach = 64
+	if dir == "":
+		var choices := ["up", "down", "left", "right"]
+		dir = str(choices[randi() % choices.size()])
+	record.timer = 1.0 / maxf(0.25, float(record.get("speed", 1.0)))
+	_step_record(record, dir, reach, str(record.get("surface", "")) == "water")
+
+
+func _dir_toward(from: Vector2i, target: Vector2i) -> String:
+	var dx := target.x - from.x
+	var dy := target.y - from.y
+	if absi(dx) > absi(dy):
+		return "right" if dx > 0 else "left"
+	if dy > 0:
+		return "down"
+	if dy < 0:
+		return "up"
+	return "down"
+
+
+func _step_record(record: Dictionary, dir: String, reach: int, on_water: bool) -> void:
+	if not Rules.DELTA.has(dir):
+		return
 	var spot: Vector2i = record.tile
 	var nxt: Vector2i = spot + Rules.DELTA[dir]
 	var home: Vector2i = record.home
-	if absi(nxt.x - home.x) > 3 or absi(nxt.y - home.y) > 3:
-		return
-	if not _vacant(nxt, record):
+	if absi(nxt.x - home.x) > reach or absi(nxt.y - home.y) > reach:
 		record.facing = dir
 		_set_frame(record.node, dir, false)
 		return
-	if not Rules.can_step(map, spot, dir, _gates_open()):
+	if nxt == tile or not _vacant(nxt, record):
+		record.facing = dir
+		_set_frame(record.node, dir, false)
+		return
+	var water := on_water and Rules.cell(map, nxt.x, nxt.y) == "~"
+	if on_water and not water:
+		return
+	if not water and not Rules.can_step(map, spot, dir, _gates_open()):
 		return
 	record.tile = nxt
 	record.facing = dir
 	step_frame = 1 - step_frame
-	_move_actor(record.node, nxt, 24)
-	_set_frame(record.node, dir, true)
-
-
-func _creature_act(record: Dictionary) -> void:
-	var choices := ["up", "down", "left", "right"]
-	var dir: String = choices[randi() % choices.size()]
-	var spot: Vector2i = record.tile
-	var nxt: Vector2i = spot + Rules.DELTA[dir]
-	var home: Vector2i = record.home
-	if absi(nxt.x - home.x) > 4 or absi(nxt.y - home.y) > 4:
-		return
-	if nxt == tile:
-		_wild_battle(str(record.species), 3)
-		return
-	if not _vacant(nxt, record):
-		return
-	if not Rules.can_step(map, spot, dir, _gates_open()):
-		return
-	record.tile = nxt
-	record.facing = dir
 	_move_actor(record.node, nxt, 24)
 	_set_frame(record.node, dir, true)
 
@@ -682,7 +1000,7 @@ func _try_move(dir: String) -> void:
 	var nxt: Vector2i = tile + Rules.DELTA[dir]
 	var warp: Dictionary = _warp_at(nxt)
 	if not warp.is_empty():
-		if bool(warp.get("locked", false)) or _dest_blocked(warp):
+		if not _warp_open(warp):
 			await _blocked_message(warp)
 			return
 		await _go_warp(warp, dir)
@@ -693,15 +1011,29 @@ func _try_move(dir: String) -> void:
 	if Rules.cell(map, nxt.x, nxt.y) == "~" and not _can_surf(nxt):
 		await Ui.lines([tr("field.surf")])
 		return
+	if _npc_blocks(nxt):
+		Sfx.play("bump")
+		return
+	var land := Rules.landing(map, tile, dir, _gates_open())
 	var creature := _creature_at(nxt)
+	if creature.is_empty():
+		creature = _creature_at(land)
 	if not creature.is_empty():
+		if str(creature.get("interact", "")) != "":
+			Sfx.play("bump")
+			return
 		_wild_battle(str(creature.species), 3)
 		return
 	var surf := Rules.cell(map, nxt.x, nxt.y) == "~" and _can_surf(nxt)
-	if not surf and not Rules.can_step(map, tile, dir, _gates_open()):
+	if land.x < 0 and not surf:
 		Sfx.play("bump")
 		return
-	await _commit_step(dir, nxt)
+	if land.x < 0:
+		land = nxt
+	var jumped := land != nxt and dir == "down"
+	await _commit_step(dir, land)
+	if jumped:
+		await _maybe_tip("tip_ledge", tr("field.tip_ledge"))
 
 
 func _commit_step(dir: String, nxt: Vector2i) -> void:
@@ -721,11 +1053,9 @@ func _commit_step(dir: String, nxt: Vector2i) -> void:
 	Game.tile_y = tile.y
 	if await _pickup_at(tile, false):
 		return
-	if Rules.cell(map, tile.x, tile.y) == "v" and dir == "down":
-		await _maybe_tip("tip_ledge", tr("field.tip_ledge"))
 	await _shrine()
 	var table := Rules.grass_table(Rules.cell(map, tile.x, tile.y))
-	if table != "":
+	if table != "" and map.has("encounters"):
 		await _maybe_tip("tip_grass", tr("field.tip_grass"))
 		if not Game.just_battled and _roll_grass(table):
 			return
@@ -769,11 +1099,24 @@ func _interact() -> void:
 	if Rules.DELTA.has(facing):
 		step = Rules.DELTA[facing]
 	var ahead := tile + step
+	var here := "%d,%d" % [tile.x, tile.y]
+	if interact_spots.has(here):
+		var locked: Dictionary = interact_spots[here]
+		if _warp_open(locked):
+			await _go_warp(locked, facing)
+		else:
+			await _blocked_message(locked)
+		return
+	for record in creatures:
+		if record.tile == ahead and str(record.get("interact", "")) != "":
+			await Ui.lines([str(record.interact)])
+			return
 	for record in npcs:
 		if record.tile == ahead:
 			record.facing = _opposite(facing)
 			_set_frame(record.node, str(record.facing), false)
 			await Ui.lines(record.lines)
+			await _give_gift(record)
 			if bool(record.get("heals", false)):
 				_set_respawn()
 				Game.heal_party()
@@ -832,16 +1175,60 @@ func _pickup_at(spot: Vector2i, hidden_only: bool) -> bool:
 
 
 func _give_item(label: String) -> String:
+	var count := 3 if "x3" in label.to_lower().replace(" ", "") else 1
+	return _grant_named(label, count)
+
+
+func _grant_named(label: String, count: int) -> String:
 	var low := label.to_lower()
-	if "orb" in low or "lure" in low:
-		var count := 3 if "x3" in low.replace(" ", "") else 1
-		Game.bag["lurepod"] = int(Game.bag.get("lurepod", 0)) + count
-		return "%s x%d" % [Data.item_name("lurepod"), count]
-	if "potion" in low or "antidote" in low or "berry" in low or "candy" in low:
-		Game.bag["tonic"] = int(Game.bag.get("tonic", 0)) + 1
-		return Data.item_name("tonic")
-	Game.item_box[label] = int(Game.item_box.get(label, 0)) + 1
-	return label
+	var qty := maxi(1, count)
+	if "orb" in low or low == "lure":
+		Game.bag["lurepod"] = int(Game.bag.get("lurepod", 0)) + qty
+		return "%s x%d" % [Data.item_name("lurepod"), qty]
+	if "potion" in low or "antidote" in low or "berry" in low or "candy" in low or "ether" in low:
+		Game.bag["tonic"] = int(Game.bag.get("tonic", 0)) + qty
+		return "%s x%d" % [Data.item_name("tonic"), qty]
+	if "marigold" in low:
+		Game.bag["marigold_charm"] = int(Game.bag.get("marigold_charm", 0)) + qty
+		return "Marigold Charm"
+	if "pan dulce" in low:
+		for inst in Game.party:
+			var max_hp := Data.max_hp_of(inst)
+			inst.hp = mini(max_hp, int(inst.hp) + 30)
+		return "Pan Dulce"
+	Game.bag[label] = int(Game.bag.get(label, 0)) + qty
+	return "%s x%d" % [label, qty]
+
+
+func _give_gift(record: Dictionary) -> void:
+	var gift: Variant = record.get("gift", {})
+	if typeof(gift) != TYPE_DICTIONARY or gift.is_empty():
+		return
+	var flag := "gift_%s" % str(record.get("name", ""))
+	if bool(gift.get("once", false)) and bool(Game.flags.get(flag, false)):
+		return
+	Game.flags[flag] = true
+	var label := _grant_named(str(gift.get("item", "something")), int(gift.get("qty", 1)))
+	Sfx.play("confirm")
+	await Ui.lines([tr("field.got") % label])
+
+
+func _npc_blocks(spot: Vector2i) -> bool:
+	for record in npcs:
+		if record.tile != spot:
+			continue
+		if str(record.get("blocks", "")) == "has_partner" and Game.party.is_empty():
+			return true
+	return false
+
+
+func _warp_open(warp: Dictionary) -> bool:
+	if not bool(warp.get("locked", false)) and not _dest_blocked(warp):
+		return true
+	var label := str(warp.get("to", "")).to_lower()
+	if ("jade" in label or "ruin" in label) and int(Game.bag.get("marigold_charm", 0)) > 0 and _clock_part() == "dawn":
+		return true
+	return false
 
 
 func _wild_battle(species: String, level: int) -> void:
@@ -939,7 +1326,10 @@ func _blocked_message(warp: Dictionary) -> void:
 	if "cave" in label:
 		await Ui.lines([tr("field.boulder")])
 	elif "ruin" in label:
-		await Ui.lines([tr("field.ruin")])
+		if int(Game.bag.get("marigold_charm", 0)) > 0:
+			await Ui.lines([tr("field.dawn_door")])
+		else:
+			await Ui.lines([tr("field.ruin")])
 	elif "route 2" in label:
 		await Ui.lines([tr("field.route2")])
 	else:
@@ -960,8 +1350,12 @@ func _go_warp(warp: Dictionary, dir: String) -> void:
 	else:
 		var dest := _map_id_for(label)
 		if dest == "":
-			await Ui.lines([tr("field.locked")])
-			return
+			var lowered := label.to_lower()
+			if ("jade" in lowered or "ruin" in lowered) and _warp_open(warp):
+				dest = "jade_ruin"
+			else:
+				await Ui.lines([tr("field.locked")])
+				return
 		if kind != "interior":
 			Game.flags["door_return"] = {"map": Game.map_id, "x": tile.x, "y": tile.y, "facing": "down"}
 		Game.map_id = dest
@@ -971,26 +1365,16 @@ func _go_warp(warp: Dictionary, dir: String) -> void:
 		Game.facing = _arrival_facing(dest, dir)
 		if dest == "route_1":
 			Game.flags["visited_route"] = true
-	Game.flags["world"] = 2
+	Game.flags["world"] = 3
 	Game.autosave()
 	await Ui.go("res://scenes/overworld.tscn")
 
 
-func _landing(dest: String, warp: Dictionary, dir: String) -> Vector2i:
-	if dest == "route_1" and str(Game.map_id) == "route_1":
-		return Vector2i(17, 98)
-	if dest == "dawn_town" and kind == "route":
-		return Vector2i(34, 1)
-	if warp.has("dest_tile"):
-		var at: Array = warp.dest_tile
-		var spot := Vector2i(int(at[0]), int(at[1]))
-		if dir == "north" or dir == "up":
-			spot.y += 1
-		elif dir == "south" or dir == "down":
-			spot.y -= 1
-		return spot
+func _landing(dest: String, warp: Dictionary, _dir: String) -> Vector2i:
 	if dest == "route_1":
-		return Vector2i(17, 98)
+		return Vector2i(int(warp.get("step_x", 34)) - 17, 98)
+	if dest == "dawn_town" and kind == "route":
+		return Vector2i(int(warp.get("step_x", 17)) + 17, 1)
 	if dest == "dawn_town":
 		return Vector2i(34, 1)
 	return Vector2i(4, 5)
@@ -1008,13 +1392,13 @@ func _arrival_facing(dest: String, dir: String) -> String:
 
 func _map_id_for(label: String) -> String:
 	var key := label.to_lower()
-	if "route 1" in key:
+	if "route 1" in key or key == "route1":
 		return "route_1"
 	if "dawn" in key:
 		return "dawn_town"
-	if key in ["home_interior", "rival_interior", "clinic", "shop", "chapel", "lab", "cantina"]:
-		return key
-	return ""
+	if "cave" in key or "ruin" in key or "route 2" in key or key == "":
+		return ""
+	return key.replace(" ", "_")
 
 
 func _gates_open() -> bool:
@@ -1055,20 +1439,22 @@ func _apply_clock(force: bool) -> void:
 		return
 	if not force:
 		tint_tick = 0.0
-	var part := Rules.day_part(int(Time.get_datetime_dict_from_system().hour))
-	match part:
-		"dawn":
-			tint.color = Color(1.0, 0.86, 0.74)
-		"dusk":
-			tint.color = Color(1.0, 0.74, 0.58)
-		"night":
-			tint.color = Color(0.45, 0.52, 0.78)
-		_:
-			tint.color = Color(1, 1, 1)
-	var night := part == "night" or part == "dusk"
+	var phase := _phase_def()
+	var modulate: Array = phase.get("modulate", [1, 1, 1])
+	if modulate.size() >= 3:
+		tint.color = Color(float(modulate[0]), float(modulate[1]), float(modulate[2]))
+	else:
+		tint.color = Color(1, 1, 1)
+	var lamps_on := bool(phase.get("lamps_on", false))
+	var windows_on := bool(phase.get("windows_lit", false))
 	for lamp in lights:
-		lamp.enabled = night
-		lamp.energy = 1.4 if part == "night" else 0.7
+		var kind_name := str(lamp.get_meta("kind", "any"))
+		if kind_name == "window":
+			lamp.enabled = windows_on
+		elif kind_name == "lamp":
+			lamp.enabled = lamps_on
+		else:
+			lamp.enabled = lamps_on or windows_on
 
 
 func _objective_text() -> String:
@@ -1083,6 +1469,48 @@ func _objective_text() -> String:
 	if kind == "route" and beaten < trainers.size():
 		return tr("obj.trainers")
 	return tr("obj.north")
+
+
+func _hour_now() -> int:
+	if Game.flags.has("hour"):
+		return int(Game.flags["hour"])
+	return int(Time.get_datetime_dict_from_system().hour)
+
+
+func _clock_part() -> String:
+	var phase := _phase_def()
+	if phase.has("name"):
+		return str(phase.name)
+	return Rules.day_part(_hour_now())
+
+
+func _phase_def() -> Dictionary:
+	var hour := _hour_now()
+	var cycle: Dictionary = map.get("day_night", {})
+	var phases: Array = cycle.get("phases", [])
+	if phases.is_empty():
+		var part := Rules.day_part(hour)
+		match part:
+			"dawn":
+				return {"name": "dawn", "modulate": [1.0, 0.86, 0.74]}
+			"dusk":
+				return {"name": "dusk", "modulate": [1.0, 0.74, 0.58], "lamps_on": true}
+			"night":
+				return {"name": "night", "modulate": [0.45, 0.52, 0.78], "lamps_on": true, "windows_lit": true}
+			_:
+				return {"name": "day", "modulate": [1, 1, 1]}
+	var best: Dictionary = {}
+	var best_hour := -1
+	for phase in phases:
+		var start := int(str(phase.get("start", "0:00")).split(":")[0])
+		if start <= hour and start >= best_hour:
+			best = phase
+			best_hour = start
+	if best.is_empty():
+		for phase in phases:
+			if str(phase.get("name", "")) == "night":
+				return phase
+	return best
 
 
 func _opposite(dir: String) -> String:

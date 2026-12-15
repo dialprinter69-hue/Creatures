@@ -37,13 +37,13 @@ A full party is six. Further catches wait in the Meadow until you withdraw them.
 
 The debug package is `com.dawncreatures.game`, signed with a debug keystore that the build script creates under your user config directory. That keystore is not in git.
 
-The demo APK is attached to the prerelease [v0.2.0-demo](https://github.com/dialprinter69-hue/Creatures/releases/tag/v0.2.0-demo).
+The demo APK is attached to the prerelease [v0.2.1-demo](https://github.com/dialprinter69-hue/Creatures/releases/tag/v0.2.1-demo).
 
 ### Install on a phone, no computer
 
 The repository is private, so sign in to GitHub in the phone's browser first.
 
-1. Open this link in Chrome (or the browser you want to use): [creatures-debug.apk](https://github.com/dialprinter69-hue/Creatures/releases/download/v0.2.0-demo/creatures-debug.apk)
+1. Open this link in Chrome (or the browser you want to use): [creatures-debug.apk](https://github.com/dialprinter69-hue/Creatures/releases/download/v0.2.1-demo/creatures-debug.apk)
 2. Download the file. If GitHub shows the release page instead, tap `creatures-debug.apk` under Assets.
 3. Android blocks the install until that browser is allowed to install unknown apps. Open Settings, find that browser (Chrome, for example), and turn on **Install unknown apps**. On some phones this is under Apps, then the browser, then Advanced.
 4. Open the downloaded APK from the notification or the Downloads app and tap Install.
